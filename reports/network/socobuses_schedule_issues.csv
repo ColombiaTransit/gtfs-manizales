@@ -1,0 +1,18 @@
+route_id,issue
+33,no valid interval: sundayAndHolidaysTimeRoute
+34,no valid interval: sundayAndHolidaysTimeRoute
+37,trimmed 1 untimed references after named destination; no end-time extrapolation
+39,no valid interval: sundayAndHolidaysTimeRoute
+40,no valid interval: sundayAndHolidaysTimeRoute
+47,no valid interval: sundayAndHolidaysTimeRoute
+48,no valid interval: sundayAndHolidaysTimeRoute
+49,no valid interval: sundayAndHolidaysTimeRoute
+50,no valid interval: sundayAndHolidaysTimeRoute
+52,no positive type-1 timing controls
+57,no valid interval: sundayAndHolidaysTimeRoute
+58,no valid interval: sundayAndHolidaysTimeRoute
+63,nonmonotonic source timing controls
+81,no valid interval: sundayAndHolidaysTimeRoute
+82,"last reference point has no timing checkpoint; last timed index=11/13, last timed minute=25; excluded pending source verification"
+89,skipped: insufficient geometry
+90,skipped: insufficient geometry

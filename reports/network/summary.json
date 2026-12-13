@@ -1,0 +1,78 @@
+{
+  "warning": "EXPERIMENTAL: geometry from 2016 municipal data, estimated stops and run times, assumed service windows. Not an official timetable.",
+  "socobuses_source": "socobuses-api",
+  "routes_built": 68,
+  "routes_skipped": 0,
+  "by_operator": {
+    "SOCOBUSES": {
+      "built": 29,
+      "skipped": 0
+    },
+    "AUTOLEGAL": {
+      "built": 5,
+      "skipped": 0
+    },
+    "GRAN CALDAS": {
+      "built": 8,
+      "skipped": 0
+    },
+    "METROPOLITANA": {
+      "built": 1,
+      "skipped": 0
+    },
+    "SERVITURISMO": {
+      "built": 2,
+      "skipped": 0
+    },
+    "SIDERAL": {
+      "built": 9,
+      "skipped": 0
+    },
+    "UNITRANS": {
+      "built": 11,
+      "skipped": 0
+    },
+    "CABLE AEREO": {
+      "built": 3,
+      "skipped": 0
+    }
+  },
+  "agencies": 8,
+  "routes": 68,
+  "trips": 280,
+  "stops": 2680,
+  "stops_estimated": 907,
+  "stops_osm": 126,
+  "routing": {
+    "graphhopper": true,
+    "cache_entries": 203,
+    "calls": 203,
+    "failures": 0
+  },
+  "assumptions": {
+    "bus": {
+      "average_speed_kmh": 14,
+      "service_windows": {
+        "WEEKDAY": [
+          "04:30",
+          "22:30"
+        ],
+        "SATURDAY": [
+          "06:00",
+          "21:00"
+        ],
+        "SUNDAY_HOLIDAY": [
+          "06:00",
+          "21:00"
+        ]
+      },
+      "service_windows_source": "Socobuses general service hours (https://socobuses.com/tourist?language=EN), applied to all bus operators as an assumption",
+      "default_headway_min": 10,
+      "stop_snap_m": 25,
+      "estimated_stop_spacing_m": 400,
+      "estimated_stop_merge_m": 40,
+      "max_bridge_gap_m": 2500
+    },
+    "cable": "Stations and line geometry from OpenStreetMap (data/osm/aerialways.json). Hours 06:00-22:00 and run times are assumptions (hours from the 2017 ColombiaInfo feed; run time from station distance at 5 m/s plus 30 s per intermediate station)."
+  }
+}
