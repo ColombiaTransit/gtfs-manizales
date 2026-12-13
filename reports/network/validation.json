@@ -1,7 +1,7 @@
 {
   "validator_version": "9.0.1",
   "totals": {
-    "WARNING": 97,
+    "WARNING": 37,
     "INFO": 9
   },
   "notices": [
@@ -23,73 +23,31 @@
     {
       "code": "stop_has_too_many_matches_for_shape",
       "severity": "WARNING",
-      "total": 18,
+      "total": 31,
       "example": {
         "tripCsvRowNumber": 228,
         "shapeId": "shp_sideral-450",
         "tripId": "sideral-450_WEEKDAY",
-        "stopTimeCsvRowNumber": 13639,
-        "stopId": "socobuses:ref_227",
-        "stopName": "Barrio los cedros",
+        "stopTimeCsvRowNumber": 13842,
+        "stopId": "socobuses:ref_199",
+        "stopName": "Estación de Servicio los cedros",
         "match": [
-          5.069785524519142,
-          -75.50083867596994
+          5.069636470997944,
+          -75.50096542127132
         ],
-        "matchCount": 22
-      }
-    },
-    {
-      "code": "stop_too_far_from_shape",
-      "severity": "WARNING",
-      "total": 60,
-      "example": {
-        "tripCsvRowNumber": 66,
-        "shapeId": "socobuses:shape_56",
-        "tripId": "socobuses:56_WEEKDAY_template",
-        "stopTimeCsvRowNumber": 1317,
-        "stopId": "socobuses:ref_56",
-        "stopName": "Gobernación de Caldas",
-        "match": [
-          5.070259411699279,
-          -75.51760084249628
-        ],
-        "geoDistanceToShape": 133.61915672172344
-      }
-    },
-    {
-      "code": "stops_match_shape_out_of_order",
-      "severity": "WARNING",
-      "total": 17,
-      "example": {
-        "tripCsvRowNumber": 63,
-        "shapeId": "socobuses:shape_55",
-        "tripId": "socobuses:55_WEEKDAY_template",
-        "stopTimeCsvRowNumber1": 1249,
-        "stopId1": "socobuses:ref_19",
-        "stopName1": "Parroquia la Santisima Trinidad",
-        "match1": [
-          5.062818389073954,
-          -75.49535970885336
-        ],
-        "stopTimeCsvRowNumber2": 1248,
-        "stopId2": "socobuses:55_21",
-        "stopName2": "Plaza 51",
-        "match2": [
-          5.061358309109996,
-          -75.49175991312993
-        ]
+        "matchCount": 21
       }
     },
     {
       "code": "stops_too_close",
       "severity": "WARNING",
-      "total": 1,
+      "total": 5,
       "example": {
-        "csvRowNumber1": 883,
+        "csvRowNumber1": 881,
         "stopId1": "osm_n631734227",
         "stopLat1": 5.063415,
         "stopLon1": -75.500084,
-        "csvRowNumber2": 1033,
+        "csvRowNumber2": 1055,
         "stopId2": "socobuses:ref_124",
         "stopLat2": 5.063403,
         "stopLon2": -75.500082
