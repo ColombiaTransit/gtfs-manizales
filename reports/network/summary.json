@@ -3,6 +3,11 @@
   "socobuses_source": "socobuses-api",
   "routes_built": 68,
   "routes_skipped": 0,
+  "arcgis_confidence": {
+    "high": 3,
+    "medium": 3,
+    "low": 30
+  },
   "by_operator": {
     "SOCOBUSES": {
       "built": 29,
