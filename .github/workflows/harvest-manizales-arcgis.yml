@@ -15,7 +15,7 @@ jobs:
       - name: Install HTTP client
         run: python -m pip install requests
       - name: Download every available route and mobility layer
-        run: python scripts/harvest_manizales_arcgis.py --output output/arcgis
+        run: python scripts/sources/harvest_manizales_arcgis.py --output output/arcgis
       - name: Upload original GeoJSON, schemas and manifest (even on partial failure)
         if: always()
         uses: actions/upload-artifact@v4

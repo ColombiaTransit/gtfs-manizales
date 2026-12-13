@@ -22,7 +22,7 @@ Onderzocht: 2026-11-01. Bron: bestaande Socobuses `site/routes/getRouteById` API
 2. Neem type 3 niet op als kandidaat-boarding-stop. Type 1 en 2 zijn uitsluitend kandidaat-haltes, tot haltevalidatie.
 3. Interpoleer uitsluitend als **geschatte** tussenliggende rijtijd tussen twee bruikbare controlepunten; markeer afgeleide tijden expliciet. Niet extrapoleren vóór het eerste of ná het laatste bevestigde controlepunt zonder afzonderlijke onderbouwing.
 4. Markeer 611r en 615i als geblokkeerd voor automatische timing. Los de bronafwijkingen eerst op of sluit deze richtingen uit van experimentele tijdgeneratie.
-5. `scripts/audit_timing_readiness.py` schrijft per bronroute een machineleesbare beoordeling. Het script genereert bewust geen `stop_times.txt`.
+5. `scripts/socobuses/audit_timing_readiness.py` schrijft per bronroute een machineleesbare beoordeling. Het script genereert bewust geen `stop_times.txt`.
 6. Officiële algemene diensturen (zie `docs/service-calendar-sources.md`) zijn **geen** bewijs van de eerste/laatste rit per richting.
 
 **Conclusie:** de bronanalyse van de rijtijden is afgerond. Betrouwbare, publiceerbare haltepassagetijden ontbreken nog. Een volledige experimentele dienstregeling vereist expliciete aannames, geverifieerde haltevolgorde en een afzonderlijke validatie.

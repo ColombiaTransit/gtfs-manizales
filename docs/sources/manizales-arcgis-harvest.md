@@ -1,6 +1,6 @@
 # Manizales ArcGIS harvest
 
-Run the manual workflow [Harvest Manizales ArcGIS](../.github/workflows/harvest-manizales-arcgis.yml). It inventories all feature layers and tables from:
+Run the manual workflow [Harvest Manizales ArcGIS](../../.github/workflows/harvest-manizales-arcgis.yml). It inventories all feature layers and tables from:
 
 - Municipal Manizales `MOVILIDAD/appTuristica/MapServer`: https://sig.manizales.gov.co/wadmzl/rest/services/MOVILIDAD/appTuristica/MapServer
 - Public `Rutas Servicio Publico` ArcGIS item `54eeb145d33a4033995bc61a0c35c436`, resolved via the ArcGIS Online item API to its actual service URL.
@@ -11,7 +11,7 @@ For every queryable layer the script stores source service metadata, layer schem
 
 Review the manifest for layers with `paradero`, `parada`, `bus`, `ruta` or `transporte` in their names, and compare route features against Socobuses route 627i/627r. This archive does **not** imply that municipal route records are current or that point features are validated boarding stops. No changes are made to the GTFS feed.
 
-To run locally: `pip install requests && python scripts/harvest_manizales_arcgis.py --output output/arcgis`.
+To run locally: `pip install requests && python scripts/sources/harvest_manizales_arcgis.py --output output/arcgis`.
 
 ## Eerste uitvoering — run 41333361116
 

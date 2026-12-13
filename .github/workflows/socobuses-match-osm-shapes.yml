@@ -37,7 +37,7 @@ jobs:
           }
       - name: Project saved OSM features onto route shapes
         run: |
-          python scripts/match_osm_shapes.py \
+          python scripts/socobuses/match_osm_shapes.py \
             --details source/route_details.json \
             --references source/reference_points.json \
             --osm data/osm_export.json \

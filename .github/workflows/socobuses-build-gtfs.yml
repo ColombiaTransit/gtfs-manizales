@@ -40,26 +40,26 @@ jobs:
       - name: Verify source and build GTFS draft
         run: |
           test -s source/route_details.json
-          python scripts/build_gtfs.py \
+          python scripts/socobuses/build_gtfs.py \
             --source source/route_details.json \
             --output output/gtfs \
             --start-date "${{ inputs.start_date }}" \
             --end-date "${{ inputs.end_date }}"
       - name: Audit route timing readiness
         run: |
-          python scripts/audit_timing_readiness.py \
+          python scripts/socobuses/audit_timing_readiness.py \
             --source source/route_details.json \
             --output output/research/timing_readiness.csv
       - name: Build experimental complete GTFS (estimated data)
         run: |
-          python scripts/build_experimental_gtfs.py \
+          python scripts/socobuses/build_experimental_gtfs.py \
             --source source/route_details.json \
             --output output/experimental_gtfs \
             --start-date "${{ inputs.start_date }}" \
             --end-date "${{ inputs.end_date }}"
       - name: Check experimental GTFS structure and exclusions
         run: |
-          python scripts/validate_experimental_gtfs.py \
+          python scripts/socobuses/validate_experimental_gtfs.py \
             --root output \
             --report output/validation/gtfs-consistency.json
       - name: Validate experimental GTFS with MobilityData validator

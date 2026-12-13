@@ -51,7 +51,7 @@ jobs:
           path: coverage/
       - name: Check unique OSM stop coordinates against nearest-reference API
         run: |
-          python scripts/validate_osm_stops_api.py \
+          python scripts/socobuses/validate_osm_stops_api.py \
             --candidates osm/stop_shape_candidates.json \
             --references source/reference_points.json \
             --coverage coverage/reference-coverage.json \

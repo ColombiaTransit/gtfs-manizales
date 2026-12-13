@@ -60,7 +60,7 @@ jobs:
           FLAGS=""
           if [ "$DOWNLOAD_ALL" = "true" ]; then FLAGS="--all"; fi
           if [ "$DETAILS_ONLY" = "true" ]; then FLAGS="--details-only"; fi
-          python scripts/probe_socobuses.py $FLAGS \
+          python scripts/socobuses/probe_socobuses.py $FLAGS \
             --max-requests "${{ inputs.max_requests }}" \
             --origin-offset "${{ inputs.origin_offset }}" \
             --max-origins "${{ inputs.max_origins }}" \
@@ -69,7 +69,7 @@ jobs:
       - name: Build GTFS draft
         if: success()
         run: |
-          python scripts/build_gtfs.py --start-date 2026-11-01 --end-date 2027-12-31
+          python scripts/socobuses/build_gtfs.py --start-date 2026-11-01 --end-date 2027-12-31
       - name: Save API cache
         if: success()
         uses: actions/cache/save@v4

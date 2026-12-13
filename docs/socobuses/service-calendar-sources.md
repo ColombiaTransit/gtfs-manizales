@@ -26,13 +26,13 @@ De dagtypefrequenties worden per route gelezen uit de Socobuses-API:
 `mondayToFridayTimeRoute`, `saturdayTimeRoute` en `sundayAndHolidaysTimeRoute`.
 De routecontroller toont deze waarden als benaderde frequentie. Voor zondag/feestdagen is frequentie 0 bevestigd als geen dienst (zie hieronder).
 
-`scripts/build_calendar.py` genereert de drie algemene GTFS-service-ID's en
+`scripts/socobuses/build_calendar.py` genereert de drie algemene GTFS-service-ID's en
 `calendar_dates.txt` met nationale Colombiaanse feestdagen via `holidays`.
 De keuze om op nationale feestdagen de zondagdienst te activeren sluit aan bij
 het op de website genoemde dagtype, maar lokale afwijkingen en route-uitzonderingen
 blijven te onderzoeken.
 
-`scripts/build_service_matrix.py` legt het bronvenster en de per-route
+`scripts/socobuses/build_service_matrix.py` legt het bronvenster en de per-route
 frequentiegegevens vast. Het script genereert **geen** fictieve ritten.
 Voor een definitieve `frequencies.txt` zijn per route/richting de werkelijke
 eerste en laatste vertrektijden en de toepasbaarheid van de frequentie nodig.
@@ -65,7 +65,7 @@ Bij het bouwen van `trips.txt` moeten alle richtingsritten dezelfde gegroepeerde
 
 ## Experimentele frequentieplanning (2026-11-01)
 
-`scripts/build_experimental_gtfs.py` gebruikt nu per dagtype de op de officiële Socobuses-pagina gepubliceerde **algemene** dienstvensters: WEEKDAY 04:30–22:30, SATURDAY 06:00–21:00 en SUNDAY_HOLIDAY 06:00–21:00. De bron-URL wordt meegeleverd in `research/frequency_windows.json`.
+`scripts/socobuses/build_experimental_gtfs.py` gebruikt nu per dagtype de op de officiële Socobuses-pagina gepubliceerde **algemene** dienstvensters: WEEKDAY 04:30–22:30, SATURDAY 06:00–21:00 en SUNDAY_HOLIDAY 06:00–21:00. De bron-URL wordt meegeleverd in `research/frequency_windows.json`.
 
 Per bronrichting wordt de positieve API-frequentie in minuten omgezet naar `frequencies.txt.headway_secs` (minuten × 60), met `exact_times=0`. Bij frequentie 0 of een ongeldige waarde wordt voor die richting en dat dagtype geen template-trip of frequentie gemaakt. Het bijbehorende `trips.txt`-record gebruikt de gegroepeerde lijncode en de eigen `direction_id` en `shape_id`.
 
@@ -77,6 +77,6 @@ GitHub Actions-run [41332081262](https://github.com/ColombiaTransit/gtfs-socobus
 
 Het artifact toont: 30 lijnen in de conservatieve feed, 29 lijnen in de experimentele feed, 148 template-trips, 148 frequenties en 4.437 stop-times. De uitsluitingslijst bevat 17 regels: 10 ontbrekende zondagfrequenties, 2 ontbrekende eindcontrolepunten (bronroute-ID 37 en 82), 1 zonder positieve tijdcontrolepunten (52), 1 niet-monotone tijdreeks (63) en 2 zonder voldoende geometrie (89, 90). Dit zijn **meldingen**, geen 17 verschillende uitgesloten routes; de zondagmeldingen betreffen alleen die dagsoort.
 
-`scripts/validate_experimental_gtfs.py` voert nu een structurele controle uit op verwijzingen, tijdvolgorde, frequentie-/templatekoppelingen, dagtypevensters, uitgesloten timingroutes en afwezige zondagtemplates. Het resultaat wordt `output/validation/gtfs-consistency.json`. De workflow bewaart daarnaast de uitvoer van de MobilityData-validator als `output/validation/validator.log`, naast eventuele rapportbestanden.
+`scripts/socobuses/validate_experimental_gtfs.py` voert nu een structurele controle uit op verwijzingen, tijdvolgorde, frequentie-/templatekoppelingen, dagtypevensters, uitgesloten timingroutes en afwezige zondagtemplates. Het resultaat wordt `output/validation/gtfs-consistency.json`. De workflow bewaart daarnaast de uitvoer van de MobilityData-validator als `output/validation/validator.log`, naast eventuele rapportbestanden.
 
 Deze controles kunnen geen werkelijke halteposities, rijtijden of vertrektijden bevestigen. De feed blijft **EXPERIMENTAL ONLY — DO NOT PUBLISH**. Voer de workflow opnieuw uit om de nieuwe controles en het validatorrapport te beoordelen.

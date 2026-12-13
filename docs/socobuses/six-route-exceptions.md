@@ -13,6 +13,6 @@ Bron: `route_details.json` uit API-probe-artifact 13087188371, vergeleken met GT
 
 ## Implementatie
 
-`scripts/build_experimental_gtfs.py` kan nu uitsluitend bij een **expliciet genoemde eindbestemming** met een positief type-1-controlepunt de **daarna** voorkomende ongetimede referenties negeren. Daarmee kan 604i weer een experimentele template krijgen, zonder een tijd voor Ecoparque los Yarumos te verzinnen. Deze ingreep is alleen voor de experimentele feed. Het oorspronkelijke bronbestand en de conservatieve export blijven intact.
+`scripts/socobuses/build_experimental_gtfs.py` kan nu uitsluitend bij een **expliciet genoemde eindbestemming** met een positief type-1-controlepunt de **daarna** voorkomende ongetimede referenties negeren. Daarmee kan 604i weer een experimentele template krijgen, zonder een tijd voor Ecoparque los Yarumos te verzinnen. Deze ingreep is alleen voor de experimentele feed. Het oorspronkelijke bronbestand en de conservatieve export blijven intact.
 
 **Open:** 611r, 615i en 625r vragen bronverificatie van reistijden. 627i/r vragen een routegeometrie uit een controleerbare bron; referentiepunten alleen zijn onvoldoende om een werkelijk wegtracé te reconstrueren. De geautomatiseerde build en MobilityData-validatie moeten opnieuw draaien om de wijziging te bevestigen. De haltes blijven ongevalideerd en de feed mag niet worden gepubliceerd.

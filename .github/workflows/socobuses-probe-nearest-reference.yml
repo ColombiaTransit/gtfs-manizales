@@ -28,7 +28,7 @@ jobs:
       - name: Probe all known reference point candidates
         run: |
           test -s source/route_details.json
-          python scripts/probe_nearest_reference.py --source source/route_details.json --references source/reference_points.json
+          python scripts/socobuses/probe_nearest_reference.py --source source/route_details.json --references source/reference_points.json
       - uses: actions/upload-artifact@v4
         with:
           name: socobuses-nearest-reference-probe

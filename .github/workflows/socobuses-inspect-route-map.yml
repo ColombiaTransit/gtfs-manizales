@@ -14,7 +14,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Inspect route-page scripts
-        run: python scripts/inspect_route_map.py
+        run: python scripts/socobuses/inspect_route_map.py
       - uses: actions/upload-artifact@v4
         with:
           name: socobuses-map-javascript-research

@@ -24,7 +24,7 @@ jobs:
           github-token: ${{ github.token }}
           path: source/
       - name: Analyze source intervals and control point times
-        run: python scripts/audit_route_timings.py --details source/route_details.json
+        run: python scripts/socobuses/audit_route_timings.py --details source/route_details.json
       - uses: actions/upload-artifact@v4
         with:
           name: socobuses-timing-audit

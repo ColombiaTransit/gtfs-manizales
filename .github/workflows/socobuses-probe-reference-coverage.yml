@@ -45,7 +45,7 @@ jobs:
           path: previous/
       - name: Discover reference IDs along route geometries
         run: |
-          python scripts/probe_reference_coverage.py \
+          python scripts/socobuses/probe_reference_coverage.py \
             --source source/route_details.json \
             --references source/reference_points.json \
             --previous previous/nearest-reference-probe.json \
