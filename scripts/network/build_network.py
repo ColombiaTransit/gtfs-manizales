@@ -1,0 +1,568 @@
+#!/usr/bin/env python3
+"""Build the EXPERIMENTAL Manizales urban network GTFS.
+
+Combines:
+- Socobuses: the experimental feed built from the Socobuses route API
+  (scripts/socobuses/build_experimental_gtfs.py), when available;
+- the other bus operators (and Socobuses as fallback) from the municipal
+  ArcGIS layer "Rutas Servicio Publico" (2016): unordered route fragments are
+  chained into one path per route, stops come from OpenStreetMap where present
+  and are estimated along the path elsewhere, run times come from distance at
+  an assumed average speed, headways from the layer's HEADWAY field;
+- Cable Aéreo lines 1-3 from OpenStreetMap stations and gondola ways.
+
+Everything not observed is an assumption from config/network.json and is
+reported in the research output. Never publish this as an official timetable.
+"""
+import argparse
+import csv
+import json
+import math
+import os
+import re
+import statistics
+import sys
+import urllib.parse
+import urllib.request
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "socobuses"))
+from build_calendar import generate as generate_calendar  # noqa: E402
+
+SERVICES = ("WEEKDAY", "SATURDAY", "SUNDAY_HOLIDAY")
+
+
+# ---------------------------------------------------------------- geometry
+def hav(a, b):
+    """Distance in metres between (lat, lon) points."""
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = (math.sin((la2 - la1) / 2) ** 2
+         + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2)
+    return 2 * 6371000 * math.asin(math.sqrt(min(1.0, h)))
+
+
+def xy(p, lat0):
+    return (p[1] * 111320 * math.cos(math.radians(lat0)), p[0] * 110540)
+
+
+def project(point, a, b, lat0):
+    """Return (distance m, fraction along a-b) of point projected onto a-b."""
+    px, py = xy(point, lat0)
+    ax, ay = xy(a, lat0)
+    bx, by = xy(b, lat0)
+    dx, dy = bx - ax, by - ay
+    seg2 = dx * dx + dy * dy
+    t = 0.0 if seg2 == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / seg2))
+    cx, cy = ax + t * dx, ay + t * dy
+    return math.hypot(px - cx, py - cy), t
+
+
+def cumulative(path):
+    out = [0.0]
+    for i in range(1, len(path)):
+        out.append(out[-1] + hav(path[i - 1], path[i]))
+    return out
+
+
+def point_at(path, cum, dist):
+    for i in range(1, len(path)):
+        if cum[i] >= dist:
+            seg = cum[i] - cum[i - 1]
+            t = 0 if seg == 0 else (dist - cum[i - 1]) / seg
+            a, b = path[i - 1], path[i]
+            return (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))
+    return path[-1]
+
+
+def chain_parts(parts, bridge=None, min_gap_m=30):
+    """Chain unordered line parts into one path, greedily by nearest endpoint.
+
+    Gaps above min_gap_m are filled by bridge(a, b) (road routing) when it
+    returns points, otherwise by a straight line. Returns (path, gaps) where
+    gaps lists (straight-line metres, "routed"|"straight").
+    """
+    uniq, seen = [], set()
+    for p in parts:
+        if len(p) < 2:
+            continue
+        key = tuple((round(a, 6), round(b, 6)) for a, b in p)
+        if key in seen or tuple(reversed(key)) in seen:
+            continue
+        seen.add(key)
+        uniq.append(p)
+    if not uniq:
+        return [], []
+    ends = [(p[0], p[-1]) for p in uniq]
+
+    def isolation(i, end):
+        pt = ends[i][end]
+        return min((hav(pt, ends[j][e]) for j in range(len(uniq)) if j != i for e in (0, 1)),
+                   default=0)
+    # Start at the most isolated endpoint: likely a terminus.
+    start_i, start_end = max(((i, e) for i in range(len(uniq)) for e in (0, 1)),
+                             key=lambda ie: isolation(*ie))
+    first = uniq[start_i] if start_end == 0 else list(reversed(uniq[start_i]))
+    path, used, gaps = list(first), {start_i}, []
+    while len(used) < len(uniq):
+        tail = path[-1]
+        best = min(((hav(tail, ends[j][e]), j, e) for j in range(len(uniq)) if j not in used
+                    for e in (0, 1)))
+        dist, j, e = best
+        nxt = uniq[j] if e == 0 else list(reversed(uniq[j]))
+        if dist > min_gap_m:
+            routed = bridge(tail, nxt[0]) if bridge else None
+            gaps.append((round(dist), "routed" if routed else "straight"))
+            if routed:
+                path.extend(routed[1:-1])
+            path.extend(nxt)
+        else:
+            path.extend(nxt[1:])
+        used.add(j)
+    return path, gaps
+
+
+class Router:
+    """Road routing between fragment ends via GraphHopper, with a JSON cache."""
+
+    def __init__(self, base, cache_path):
+        self.base = (base.rstrip("/") + "/") if base else ""
+        self.cache_path = cache_path
+        self.cache = json.loads(cache_path.read_text()) if cache_path and cache_path.exists() else {}
+        self.calls = self.failures = 0
+        self.path_prefix = None
+
+    def __call__(self, a, b):
+        key = f"{a[0]:.5f},{a[1]:.5f};{b[0]:.5f},{b[1]:.5f}"
+        if key in self.cache:
+            return self.cache[key]
+        if not self.base:
+            return None
+        q = urllib.parse.urlencode([("point", f"{a[0]},{a[1]}"), ("point", f"{b[0]},{b[1]}"),
+                                    ("profile", "bus"), ("points_encoded", "false"),
+                                    ("instructions", "false"), ("calc_points", "true")])
+        prefixes = [self.path_prefix] if self.path_prefix else ["route", "api/1/route"]
+        for prefix in prefixes:
+            self.calls += 1
+            try:
+                req = urllib.request.Request(self.base + prefix + "?" + q,
+                                             headers={"User-Agent": "gtfs-manizales"})
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    data = json.load(r)
+                pts = [[round(c[1], 6), round(c[0], 6)]
+                       for c in data["paths"][0]["points"]["coordinates"]]
+                self.path_prefix = prefix
+                self.cache[key] = pts
+                return pts
+            except Exception:  # noqa: BLE001 - try next prefix, then fall back
+                continue
+        self.failures += 1
+        self.cache[key] = None
+        return None
+
+    def save(self):
+        if self.cache_path and self.base:
+            self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+            self.cache_path.write_text(json.dumps(self.cache, sort_keys=True) + "\n")
+
+
+# ---------------------------------------------------------------- helpers
+def write_csv(path, fields, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def read_csv(path):
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def hms(seconds):
+    seconds = int(round(seconds))
+    return f"{seconds // 3600:02d}:{seconds % 3600 // 60:02d}:{seconds % 60:02d}"
+
+
+def to_s(hhmm):
+    h, m = hhmm.split(":")
+    return int(h) * 3600 + int(m) * 60
+
+
+def clean_name(text):
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    return re.sub(r"\s*-\s*", " - ", text)
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "", text.lower())
+
+
+class Feed:
+    def __init__(self):
+        self.agencies, self.routes, self.stops, self.trips = {}, [], {}, []
+        self.stop_times, self.frequencies, self.shapes = [], [], []
+        self.est_stops = []  # (stop_id, (lat, lon)) for reuse of estimated stops
+
+    def add_stop(self, stop_id, name, lat, lon, **extra):
+        if stop_id not in self.stops:
+            self.stops[stop_id] = {"stop_id": stop_id, "stop_name": name or stop_id,
+                                   "stop_lat": round(lat, 6), "stop_lon": round(lon, 6), **extra}
+        return stop_id
+
+    def estimated_stop(self, pt, merge_m, name):
+        for sid, p in self.est_stops:
+            if hav(p, pt) <= merge_m:
+                return sid
+        sid = f"est_{len(self.est_stops) + 1:04d}"
+        self.est_stops.append((sid, pt))
+        return self.add_stop(sid, name, pt[0], pt[1])
+
+
+# ---------------------------------------------------------------- OSM stops
+def load_osm_stops(path):
+    stops = []
+    if not path.exists():
+        return stops
+    for el in json.loads(path.read_text())["elements"]:
+        tags = el.get("tags", {})
+        if tags.get("public_transport") == "stop_position":
+            continue  # use platforms / highway=bus_stop only
+        if "lat" in el:
+            lat, lon = el["lat"], el["lon"]
+        elif "center" in el:
+            lat, lon = el["center"]["lat"], el["center"]["lon"]
+        else:
+            continue
+        stops.append({"id": f"osm_{el['type'][0]}{el['id']}", "name": tags.get("name"),
+                      "pt": (lat, lon)})
+    return stops
+
+
+def stops_on_path(path, cum, osm_stops, snap_m, min_sep_m=300):
+    """OSM stops within snap_m of the path, as (along_m, stop) sorted by along."""
+    lat0 = path[0][0]
+    found = []
+    for stop in osm_stops:
+        cands = []
+        for i in range(1, len(path)):
+            a, b = path[i - 1], path[i]
+            # cheap bounding check (~snap_m in degrees)
+            pad = snap_m / 100000
+            if not (min(a[0], b[0]) - pad <= stop["pt"][0] <= max(a[0], b[0]) + pad
+                    and min(a[1], b[1]) - pad <= stop["pt"][1] <= max(a[1], b[1]) + pad):
+                continue
+            d, t = project(stop["pt"], a, b, lat0)
+            if d <= snap_m:
+                cands.append((cum[i - 1] + t * (cum[i] - cum[i - 1]), d))
+        cands.sort()
+        cluster = []
+        for along, d in cands:  # one occurrence per pass along the path
+            if cluster and along - cluster[-1][0] > min_sep_m:
+                found.append((min(cluster, key=lambda c: c[1])[0], stop))
+                cluster = []
+            cluster.append((along, d))
+        if cluster:
+            found.append((min(cluster, key=lambda c: c[1])[0], stop))
+    return sorted(found, key=lambda x: x[0])
+
+
+# ---------------------------------------------------------------- ArcGIS
+def arcgis_routes(path):
+    by_route = defaultdict(list)
+    for f in json.loads(path.read_text())["features"]:
+        by_route[(f["properties"]["EMPRESA"], f["properties"]["RUTA"])].append(f)
+    return by_route
+
+
+def feature_parts(f):
+    g = f.get("geometry") or {}
+    coords = [g["coordinates"]] if g.get("type") == "LineString" else g.get("coordinates", [])
+    return [[(c[1], c[0]) for c in part] for part in coords]
+
+
+def build_arcgis_bus(feed, cfg, arcgis_path, osm_stops, skip_operators, report, router=None):
+    bus = cfg["bus"]
+    speed = bus["average_speed_kmh"] / 3.6
+    routes = arcgis_routes(arcgis_path)
+    nonzero = defaultdict(list)
+    for (op, _), feats in routes.items():
+        h = feats[0]["properties"].get("HEADWAY") or 0
+        if h > 0:
+            nonzero[op].append(h)
+    for (op, ruta), feats in sorted(routes.items()):
+        if op in skip_operators or op == "CABLE AEREO":
+            continue
+        props = feats[0]["properties"]
+        opcfg = cfg["operators"][op]
+        agency = opcfg["agency_id"]
+        feed.agencies[agency] = opcfg
+        parts = [p for f in feats for p in feature_parts(f)]
+        path, gaps = chain_parts(parts, router)
+        path = [tuple(p) for p in path]
+        entry = {"source": "arcgis-2016", "operator": op, "ruta": ruta,
+                 "name": clean_name(props.get("NOMBRE_RUT")), "vehicle": props.get("VEHICULO"),
+                 "features": len(feats), "parts": len(parts), "gaps_m": gaps}
+        if len(path) < 2:
+            entry["status"] = "skipped: no geometry"
+            report.append(entry)
+            continue
+        cum = cumulative(path)
+        straight = [g for g, how in gaps if how == "straight"]
+        if straight and max(straight) > bus["max_bridge_gap_m"]:
+            entry["status"] = f"skipped: unrouted gap {max(straight)} m above max_bridge_gap_m"
+            report.append(entry)
+            continue
+        route_id = f"{agency}-{ruta}"
+        name = entry["name"]
+        feed.routes.append({"route_id": route_id, "agency_id": agency,
+                            "route_short_name": str(ruta), "route_long_name": name,
+                            "route_type": 3})
+        shape_id = f"shp_{route_id}"
+        feed.shapes.extend({"shape_id": shape_id, "shape_pt_lat": round(p[0], 6),
+                            "shape_pt_lon": round(p[1], 6), "shape_pt_sequence": i + 1,
+                            "shape_dist_traveled": round(cum[i], 1)}
+                           for i, p in enumerate(path))
+        # stops: OSM where available, estimated in between
+        osm_hits = stops_on_path(path, cum, osm_stops, bus["stop_snap_m"])
+        seq = [(along, feed.add_stop(s["id"], s["name"] or "Parada (OSM)", *s["pt"]), "osm")
+               for along, s in osm_hits]
+        spacing = bus["estimated_stop_spacing_m"]
+        marks = [0.0] + [d for d in frange(spacing, cum[-1], spacing)] + [cum[-1]]
+        for along in marks:
+            if any(abs(along - a) < spacing / 2 for a, _, _ in seq):
+                continue
+            pt = point_at(path, cum, along)
+            sid = feed.estimated_stop(pt, bus["estimated_stop_merge_m"], "Parada estimada")
+            seq.append((along, sid, "estimated"))
+        seq.sort(key=lambda x: x[0])
+        dedup = []
+        for item in seq:
+            if dedup and dedup[-1][1] == item[1]:
+                continue
+            dedup.append(item)
+        seq = dedup
+        headway = props.get("HEADWAY") or 0
+        headway_src = "arcgis HEADWAY"
+        if headway <= 0:
+            headway = (statistics.median(nonzero[op]) if nonzero[op]
+                       else bus["default_headway_min"])
+            headway_src = "operator median (HEADWAY missing)" if nonzero[op] else "default"
+        headsign = name.split(" - ")[-1] if " - " in name else name
+        for service in SERVICES:
+            start, end = bus["service_windows"][service]
+            trip_id = f"{route_id}_{service}"
+            feed.trips.append({"route_id": route_id, "service_id": service, "trip_id": trip_id,
+                               "shape_id": shape_id, "direction_id": 0,
+                               "trip_headsign": headsign})
+            for n, (along, sid, _) in enumerate(seq):
+                t = hms(to_s(start) + along / speed)
+                feed.stop_times.append({"trip_id": trip_id, "arrival_time": t,
+                                        "departure_time": t, "stop_id": sid,
+                                        "stop_sequence": n + 1,
+                                        "shape_dist_traveled": round(along, 1),
+                                        "timepoint": 0})
+            feed.frequencies.append({"trip_id": trip_id, "start_time": hms(to_s(start)),
+                                     "end_time": hms(to_s(end)),
+                                     "headway_secs": int(round(headway * 60)),
+                                     "exact_times": 0})
+        entry.update({"status": "built", "route_id": route_id,
+                      "length_m": round(cum[-1]), "run_time_min": round(cum[-1] / speed / 60, 1),
+                      "stops_osm": sum(1 for x in seq if x[2] == "osm"),
+                      "stops_estimated": sum(1 for x in seq if x[2] == "estimated"),
+                      "headway_min": round(headway, 2), "headway_source": headway_src,
+                      "gaps_routed": sum(1 for _, h in gaps if h == "routed"),
+                      "gaps_straight": len(straight)})
+        report.append(entry)
+
+
+def frange(start, stop, step):
+    x = start
+    while x < stop - step / 2:
+        yield x
+        x += step
+
+
+# ---------------------------------------------------------------- Socobuses
+def merge_socobuses(feed, cfg, src, report):
+    routes = read_csv(src / "routes.txt")
+    if not routes:
+        return False
+    opcfg = cfg["operators"]["SOCOBUSES"]
+    feed.agencies[opcfg["agency_id"]] = opcfg
+    p = "socobuses"
+    for r in routes:
+        feed.routes.append({**r, "route_id": f"{p}-{r['route_id']}", "agency_id": opcfg["agency_id"]})
+        report.append({"source": "socobuses-api", "operator": "SOCOBUSES",
+                       "ruta": r["route_short_name"], "status": "built",
+                       "route_id": f"{p}-{r['route_id']}"})
+    for s in read_csv(src / "stops.txt"):
+        feed.add_stop(f"{p}:{s['stop_id']}", s["stop_name"], float(s["stop_lat"]),
+                      float(s["stop_lon"]))
+    for t in read_csv(src / "trips.txt"):
+        feed.trips.append({**t, "route_id": f"{p}-{t['route_id']}", "trip_id": f"{p}:{t['trip_id']}",
+                           "shape_id": f"{p}:{t['shape_id']}" if t.get("shape_id") else ""})
+    for st in read_csv(src / "stop_times.txt"):
+        feed.stop_times.append({**st, "trip_id": f"{p}:{st['trip_id']}",
+                                "stop_id": f"{p}:{st['stop_id']}", "timepoint": 0})
+    for fr in read_csv(src / "frequencies.txt"):
+        feed.frequencies.append({**fr, "trip_id": f"{p}:{fr['trip_id']}"})
+    for sh in read_csv(src / "shapes.txt"):
+        feed.shapes.append({**sh, "shape_id": f"{p}:{sh['shape_id']}"})
+    return True
+
+
+# ---------------------------------------------------------------- cable
+def build_cable(feed, cfg, aerialways_path, report):
+    cc = cfg["cable"]
+    opcfg = cfg["operators"]["CABLE AEREO"]
+    elements = {(e["type"], e["id"]): e for e in json.loads(aerialways_path.read_text())["elements"]}
+
+    def center(osm_id):
+        e = elements.get(("way", osm_id)) or elements.get(("node", osm_id))
+        if e is None:
+            raise KeyError(f"OSM station {osm_id} missing from snapshot")
+        if "lat" in e:
+            return (e["lat"], e["lon"]), e.get("tags", {}).get("name")
+        geom = e["geometry"]
+        return ((sum(g["lat"] for g in geom) / len(geom), sum(g["lon"] for g in geom) / len(geom)),
+                e.get("tags", {}).get("name"))
+    feed.agencies[opcfg["agency_id"]] = opcfg
+    start, end = cc["hours"]
+    for line in cc["lines"]:
+        try:
+            stations = [(sid, *center(sid)) for sid in line["stations"]]
+            way = elements[("way", line["osm_way"])]
+        except KeyError as exc:
+            report.append({"source": "osm", "operator": "CABLE AEREO", "ruta": line["id"],
+                           "status": f"skipped: {exc}"})
+            continue
+        route_id = f"cable-{line['id']}"
+        feed.routes.append({"route_id": route_id, "agency_id": opcfg["agency_id"],
+                            "route_short_name": line["id"], "route_long_name": line["name"],
+                            "route_type": 6})
+        geom = [(g["lat"], g["lon"]) for g in way["geometry"]]
+        if hav(geom[0], stations[0][1]) > hav(geom[-1], stations[0][1]):
+            geom.reverse()
+        for direction, order in ((0, stations), (1, list(reversed(stations)))):
+            shape_id = f"shp_{route_id}_{direction}"
+            g = geom if direction == 0 else list(reversed(geom))
+            feed.shapes.extend({"shape_id": shape_id, "shape_pt_lat": p[0], "shape_pt_lon": p[1],
+                                "shape_pt_sequence": i + 1} for i, p in enumerate(g))
+            for service in SERVICES:
+                trip_id = f"{route_id}_{direction}_{service}"
+                feed.trips.append({"route_id": route_id, "service_id": service,
+                                   "trip_id": trip_id, "shape_id": shape_id,
+                                   "direction_id": direction, "trip_headsign": order[-1][2]})
+                t = to_s(start)
+                for n, (osm_id, pt, name) in enumerate(order):
+                    if n:
+                        t += hav(order[n - 1][1], pt) / cc["speed_ms"]
+                    sid = feed.add_stop(f"cable_{osm_id}", f"Estación {name}", pt[0], pt[1])
+                    arr = t
+                    dep = t + (cc["dwell_s"] if 0 < n < len(order) - 1 else 0)
+                    feed.stop_times.append({"trip_id": trip_id, "arrival_time": hms(arr),
+                                            "departure_time": hms(dep), "stop_id": sid,
+                                            "stop_sequence": n + 1, "timepoint": 0})
+                    t = dep
+                feed.frequencies.append({"trip_id": trip_id, "start_time": hms(to_s(start)),
+                                         "end_time": hms(to_s(end)),
+                                         "headway_secs": cc["headway_min"] * 60, "exact_times": 0})
+        report.append({"source": "osm", "operator": "CABLE AEREO", "ruta": line["id"],
+                       "name": line["name"], "status": "built", "route_id": route_id,
+                       "stations": [s[2] for s in stations]})
+
+
+# ---------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", type=Path, default=Path("config/network.json"))
+    ap.add_argument("--arcgis", type=Path, default=Path("data/arcgis/rutas_servicio_publico.geojson"))
+    ap.add_argument("--osm-stops", type=Path, default=Path("data/osm/bus_stops.json"))
+    ap.add_argument("--osm-aerialways", type=Path, default=Path("data/osm/aerialways.json"))
+    ap.add_argument("--socobuses-feed", type=Path,
+                    help="Directory with the Socobuses experimental GTFS (optional)")
+    ap.add_argument("--routing-cache", type=Path, default=Path("data/routing/graphhopper_bridges.json"))
+    ap.add_argument("--output", type=Path, default=Path("build/gtfs"))
+    ap.add_argument("--report", type=Path, default=Path("build/report"))
+    ap.add_argument("--start-date", type=date.fromisoformat, required=True)
+    ap.add_argument("--end-date", type=date.fromisoformat, required=True)
+    a = ap.parse_args()
+    cfg = json.loads(a.config.read_text(encoding="utf-8"))
+    feed, report = Feed(), []
+    skip = set()
+    socobuses_from_api = bool(a.socobuses_feed and merge_socobuses(feed, cfg, a.socobuses_feed, report))
+    if socobuses_from_api:
+        skip.add("SOCOBUSES")
+    router = Router(os.environ.get("GRAPHHOPPER_URL", ""), a.routing_cache)
+    build_arcgis_bus(feed, cfg, a.arcgis, load_osm_stops(a.osm_stops), skip, report, router)
+    router.save()
+    build_cable(feed, cfg, a.osm_aerialways, report)
+
+    out = a.output
+    write_csv(out / "agency.txt", ["agency_id", "agency_name", "agency_url", "agency_timezone",
+                                   "agency_lang"],
+              [{"agency_id": c["agency_id"], "agency_name": c["name"], "agency_url": c["url"],
+                "agency_timezone": "America/Bogota", "agency_lang": "es"}
+               for c in sorted(feed.agencies.values(), key=lambda c: c["agency_id"])])
+    write_csv(out / "routes.txt", ["route_id", "agency_id", "route_short_name", "route_long_name",
+                                   "route_type"], feed.routes)
+    write_csv(out / "stops.txt", ["stop_id", "stop_name", "stop_lat", "stop_lon"],
+              sorted(feed.stops.values(), key=lambda s: s["stop_id"]))
+    used_services = {t["service_id"] for t in feed.trips}
+    write_csv(out / "trips.txt", ["route_id", "service_id", "trip_id", "trip_headsign",
+                                  "direction_id", "shape_id"], feed.trips)
+    write_csv(out / "stop_times.txt", ["trip_id", "arrival_time", "departure_time", "stop_id",
+                                       "stop_sequence", "shape_dist_traveled", "timepoint"],
+              feed.stop_times)
+    write_csv(out / "frequencies.txt", ["trip_id", "start_time", "end_time", "headway_secs",
+                                        "exact_times"], feed.frequencies)
+    write_csv(out / "shapes.txt", ["shape_id", "shape_pt_lat", "shape_pt_lon", "shape_pt_sequence",
+                                   "shape_dist_traveled"], feed.shapes)
+    generate_calendar(a.start_date, a.end_date, out)
+    f = cfg["feed"]
+    write_csv(out / "feed_info.txt", ["feed_publisher_name", "feed_publisher_url", "feed_lang",
+                                      "feed_start_date", "feed_end_date", "feed_version"],
+              [{"feed_publisher_name": f["publisher_name"], "feed_publisher_url": f["publisher_url"],
+                "feed_lang": f["lang"], "feed_start_date": a.start_date.strftime("%Y%m%d"),
+                "feed_end_date": a.end_date.strftime("%Y%m%d"),
+                "feed_version": "experimental-" + date.today().isoformat()}])
+    assert used_services <= set(SERVICES)
+
+    rep = a.report
+    rep.mkdir(parents=True, exist_ok=True)
+    built = [r for r in report if r["status"] == "built"]
+    by_op = defaultdict(lambda: {"built": 0, "skipped": 0})
+    for r in report:
+        by_op[r["operator"]]["built" if r["status"] == "built" else "skipped"] += 1
+    est = sum(1 for s in feed.stops if s.startswith("est_"))
+    summary = {
+        "warning": "EXPERIMENTAL: geometry from 2016 municipal data, estimated stops and run "
+                   "times, assumed service windows. Not an official timetable.",
+        "socobuses_source": "socobuses-api" if socobuses_from_api else "arcgis-2016",
+        "routes_built": len(built), "routes_skipped": len(report) - len(built),
+        "by_operator": by_op, "agencies": len(feed.agencies), "routes": len(feed.routes),
+        "trips": len(feed.trips), "stops": len(feed.stops),
+        "stops_estimated": est, "stops_osm": sum(1 for s in feed.stops if s.startswith("osm_")),
+        "routing": {"graphhopper": bool(router.base), "cache_entries": len(router.cache),
+                    "calls": router.calls, "failures": router.failures},
+        "assumptions": {"bus": cfg["bus"], "cable": cfg["cable"]["source_note"]},
+    }
+    (rep / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
+                                      encoding="utf-8")
+    write_csv(rep / "routes.csv", ["operator", "ruta", "name", "source", "status", "route_id",
+                                   "vehicle", "length_m", "run_time_min", "headway_min",
+                                   "headway_source", "stops_osm", "stops_estimated", "features",
+                                   "parts", "gaps_routed", "gaps_straight", "gaps_m"],
+              [{**r, "gaps_m": " ".join(f"{g}{'r' if h == 'routed' else 's'}"
+                                        for g, h in r.get("gaps_m", []))} for r in report])
+    print(json.dumps({k: v for k, v in summary.items() if k != "assumptions"}, indent=2,
+                     ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

@@ -48,6 +48,8 @@ def main():
     p.add_argument("--max-destinations", type=int, default=12)
     p.add_argument("--max-routes", type=int, default=50)
     p.add_argument("--delay", type=float, default=1.5)
+    p.add_argument("--route-ids", default="",
+                   help="Seed route IDs for direct detail download, e.g. '1-150' (implies --details-only)")
     a = p.parse_args()
     if not (0 <= a.origin_offset <= 500 and 1 <= a.max_origins <= 20
             and 1 <= a.max_destinations <= 20 and 1 <= a.max_routes <= 100
@@ -98,6 +100,12 @@ def main():
     destinations_cache = read(CACHE / "destinations.json", {})
     errors = []
     new_filters = 0
+    if a.route_ids:
+        a.details_only = True
+        for part in a.route_ids.split(","):
+            lo, _, hi = part.strip().partition("-")
+            for rid in range(int(lo), int(hi or lo) + 1):
+                index.setdefault(str(rid), {"routeId": rid, "seeded": True})
     for origin in ([] if a.details_only else origins):
         key = str(origin)
         if key not in destinations_cache:
@@ -157,6 +165,8 @@ def main():
             if isinstance(result, dict) and result.get("status") and result.get("getRouteById"):
                 details[route_id] = result
                 write(CACHE / "route_details.json", details)
+            elif index[route_id].get("seeded"):
+                index.pop(route_id)  # seeded ID that does not exist
             else:
                 errors.append({"stage": "detail", "routeId": route_id,
                                "error": "Unexpected response"})
