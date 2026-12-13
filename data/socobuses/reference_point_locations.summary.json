@@ -1,0 +1,13 @@
+{
+ "reference_points_used_by_routes": 165,
+ "api_calls_this_run": 1211,
+ "cached_queries": 1211,
+ "stopped": null,
+ "status": {
+  "no hits": 14,
+  "too few circles (1)": 3,
+  "too few circles (2)": 1,
+  "too few circles (3)": 1,
+  "verified": 146
+ }
+}
