@@ -368,7 +368,8 @@ def feature_parts(f):
     return [[(c[1], c[0]) for c in part] for part in coords]
 
 
-def build_arcgis_bus(feed, cfg, arcgis_path, osm_stops, skip_operators, report, router=None):
+def build_arcgis_bus(feed, cfg, arcgis_path, osm_stops, skip_operators, report, router=None,
+                     paths_out=None):
     bus = cfg["bus"]
     speed = bus["average_speed_kmh"] / 3.6
     routes = arcgis_routes(arcgis_path)
@@ -378,7 +379,13 @@ def build_arcgis_bus(feed, cfg, arcgis_path, osm_stops, skip_operators, report, 
         if h > 0:
             nonzero[op].append(h)
     for (op, ruta), feats in sorted(routes.items()):
-        if op in skip_operators or op == "CABLE AEREO":
+        if op == "CABLE AEREO":
+            continue
+        if op in skip_operators:
+            if paths_out is not None:  # still reconstruct for calibration only
+                path, _ = chain_features(feats, router)
+                if len(path) > 1:
+                    paths_out[(op, ruta)] = path
             continue
         props = feats[0]["properties"]
         opcfg = cfg["operators"][op]
@@ -394,6 +401,8 @@ def build_arcgis_bus(feed, cfg, arcgis_path, osm_stops, skip_operators, report, 
             report.append(entry)
             continue
         path = [pt for i, pt in enumerate(path) if i == 0 or pt != path[i - 1]]
+        if paths_out is not None and len(path) > 1:
+            paths_out[(op, ruta)] = path
         cum = cumulative(path)
         straight = [g for g, how in gaps if how.endswith("straight")]
         if straight and max(straight) > bus["max_bridge_gap_m"]:
@@ -568,53 +577,83 @@ def build_cable(feed, cfg, aerialways_path, report):
 
 
 # ---------------------------------------------------------------- calibration
-def calibrate(feed, arcgis_path, router, out_csv):
-    """Compare ArcGIS reconstruction of Socobuses routes with the API feed."""
+def _grid(points, cell=0.0004):
+    g = defaultdict(list)
+    for pt in points:
+        g[(int(pt[0] / cell), int(pt[1] / cell))].append(pt)
+    return g
+
+
+def _near(grid, pt, dist_m, cell=0.0004):
+    gx, gy = int(pt[0] / cell), int(pt[1] / cell)
+    return any(hav(pt, q) <= dist_m for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+               for q in grid.get((gx + dx, gy + dy), ()))
+
+
+def _densify(path, step=25):
+    out = []
+    for a, b in zip(path, path[1:]):
+        n = max(1, int(hav(a, b) // step))
+        out.extend((a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n) for k in range(n))
+    return out + path[-1:]
+
+
+def calibrate(feed, arcgis_paths, out_csv, near_m=40):
+    """Match every ArcGIS-built route to the Socobuses API lines by geometry.
+
+    Socobuses renumbered its routes after 2016 (API uses 6xx, the 2016 layer
+    5xx; Unitrans used 6xx in 2016), so matching is by overlap, not number.
+    For each ArcGIS route: share of its path within near_m of the best API
+    line (both directions), plus that line's length, run time and speed.
+    """
     shapes = defaultdict(list)
     for sh in feed.shapes:
         if sh["shape_id"].startswith("socobuses:"):
             shapes[sh["shape_id"]].append((int(sh["shape_pt_sequence"]),
                                            (float(sh["shape_pt_lat"]), float(sh["shape_pt_lon"]))))
-    shape_len = {k: cumulative([p for _, p in sorted(v)])[-1] for k, v in shapes.items()}
-    first_last = {}
+    shapes = {k: [p for _, p in sorted(v)] for k, v in shapes.items()}
+    times = {}
     for st in feed.stop_times:
         if st["trip_id"].startswith("socobuses:") and st["trip_id"].endswith("WEEKDAY_template"):
-            t = to_s(st["arrival_time"][:5]) + int(st["arrival_time"][6:8])
-            lo, hi = first_last.get(st["trip_id"], (t, t))
-            first_last[st["trip_id"]] = (min(lo, t), max(hi, t))
-    api = defaultdict(lambda: {"length_m": 0.0, "run_s": 0, "dirs": set(), "trips": set()})
+            h, m, sec = map(int, st["arrival_time"].split(":"))
+            t = h * 3600 + m * 60 + sec
+            lo, hi = times.get(st["trip_id"], (t, t))
+            times[st["trip_id"]] = (min(lo, t), max(hi, t))
+    lines = defaultdict(lambda: {"shapes": set(), "run_s": 0, "heads": set()})
     for t in feed.trips:
-        if not t["route_id"].startswith("socobuses-"):
-            continue
-        line = t["route_id"].split("-", 1)[1]
-        d = api[line]
-        if t["shape_id"] in shape_len and t["shape_id"] not in d["dirs"]:
-            d["length_m"] += shape_len[t["shape_id"]]
-            d["dirs"].add(t["shape_id"])
-        if t["trip_id"] in first_last and t["trip_id"] not in d["trips"]:
-            lo, hi = first_last[t["trip_id"]]
-            d["run_s"] += hi - lo
-            d["trips"].add(t["trip_id"])
+        if t["route_id"].startswith("socobuses-"):
+            d = lines[t["route_id"].split("-", 1)[1]]
+            if t["shape_id"] in shapes and t["shape_id"] not in d["shapes"]:
+                d["shapes"].add(t["shape_id"])
+                lo, hi = times.get(t["trip_id"], (0, 0))
+                d["run_s"] += hi - lo
+                d["heads"].add(t.get("trip_headsign") or "")
+    for d in lines.values():
+        pts = [p for sid in d["shapes"] for p in shapes[sid]]
+        d["grid"] = _grid(_densify(pts) if pts else [])
+        d["length_m"] = sum(cumulative(shapes[sid])[-1] for sid in d["shapes"])
     rows = []
-    for (op, ruta), feats in sorted(arcgis_routes(arcgis_path).items()):
-        if op != "SOCOBUSES" or str(ruta) not in api:
-            continue
-        path, gaps = chain_features(feats, router)
-        if len(path) < 2:
-            continue
-        a = api[str(ruta)]
-        arc_len = cumulative(path)[-1]
-        rows.append({"ruta": ruta, "arcgis_length_m": round(arc_len),
-                     "api_length_m": round(a["length_m"]), "api_directions": len(a["dirs"]),
-                     "ratio": round(arc_len / a["length_m"], 2) if a["length_m"] else "",
-                     "api_run_time_min": round(a["run_s"] / 60, 1),
-                     "api_speed_kmh": round(a["length_m"] / a["run_s"] * 3.6, 1) if a["run_s"] else "",
-                     "gaps_routed_m": sum(g for g, h in gaps if h.endswith("routed"))})
-    write_csv(out_csv, list(rows[0]) if rows else ["ruta"], rows)
-    ratios = [r["ratio"] for r in rows if r["ratio"] and r["api_directions"] == 2]
-    speeds = [r["api_speed_kmh"] for r in rows if r["api_speed_kmh"] and r["api_directions"] == 2]
-    return {"routes_compared": len(rows),
-            "median_length_ratio_arcgis_vs_api": statistics.median(ratios) if ratios else None,
+    for (op, ruta), path in sorted(arcgis_paths.items()):
+        dense = _densify(path)[::2]
+        best = max(((sum(_near(d["grid"], pt, near_m) for pt in dense) / len(dense), line)
+                    for line, d in lines.items()), default=(0, None))
+        d = lines.get(best[1], {})
+        length = cumulative(path)[-1]
+        rows.append({"operator": op, "ruta": ruta, "arcgis_length_m": round(length),
+                     "best_api_line": best[1], "overlap_share": round(best[0], 2),
+                     "api_headsigns": " / ".join(sorted(d.get("heads", []))),
+                     "api_length_m": round(d.get("length_m", 0)),
+                     "length_ratio": round(length / d["length_m"], 2) if d.get("length_m") else "",
+                     "api_run_time_min": round(d.get("run_s", 0) / 60, 1),
+                     "api_speed_kmh": round(d["length_m"] / d["run_s"] * 3.6, 1)
+                     if d.get("run_s") else ""})
+    write_csv(out_csv, list(rows[0]) if rows else ["operator"], rows)
+    good = [r for r in rows if r["overlap_share"] >= 0.8 and r["length_ratio"]]
+    speeds = [r["api_speed_kmh"] for r in rows if r["api_speed_kmh"]]
+    return {"arcgis_routes_compared": len(rows),
+            "arcgis_routes_overlapping_api_line_80pct": len(good),
+            "median_length_ratio_when_overlapping": statistics.median(
+                [r["length_ratio"] for r in good]) if good else None,
             "median_api_speed_kmh": statistics.median(speeds) if speeds else None}
 
 
@@ -640,12 +679,14 @@ def main():
     if socobuses_from_api:
         skip.add("SOCOBUSES")
     router = Router(os.environ.get("GRAPHHOPPER_URL", ""), a.routing_cache)
-    build_arcgis_bus(feed, cfg, a.arcgis, load_osm_stops(a.osm_stops), skip, report, router)
+    arcgis_paths = {}
+    build_arcgis_bus(feed, cfg, a.arcgis, load_osm_stops(a.osm_stops), skip, report, router,
+                     arcgis_paths)
     build_cable(feed, cfg, a.osm_aerialways, report)
     calibration = None
     if socobuses_from_api:
         try:
-            calibration = calibrate(feed, a.arcgis, router, a.report / "calibration_socobuses.csv")
+            calibration = calibrate(feed, arcgis_paths, a.report / "calibration_socobuses.csv")
         except Exception as exc:  # noqa: BLE001 - report, never break the feed build
             calibration = {"error": repr(exc)[:300]}
     router.save()
