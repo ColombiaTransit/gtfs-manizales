@@ -76,50 +76,106 @@ def point_at(path, cum, dist):
     return path[-1]
 
 
-def chain_parts(parts, bridge=None, min_gap_m=30):
-    """Chain unordered line parts into one path, greedily by nearest endpoint.
+def _ends(part, orient):
+    return (part[0], part[-1]) if orient == 0 else (part[-1], part[0])
 
-    Gaps above min_gap_m are filled by bridge(a, b) (road routing) when it
-    returns points, otherwise by a straight line. Returns (path, gaps) where
-    gaps lists (straight-line metres, "routed"|"straight").
+
+def _seq_cost(start, seq, parts):
+    cost, cur = 0.0, start
+    for i, o in seq:
+        s, e = _ends(parts[i], o)
+        if cur is not None:
+            cost += hav(cur, s)
+        cur = e
+    return cost
+
+
+def order_parts(start, parts):
+    """Order and orient unordered parts to minimise total gap from start.
+
+    Greedy nearest-end construction followed by 2-opt (reverse a run) and
+    relocation moves until no improvement. With no start, every part and
+    orientation is tried as the first one.
     """
-    uniq, seen = [], set()
-    for p in parts:
-        if len(p) < 2:
-            continue
-        key = tuple((round(a, 6), round(b, 6)) for a, b in p)
-        if key in seen or tuple(reversed(key)) in seen:
-            continue
-        seen.add(key)
-        uniq.append(p)
-    if not uniq:
-        return [], []
-    ends = [(p[0], p[-1]) for p in uniq]
+    def greedy(seq):
+        rem = [i for i in range(len(parts)) if i not in {k for k, _ in seq}]
+        cur = _ends(parts[seq[-1][0]], seq[-1][1])[1] if seq else start
+        while rem:
+            _, i, o = min((hav(cur, _ends(parts[i], o)[0]), i, o) for i in rem for o in (0, 1))
+            seq.append((i, o))
+            rem.remove(i)
+            cur = _ends(parts[i], o)[1]
+        return seq
 
-    def isolation(i, end):
-        pt = ends[i][end]
-        return min((hav(pt, ends[j][e]) for j in range(len(uniq)) if j != i for e in (0, 1)),
-                   default=0)
-    # Start at the most isolated endpoint: likely a terminus.
-    start_i, start_end = max(((i, e) for i in range(len(uniq)) for e in (0, 1)),
-                             key=lambda ie: isolation(*ie))
-    first = uniq[start_i] if start_end == 0 else list(reversed(uniq[start_i]))
-    path, used, gaps = list(first), {start_i}, []
-    while len(used) < len(uniq):
-        tail = path[-1]
-        best = min(((hav(tail, ends[j][e]), j, e) for j in range(len(uniq)) if j not in used
-                    for e in (0, 1)))
-        dist, j, e = best
-        nxt = uniq[j] if e == 0 else list(reversed(uniq[j]))
-        if dist > min_gap_m:
-            routed = bridge(tail, nxt[0]) if bridge else None
-            gaps.append((round(dist), "routed" if routed else "straight"))
-            if routed:
-                path.extend(routed[1:-1])
-            path.extend(nxt)
-        else:
+    def improve(seq):
+        best = _seq_cost(start, seq, parts)
+        improved = True
+        while improved:
+            improved = False
+            n = len(seq)
+            for i in range(n):
+                for j in range(i + 1, n):
+                    cand = seq[:i] + [(k, 1 - o) for k, o in reversed(seq[i:j + 1])] + seq[j + 1:]
+                    c = _seq_cost(start, cand, parts)
+                    if c < best - 1:
+                        seq, best, improved = cand, c, True
+            for i in range(n):
+                for j in range(n):
+                    if i != j:
+                        cand = seq[:]
+                        cand.insert(j, cand.pop(i))
+                        c = _seq_cost(start, cand, parts)
+                        if c < best - 1:
+                            seq, best, improved = cand, c, True
+        return seq, best
+
+    if start is not None or len(parts) == 1:
+        return improve(greedy([]) if start is not None else [(0, 0)])[0]
+    return min((improve(greedy([(i, o)])) for i in range(len(parts)) for o in (0, 1)),
+               key=lambda r: r[1])[0]
+
+
+def chain_features(features, bridge=None, min_gap_m=30, close_loop=True):
+    """Chain a route's features into one round-trip path.
+
+    The 2016 layer stores a round trip as consecutive features in FID order
+    (e.g. terminus -> centre, centre loop, centre -> terminus). Overlap between
+    features is real (outbound and return on the same street) and is kept.
+    Within a MultiLineString feature the parts are unordered and incomplete:
+    they are ordered with order_parts(). Gaps above min_gap_m are filled by
+    bridge(a, b) (road routing) when it returns points, else by a straight
+    line. If the path does not end near its start, a closing leg back to the
+    start is added (urban routes are round trips from a dispatch point).
+    Returns (path, gaps) with gaps as (metres, "routed"|"straight"|
+    "closure-routed"|"closure-straight").
+    """
+    path, gaps = [], []
+
+    def append(nxt, kind=""):
+        if path:
+            dist = hav(path[-1], nxt[0])
+            if dist > min_gap_m:
+                routed = bridge(path[-1], nxt[0]) if bridge else None
+                gaps.append((round(dist), kind + ("routed" if routed else "straight")))
+                if routed:
+                    path.extend(tuple(p) for p in routed[1:-1])
+                path.extend(nxt)
+                return
             path.extend(nxt[1:])
-        used.add(j)
+        else:
+            path.extend(nxt)
+
+    for f in sorted(features, key=lambda f: f["properties"].get("FID") or 0):
+        parts, seen = [], set()
+        for part in feature_parts(f):
+            key = tuple(part)
+            if len(part) >= 2 and key not in seen:
+                seen.add(key)
+                parts.append(part)
+        for i, o in (order_parts(path[-1] if path else None, parts) if parts else []):
+            append(parts[i] if o == 0 else list(reversed(parts[i])))
+    if close_loop and len(path) > 1 and hav(path[-1], path[0]) > min_gap_m:
+        append([path[0]], "closure-")
     return path, gaps
 
 
@@ -302,8 +358,7 @@ def build_arcgis_bus(feed, cfg, arcgis_path, osm_stops, skip_operators, report, 
         agency = opcfg["agency_id"]
         feed.agencies[agency] = opcfg
         parts = [p for f in feats for p in feature_parts(f)]
-        path, gaps = chain_parts(parts, router)
-        path = [tuple(p) for p in path]
+        path, gaps = chain_features(feats, router)
         entry = {"source": "arcgis-2016", "operator": op, "ruta": ruta,
                  "name": clean_name(props.get("NOMBRE_RUT")), "vehicle": props.get("VEHICULO"),
                  "features": len(feats), "parts": len(parts), "gaps_m": gaps}
@@ -312,7 +367,7 @@ def build_arcgis_bus(feed, cfg, arcgis_path, osm_stops, skip_operators, report, 
             report.append(entry)
             continue
         cum = cumulative(path)
-        straight = [g for g, how in gaps if how == "straight"]
+        straight = [g for g, how in gaps if how.endswith("straight")]
         if straight and max(straight) > bus["max_bridge_gap_m"]:
             entry["status"] = f"skipped: unrouted gap {max(straight)} m above max_bridge_gap_m"
             report.append(entry)
@@ -375,7 +430,8 @@ def build_arcgis_bus(feed, cfg, arcgis_path, osm_stops, skip_operators, report, 
                       "stops_osm": sum(1 for x in seq if x[2] == "osm"),
                       "stops_estimated": sum(1 for x in seq if x[2] == "estimated"),
                       "headway_min": round(headway, 2), "headway_source": headway_src,
-                      "gaps_routed": sum(1 for _, h in gaps if h == "routed"),
+                      "gaps_routed": sum(1 for _, h in gaps if h.endswith("routed")),
+                      "closure_m": next((g for g, h in gaps if h.startswith("closure")), 0),
                       "gaps_straight": len(straight)})
         report.append(entry)
 
@@ -557,8 +613,8 @@ def main():
     write_csv(rep / "routes.csv", ["operator", "ruta", "name", "source", "status", "route_id",
                                    "vehicle", "length_m", "run_time_min", "headway_min",
                                    "headway_source", "stops_osm", "stops_estimated", "features",
-                                   "parts", "gaps_routed", "gaps_straight", "gaps_m"],
-              [{**r, "gaps_m": " ".join(f"{g}{'r' if h == 'routed' else 's'}"
+                                   "parts", "gaps_routed", "gaps_straight", "closure_m", "gaps_m"],
+              [{**r, "gaps_m": " ".join(f"{g}{'r' if h.endswith('routed') else 's'}"
                                         for g, h in r.get("gaps_m", []))} for r in report])
     print(json.dumps({k: v for k, v in summary.items() if k != "assumptions"}, indent=2,
                      ensure_ascii=False))
