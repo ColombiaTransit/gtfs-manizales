@@ -1,0 +1,13 @@
+{
+ "arcgis": {
+  "features": 106,
+  "layer_url": "https://services6.arcgis.com/PtpS85InlUyG2Gqs/arcgis/rest/services/Rutas_Servicio_Publico/FeatureServer/0",
+  "retrieved_at": "2026-12-13T12:03:33+00:00",
+  "status": "ok"
+ },
+ "osm": {
+  "attempted_at": "2026-12-13T12:04:38+00:00",
+  "error": "overpass: Expecting value: line 1 column 1 (char 0)",
+  "status": "error"
+ }
+}
