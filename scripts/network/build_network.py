@@ -368,31 +368,36 @@ def feature_parts(f):
     return [[(c[1], c[0]) for c in part] for part in coords]
 
 
-def build_arcgis_bus(feed, cfg, arcgis_path, osm_stops, skip_operators, report, router=None,
-                     paths_out=None):
+def reconstruct_all(arcgis_path, router):
+    """(operator, ruta) -> (features, path, gaps) for every bus route."""
+    out = {}
+    for key, feats in sorted(arcgis_routes(arcgis_path).items()):
+        if key[0] == "CABLE AEREO":
+            continue
+        path, gaps = chain_features(feats, router)
+        path = [pt for i, pt in enumerate(path) if i == 0 or pt != path[i - 1]]
+        out[key] = (feats, path, gaps)
+    return out
+
+
+def build_arcgis_bus(feed, cfg, recon, osm_stops, skip_operators, report, speed_kmh):
     bus = cfg["bus"]
-    speed = bus["average_speed_kmh"] / 3.6
-    routes = arcgis_routes(arcgis_path)
+    speed = speed_kmh / 3.6
+    routes = {k: v[0] for k, v in recon.items()}
     nonzero = defaultdict(list)
     for (op, _), feats in routes.items():
         h = feats[0]["properties"].get("HEADWAY") or 0
         if h > 0:
             nonzero[op].append(h)
     for (op, ruta), feats in sorted(routes.items()):
-        if op == "CABLE AEREO":
-            continue
         if op in skip_operators:
-            if paths_out is not None:  # still reconstruct for calibration only
-                path, _ = chain_features(feats, router)
-                if len(path) > 1:
-                    paths_out[(op, ruta)] = path
             continue
         props = feats[0]["properties"]
         opcfg = cfg["operators"][op]
         agency = opcfg["agency_id"]
         feed.agencies[agency] = opcfg
         parts = [p for f in feats for p in feature_parts(f)]
-        path, gaps = chain_features(feats, router)
+        _, path, gaps = recon[(op, ruta)]
         entry = {"source": "arcgis-2016", "operator": op, "ruta": ruta,
                  "name": nice(props.get("NOMBRE_RUT")), "vehicle": props.get("VEHICULO"),
                  "features": len(feats), "parts": len(parts), "gaps_m": gaps}
@@ -400,9 +405,6 @@ def build_arcgis_bus(feed, cfg, arcgis_path, osm_stops, skip_operators, report, 
             entry["status"] = "skipped: no geometry"
             report.append(entry)
             continue
-        path = [pt for i, pt in enumerate(path) if i == 0 or pt != path[i - 1]]
-        if paths_out is not None and len(path) > 1:
-            paths_out[(op, ruta)] = path
         cum = cumulative(path)
         straight = [g for g, how in gaps if how.endswith("straight")]
         if straight and max(straight) > bus["max_bridge_gap_m"]:
@@ -650,7 +652,12 @@ def calibrate(feed, arcgis_paths, out_csv, near_m=40):
     write_csv(out_csv, list(rows[0]) if rows else ["operator"], rows)
     good = [r for r in rows if r["overlap_share"] >= 0.8 and r["length_ratio"]]
     speeds = [r["api_speed_kmh"] for r in rows if r["api_speed_kmh"]]
-    return {"arcgis_routes_compared": len(rows),
+    # Speed that turns a reconstructed 2016 path into the observed API run time.
+    eff = [r["arcgis_length_m"] / (r["api_run_time_min"] * 60) * 3.6
+           for r in good if r["api_run_time_min"]]
+    return {"effective_speed_kmh": round(statistics.median(eff), 1) if len(eff) >= 5 else None,
+            "effective_speed_routes": len(eff),
+            "arcgis_routes_compared": len(rows),
             "arcgis_routes_overlapping_api_line_80pct": len(good),
             "median_length_ratio_when_overlapping": statistics.median(
                 [r["length_ratio"] for r in good]) if good else None,
@@ -679,16 +686,21 @@ def main():
     if socobuses_from_api:
         skip.add("SOCOBUSES")
     router = Router(os.environ.get("GRAPHHOPPER_URL", ""), a.routing_cache)
-    arcgis_paths = {}
-    build_arcgis_bus(feed, cfg, a.arcgis, load_osm_stops(a.osm_stops), skip, report, router,
-                     arcgis_paths)
-    build_cable(feed, cfg, a.osm_aerialways, report)
+    recon = reconstruct_all(a.arcgis, router)
     calibration = None
+    speed_kmh, speed_source = cfg["bus"]["average_speed_kmh"], "config average_speed_kmh"
     if socobuses_from_api:
         try:
-            calibration = calibrate(feed, arcgis_paths, a.report / "calibration_socobuses.csv")
+            calibration = calibrate(feed, {k: v[1] for k, v in recon.items() if len(v[1]) > 1},
+                                    a.report / "calibration_socobuses.csv")
+            if calibration.get("effective_speed_kmh"):
+                speed_kmh = calibration["effective_speed_kmh"]
+                speed_source = ("calibrated: reconstructed 2016 Socobuses paths vs current "
+                                "Socobuses API run times")
         except Exception as exc:  # noqa: BLE001 - report, never break the feed build
             calibration = {"error": repr(exc)[:300]}
+    build_arcgis_bus(feed, cfg, recon, load_osm_stops(a.osm_stops), skip, report, speed_kmh)
+    build_cable(feed, cfg, a.osm_aerialways, report)
     router.save()
 
     out = a.output
@@ -741,6 +753,7 @@ def main():
         "trips": len(feed.trips), "stops": len(feed.stops),
         "stops_estimated": est, "stops_osm": sum(1 for s in feed.stops if s.startswith("osm_")),
         "calibration": calibration,
+        "bus_speed_kmh": speed_kmh, "bus_speed_source": speed_source,
         "routing": {"graphhopper": bool(router.base), "cache_entries": len(router.cache),
                     "calls": router.calls, "failures": router.failures},
         "assumptions": {"bus": cfg["bus"], "cable": cfg["cable"]["source_note"]},
