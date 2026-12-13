@@ -97,7 +97,10 @@ def overpass(query):
             try:
                 r = SESSION.post(endpoint, data={"data": query}, timeout=240)
                 r.raise_for_status()
-                obj = r.json()
+                try:
+                    obj = r.json()
+                except ValueError:
+                    raise ValueError(f"{endpoint} HTTP {r.status_code}: {r.text[:300]!r}")
                 obj.pop("osm3s", None)
                 return obj
             except (requests.RequestException, ValueError) as exc:
@@ -112,18 +115,18 @@ def snapshot_osm(out):
     queries = {
         "bus_routes": f"""[out:json][timeout:180];
 relation["type"="route"]["route"~"^(bus|minibus|share_taxi|trolleybus)$"]({bbox});
-out geom tags;""",
+out body geom;""",
         "bus_stops": f"""[out:json][timeout:120];
 (node["highway"="bus_stop"]({bbox});
  node["public_transport"~"^(platform|stop_position)$"]({bbox});
  way["public_transport"="platform"]({bbox}););
-out center tags;""",
+out body center;""",
         "aerialways": f"""[out:json][timeout:120];
 (way["aerialway"]({bbox});
  node["aerialway"="station"]({bbox});
  way["aerialway"="station"]({bbox});
  relation["route"="aerialway"]({bbox}););
-out geom tags;""",
+out body geom;""",
     }
     result = {}
     for name, query in queries.items():
