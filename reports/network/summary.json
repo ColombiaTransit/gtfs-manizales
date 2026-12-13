@@ -44,14 +44,15 @@
   "stops_estimated": 727,
   "stops_osm": 126,
   "calibration": {
-    "routes_compared": 0,
-    "median_length_ratio_arcgis_vs_api": null,
-    "median_api_speed_kmh": null
+    "arcgis_routes_compared": 60,
+    "arcgis_routes_overlapping_api_line_80pct": 10,
+    "median_length_ratio_when_overlapping": 1.31,
+    "median_api_speed_kmh": 15.0
   },
   "routing": {
     "graphhopper": true,
-    "cache_entries": 326,
-    "calls": 0,
+    "cache_entries": 421,
+    "calls": 95,
     "failures": 0
   },
   "assumptions": {
