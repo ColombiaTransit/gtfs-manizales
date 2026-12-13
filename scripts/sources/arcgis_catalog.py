@@ -32,16 +32,16 @@ MUNICIPAL = "https://sig.manizales.gov.co/wadmzl/rest/services"
 KEYWORDS = ("ruta", "parad", "transp", "movil", "bus", "setp", "cable", "vial")
 
 
-def get(url, params=None, timeout=60):
-    for attempt in range(3):
+def get(url, params=None, timeout=30):
+    for attempt in range(2):
         try:
             r = S.get(url, params={**(params or {}), "f": "json"}, timeout=timeout)
             r.raise_for_status()
             return r.json()
         except (requests.RequestException, ValueError):
-            if attempt == 2:
+            if attempt == 1:
                 raise
-            time.sleep(3 * (attempt + 1))
+            time.sleep(3)
 
 
 def ts(ms):
@@ -87,8 +87,8 @@ def main():
     for it in items.values():
         text = " ".join([it["title"] or "", " ".join(it["tags"] or [])]).lower()
         it["transit_keyword"] = any(k in text for k in KEYWORDS)
-        if it["type"] in ("Feature Service", "Map Service") and it["url"] and (
-                it["transit_keyword"] or it["owner"] == "alcaldiamanizales"):
+        if it["type"] in ("Feature Service", "Map Service") and it["url"] and it["transit_keyword"]:
+            print("describe", it["title"], flush=True)
             try:
                 url = it["url"].rstrip("/")
                 if url.split("/")[-1].isdigit():
@@ -99,10 +99,10 @@ def main():
             relevant.append(it["id"])
     municipal = {"url": MUNICIPAL, "services": []}
     try:
-        root = get(MUNICIPAL, timeout=90)
+        root = get(MUNICIPAL, timeout=45)
         folders = [""] + (root.get("folders") or [])
         for folder in folders:
-            listing = root if not folder else get(f"{MUNICIPAL}/{folder}", timeout=90)
+            listing = root if not folder else get(f"{MUNICIPAL}/{folder}", timeout=45)
             for svc in listing.get("services") or []:
                 name, kind = svc["name"], svc["type"]
                 entry = {"name": name, "type": kind}
