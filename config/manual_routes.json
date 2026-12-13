@@ -1,0 +1,131 @@
+{
+ "_comment": "Routes not in the 2016 ArcGIS layer, described by the municipality. Waypoints from OSM named places (data/osm/named_places.json); geometry between them by GraphHopper. Order of the published street list is partly ambiguous, so confidence is low.",
+ "routes": [
+  {
+   "route_id": "piloto-laflorida",
+   "agency": {
+    "agency_id": "piloto_laflorida",
+    "name": "Ruta piloto La Florida - Manizales (operador sin confirmar)",
+    "url": "https://centrodeinformacion.manizales.gov.co/wp-content/uploads/2026/05/Ruta-La-Florida-Villamaria-Manizales.pdf"
+   },
+   "short_name": "La Florida",
+   "long_name": "La Florida (Villamaría) - Glorieta de Verlón",
+   "vehicle": "MICROBUS",
+   "source": "https://centrodeinformacion.manizales.gov.co/wp-content/uploads/2026/05/Ruta-La-Florida-Villamaria-Manizales.pdf (May 2026)",
+   "waypoints": [
+    {
+     "name": "Portal de la Florida",
+     "lat": 5.02971,
+     "lon": -75.48101,
+     "osm": "way/647524513"
+    },
+    {
+     "name": "Glorieta San Marcel",
+     "lat": 5.0348,
+     "lon": -75.46739,
+     "osm": "way/914939255"
+    },
+    {
+     "name": "Av. Alberto Mendoza (Batallón Ayacucho)",
+     "lat": 5.04904,
+     "lon": -75.48308,
+     "osm": "way/1587238705"
+    },
+    {
+     "name": "Parque del Agua",
+     "lat": 5.06712,
+     "lon": -75.52363,
+     "osm": "way/45587329"
+    },
+    {
+     "name": "Av. Bernardo Arango (Glorieta de Verlón, estimated)",
+     "lat": 5.07984,
+     "lon": -75.52475,
+     "osm": "way/825937843"
+    }
+   ],
+   "return_waypoints": [
+    {
+     "name": "Av. Bernardo Arango (Glorieta de Verlón, estimated)",
+     "lat": 5.07984,
+     "lon": -75.52475
+    },
+    {
+     "name": "Parque del Agua",
+     "lat": 5.06712,
+     "lon": -75.52363
+    },
+    {
+     "name": "Terminal de Transportes (Los Cámbulos)",
+     "lat": 5.04937,
+     "lon": -75.50648,
+     "osm": "way/95121860"
+    },
+    {
+     "name": "Glorieta San Marcel",
+     "lat": 5.0348,
+     "lon": -75.46739
+    },
+    {
+     "name": "Portal de la Florida",
+     "lat": 5.02971,
+     "lon": -75.48101
+    }
+   ],
+   "service": {
+    "WEEKDAY": [
+     [
+      "05:30",
+      "08:30",
+      10
+     ],
+     [
+      "08:30",
+      "16:30",
+      30
+     ],
+     [
+      "16:30",
+      "19:30",
+      10
+     ],
+     [
+      "19:30",
+      "22:00",
+      30
+     ]
+    ],
+    "SATURDAY": [
+     [
+      "05:30",
+      "08:30",
+      10
+     ],
+     [
+      "08:30",
+      "16:30",
+      30
+     ],
+     [
+      "16:30",
+      "19:30",
+      10
+     ],
+     [
+      "19:30",
+      "22:00",
+      30
+     ]
+    ],
+    "SUNDAY_HOLIDAY": [
+     [
+      "07:00",
+      "21:00",
+      15
+     ]
+    ]
+   },
+   "service_note": "Hours and headways as published (peak 10 min, off-peak 30 min, Sun/holidays 15 min). Peak windows 05:30-08:30 and 16:30-19:30 are an assumption: the PDF does not define them."
+  }
+ ]
+}

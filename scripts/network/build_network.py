@@ -283,6 +283,7 @@ class Feed:
         self.agencies, self.routes, self.stops, self.trips = {}, [], {}, []
         self.stop_times, self.frequencies, self.shapes = [], [], []
         self.est_stops = []  # (stop_id, (lat, lon)) for reuse of estimated stops
+        self.route_vehicle = {}  # route_id -> vehicle type (for fares)
 
     def add_stop(self, stop_id, name, lat, lon, **extra):
         if stop_id not in self.stops:
@@ -380,6 +381,34 @@ def reconstruct_all(arcgis_path, router):
     return out
 
 
+def stop_sequence(feed, bus, path, cum, osm_stops):
+    """[(along_m, stop_id, "osm"|"estimated")] with strictly increasing along."""
+    # stops: OSM where available, estimated in between
+    osm_hits = stops_on_path(path, cum, osm_stops, bus["stop_snap_m"])
+    seq = [(along, feed.add_stop(s["id"], s["name"] or "Parada (OSM)", *s["pt"]), "osm")
+           for along, s in osm_hits]
+    spacing = bus["estimated_stop_spacing_m"]
+    marks = [0.0] + [d for d in frange(spacing, cum[-1], spacing)] + [cum[-1]]
+    for along in marks:
+        if any(abs(along - a) < spacing / 2 for a, _, _ in seq):
+            continue
+        pt = point_at(path, cum, along)
+        sid = feed.estimated_stop(pt, bus["estimated_stop_merge_m"], "Parada estimada")
+        seq.append((along, sid, "estimated"))
+    seq.sort(key=lambda x: x[0])
+    dedup = []
+    for item in seq:
+        if dedup and dedup[-1][1] == item[1]:
+            continue
+        dedup.append(item)
+    seq = []
+    for along, sid, kind in dedup:  # shape_dist_traveled must strictly increase
+        if seq and along <= seq[-1][0]:
+            along = seq[-1][0] + 0.5
+        seq.append((along, sid, kind))
+    return seq
+
+
 def build_arcgis_bus(feed, cfg, recon, osm_stops, skip_operators, report, speed_kmh):
     bus = cfg["bus"]
     speed = speed_kmh / 3.6
@@ -424,34 +453,13 @@ def build_arcgis_bus(feed, cfg, recon, osm_stops, skip_operators, report, speed_
         feed.routes.append({"route_id": route_id, "agency_id": agency,
                             "route_short_name": str(ruta), "route_long_name": name,
                             "route_desc": desc, "route_type": 3})
+        feed.route_vehicle[route_id] = props.get("VEHICULO")
         shape_id = f"shp_{route_id}"
         feed.shapes.extend({"shape_id": shape_id, "shape_pt_lat": round(p[0], 6),
                             "shape_pt_lon": round(p[1], 6), "shape_pt_sequence": i + 1,
                             "shape_dist_traveled": round(cum[i], 1)}
                            for i, p in enumerate(path))
-        # stops: OSM where available, estimated in between
-        osm_hits = stops_on_path(path, cum, osm_stops, bus["stop_snap_m"])
-        seq = [(along, feed.add_stop(s["id"], s["name"] or "Parada (OSM)", *s["pt"]), "osm")
-               for along, s in osm_hits]
-        spacing = bus["estimated_stop_spacing_m"]
-        marks = [0.0] + [d for d in frange(spacing, cum[-1], spacing)] + [cum[-1]]
-        for along in marks:
-            if any(abs(along - a) < spacing / 2 for a, _, _ in seq):
-                continue
-            pt = point_at(path, cum, along)
-            sid = feed.estimated_stop(pt, bus["estimated_stop_merge_m"], "Parada estimada")
-            seq.append((along, sid, "estimated"))
-        seq.sort(key=lambda x: x[0])
-        dedup = []
-        for item in seq:
-            if dedup and dedup[-1][1] == item[1]:
-                continue
-            dedup.append(item)
-        seq = []
-        for along, sid, kind in dedup:  # shape_dist_traveled must strictly increase
-            if seq and along <= seq[-1][0]:
-                along = seq[-1][0] + 0.5
-            seq.append((along, sid, kind))
+        seq = stop_sequence(feed, bus, path, cum, osm_stops)
         headway = props.get("HEADWAY") or 0
         headway_src = "arcgis HEADWAY"
         if headway <= 0:
@@ -506,6 +514,7 @@ def merge_socobuses(feed, cfg, src, report):
     for r in routes:
         feed.routes.append({**r, "route_id": f"{p}-{r['route_id']}", "agency_id": opcfg["agency_id"],
                             "route_long_name": nice(r.get("route_long_name"))})
+        feed.route_vehicle[f"{p}-{r['route_id']}"] = "BUSETA"
         report.append({"source": "socobuses-api", "operator": "SOCOBUSES",
                        "ruta": r["route_short_name"], "status": "built",
                        "route_id": f"{p}-{r['route_id']}"})
@@ -555,6 +564,7 @@ def build_cable(feed, cfg, aerialways_path, report):
         feed.routes.append({"route_id": route_id, "agency_id": opcfg["agency_id"],
                             "route_short_name": line["id"], "route_long_name": line["name"],
                             "route_type": 6})
+        feed.route_vehicle[route_id] = "CABINA"
         geom = [(g["lat"], g["lon"]) for g in way["geometry"]]
         if hav(geom[0], stations[0][1]) > hav(geom[-1], stations[0][1]):
             geom.reverse()
@@ -585,6 +595,75 @@ def build_cable(feed, cfg, aerialways_path, report):
         report.append({"source": "osm", "operator": "CABLE AEREO", "ruta": line["id"],
                        "name": line["name"], "status": "built", "route_id": route_id,
                        "stations": [s[2] for s in stations]})
+
+
+# ---------------------------------------------------------------- manual routes
+def build_manual(feed, cfg, manual_path, router, osm_stops, speed_kmh, report):
+    """Routes described by the municipality but absent from the 2016 layer."""
+    if not manual_path.exists():
+        return
+    bus = cfg["bus"]
+    for r in json.loads(manual_path.read_text(encoding="utf-8")).get("routes", []):
+        ag = r["agency"]
+        feed.agencies[ag["agency_id"]] = ag
+        route_id = r["route_id"]
+        legs_ok = True
+        directions = []
+        for direction, wps in ((0, r["waypoints"]), (1, r.get("return_waypoints") or [])):
+            if len(wps) < 2:
+                continue
+            path = []
+            for a, b in zip(wps, wps[1:]):
+                pa, pb = (a["lat"], a["lon"]), (b["lat"], b["lon"])
+                leg = router(pa, pb) if router else None
+                if not leg:
+                    legs_ok = False
+                    leg = [pa, pb]
+                leg = [tuple(x) for x in leg]
+                path.extend(leg if not path else leg[1:])
+            path = [pt for i, pt in enumerate(path) if i == 0 or pt != path[i - 1]]
+            directions.append((direction, wps[-1]["name"], path))
+        if not directions:
+            continue
+        feed.routes.append({"route_id": route_id, "agency_id": ag["agency_id"],
+                            "route_short_name": r["short_name"], "route_long_name": r["long_name"],
+                            "route_desc": "Ruta piloto; trazado aproximado a partir de la "
+                                          "descripción municipal (confianza baja); paradas estimadas.",
+                            "route_type": 3})
+        feed.route_vehicle[route_id] = r.get("vehicle")
+        speed = speed_kmh / 3.6
+        total = 0
+        for direction, headsign, path in directions:
+            cum = cumulative(path)
+            total += cum[-1]
+            shape_id = f"shp_{route_id}_{direction}"
+            feed.shapes.extend({"shape_id": shape_id, "shape_pt_lat": round(pt[0], 6),
+                                "shape_pt_lon": round(pt[1], 6), "shape_pt_sequence": i + 1,
+                                "shape_dist_traveled": round(cum[i], 1)}
+                               for i, pt in enumerate(path))
+            seq = stop_sequence(feed, bus, path, cum, osm_stops)
+            for service, windows in r["service"].items():
+                trip_id = f"{route_id}_{direction}_{service}"
+                feed.trips.append({"route_id": route_id, "service_id": service,
+                                   "trip_id": trip_id, "shape_id": shape_id,
+                                   "direction_id": direction, "trip_headsign": headsign})
+                t0 = to_s(windows[0][0])
+                for n, (along, sid, _) in enumerate(seq):
+                    t = hms(t0 + along / speed)
+                    feed.stop_times.append({"trip_id": trip_id, "arrival_time": t,
+                                            "departure_time": t, "stop_id": sid,
+                                            "stop_sequence": n + 1,
+                                            "shape_dist_traveled": round(along, 1),
+                                            "timepoint": 0})
+                for start, end, headway in windows:
+                    feed.frequencies.append({"trip_id": trip_id, "start_time": hms(to_s(start)),
+                                             "end_time": hms(to_s(end)),
+                                             "headway_secs": headway * 60, "exact_times": 0})
+        report.append({"source": "manual", "operator": ag["name"], "ruta": r["short_name"],
+                       "name": r["long_name"], "status": "built", "route_id": route_id,
+                       "vehicle": r.get("vehicle"), "confidence": "low",
+                       "length_m": round(total), "run_time_min": round(total / speed / 60, 1),
+                       "gaps_straight": 0 if legs_ok else "unrouted legs"})
 
 
 # ---------------------------------------------------------------- calibration
@@ -682,6 +761,7 @@ def main():
     ap.add_argument("--osm-aerialways", type=Path, default=Path("data/osm/aerialways.json"))
     ap.add_argument("--socobuses-feed", type=Path,
                     help="Directory with the Socobuses experimental GTFS (optional)")
+    ap.add_argument("--manual-routes", type=Path, default=Path("config/manual_routes.json"))
     ap.add_argument("--routing-cache", type=Path, default=Path("data/routing/graphhopper_bridges.json"))
     ap.add_argument("--output", type=Path, default=Path("build/gtfs"))
     ap.add_argument("--report", type=Path, default=Path("build/report"))
@@ -709,6 +789,7 @@ def main():
         except Exception as exc:  # noqa: BLE001 - report, never break the feed build
             calibration = {"error": repr(exc)[:300]}
     build_arcgis_bus(feed, cfg, recon, load_osm_stops(a.osm_stops), skip, report, speed_kmh)
+    build_manual(feed, cfg, a.manual_routes, router, load_osm_stops(a.osm_stops), speed_kmh, report)
     build_cable(feed, cfg, a.osm_aerialways, report)
     router.save()
 
@@ -745,6 +826,23 @@ def main():
                 "feed_end_date": a.end_date.strftime("%Y%m%d"),
                 "feed_version": "experimental-" + date.today().isoformat()}])
     assert used_services <= set(SERVICES)
+    fc = cfg.get("fares")
+    if fc:
+        agency_of = {r["route_id"]: r["agency_id"] for r in feed.routes}
+        fare_of = {}
+        for rid, vehicle in feed.route_vehicle.items():
+            tier = fc["by_vehicle"].get(vehicle)
+            if tier and rid in agency_of:
+                fare_of[rid] = (agency_of[rid], tier)
+        used = sorted(set(fare_of.values()))
+        write_csv(out / "fare_attributes.txt", ["fare_id", "price", "currency_type",
+                                                "payment_method", "transfers", "agency_id"],
+                  [{"fare_id": f"{ag}_{tier}", "price": fc["fares"][tier],
+                    "currency_type": fc["currency"], "payment_method": 0, "transfers": 0,
+                    "agency_id": ag} for ag, tier in used])
+        write_csv(out / "fare_rules.txt", ["fare_id", "route_id"],
+                  [{"fare_id": f"{ag}_{tier}", "route_id": rid}
+                   for rid, (ag, tier) in sorted(fare_of.items())])
 
     rep = a.report
     rep.mkdir(parents=True, exist_ok=True)
