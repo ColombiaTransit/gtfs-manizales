@@ -1,7 +1,7 @@
 {
   "validator_version": "9.0.1",
   "totals": {
-    "WARNING": 66,
+    "WARNING": 65,
     "INFO": 6
   },
   "notices": [
@@ -18,17 +18,6 @@
         "prevShapeDistTraveled": 10473.0,
         "prevShapePtSequence": 521,
         "actualDistanceBetweenShapePoints": 0.11076192316339499
-      }
-    },
-    {
-      "code": "route_long_name_contains_short_name",
-      "severity": "WARNING",
-      "total": 1,
-      "example": {
-        "routeId": "piloto-laflorida",
-        "csvRowNumber": 67,
-        "routeShortName": "La Florida",
-        "routeLongName": "La Florida (Villamaría) - Glorieta de Verlón"
       }
     },
     {

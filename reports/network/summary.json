@@ -65,7 +65,7 @@
   "routing": {
     "graphhopper": true,
     "cache_entries": 429,
-    "calls": 8,
+    "calls": 0,
     "failures": 0
   },
   "assumptions": {
