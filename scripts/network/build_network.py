@@ -406,6 +406,11 @@ def build_arcgis_bus(feed, cfg, recon, osm_stops, skip_operators, report, speed_
             report.append(entry)
             continue
         cum = cumulative(path)
+        source_m = sum(cumulative(part)[-1] for f in feats for part in feature_parts(f)
+                       if len(part) > 1)
+        bridged_share = max(0.0, 1 - source_m / cum[-1]) if cum[-1] else 1.0
+        confidence = ("high" if bridged_share < 0.10 else
+                      "medium" if bridged_share < 0.30 else "low")
         straight = [g for g, how in gaps if how.endswith("straight")]
         if straight and max(straight) > bus["max_bridge_gap_m"]:
             entry["status"] = f"skipped: unrouted gap {max(straight)} m above max_bridge_gap_m"
@@ -413,9 +418,12 @@ def build_arcgis_bus(feed, cfg, recon, osm_stops, skip_operators, report, speed_
             continue
         route_id = f"{agency}-{ruta}"
         name = entry["name"]
+        desc = ("Trazado aproximado a partir de datos municipales de 2016 "
+                f"(confianza {'alta' if confidence == 'high' else 'media' if confidence == 'medium' else 'baja'}); "
+                "paradas y horarios estimados.")
         feed.routes.append({"route_id": route_id, "agency_id": agency,
                             "route_short_name": str(ruta), "route_long_name": name,
-                            "route_type": 3})
+                            "route_desc": desc, "route_type": 3})
         shape_id = f"shp_{route_id}"
         feed.shapes.extend({"shape_id": shape_id, "shape_pt_lat": round(p[0], 6),
                             "shape_pt_lon": round(p[1], 6), "shape_pt_sequence": i + 1,
@@ -470,6 +478,7 @@ def build_arcgis_bus(feed, cfg, recon, osm_stops, skip_operators, report, speed_
                                      "exact_times": 0})
         entry.update({"status": "built", "route_id": route_id,
                       "length_m": round(cum[-1]), "run_time_min": round(cum[-1] / speed / 60, 1),
+                      "bridged_share": round(bridged_share, 2), "confidence": confidence,
                       "stops_osm": sum(1 for x in seq if x[2] == "osm"),
                       "stops_estimated": sum(1 for x in seq if x[2] == "estimated"),
                       "headway_min": round(headway, 2), "headway_source": headway_src,
@@ -710,7 +719,7 @@ def main():
                 "agency_timezone": "America/Bogota", "agency_lang": "es"}
                for c in sorted(feed.agencies.values(), key=lambda c: c["agency_id"])])
     write_csv(out / "routes.txt", ["route_id", "agency_id", "route_short_name", "route_long_name",
-                                   "route_type"], feed.routes)
+                                   "route_desc", "route_type"], feed.routes)
     write_csv(out / "stops.txt", ["stop_id", "stop_name", "stop_lat", "stop_lon"],
               sorted(feed.stops.values(), key=lambda s: s["stop_id"]))
     used_services = {t["service_id"] for t in feed.trips}
@@ -749,6 +758,8 @@ def main():
                    "times, assumed service windows. Not an official timetable.",
         "socobuses_source": "socobuses-api" if socobuses_from_api else "arcgis-2016",
         "routes_built": len(built), "routes_skipped": len(report) - len(built),
+        "arcgis_confidence": {c: sum(1 for r in built if r.get("confidence") == c)
+                              for c in ("high", "medium", "low")},
         "by_operator": by_op, "agencies": len(feed.agencies), "routes": len(feed.routes),
         "trips": len(feed.trips), "stops": len(feed.stops),
         "stops_estimated": est, "stops_osm": sum(1 for s in feed.stops if s.startswith("osm_")),
@@ -761,7 +772,7 @@ def main():
     (rep / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
                                       encoding="utf-8")
     write_csv(rep / "routes.csv", ["operator", "ruta", "name", "source", "status", "route_id",
-                                   "vehicle", "length_m", "run_time_min", "headway_min",
+                                   "vehicle", "confidence", "bridged_share", "length_m", "run_time_min", "headway_min",
                                    "headway_source", "stops_osm", "stops_estimated", "features",
                                    "parts", "gaps_routed", "gaps_straight", "closure_m", "gaps_m"],
               [{**r, "gaps_m": " ".join(f"{g}{'r' if h.endswith('routed') else 's'}"

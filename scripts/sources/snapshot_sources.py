@@ -27,6 +27,7 @@ KNOWN_ROUTE_LAYER = ("https://services6.arcgis.com/PtpS85InlUyG2Gqs/arcgis/rest/
 OVERPASS = ("https://overpass-api.de/api/interpreter",
             "https://overpass.kumi.systems/api/interpreter")
 # Manizales + Villamaría urban areas (south, west, north, east).
+# named_places: landmarks on manually described routes (config/manual_routes.json).
 BBOX = (5.00, -75.58, 5.12, -75.42)
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "ColombiaTransit-gtfs-manizales/1.0 (source snapshot)"})
@@ -121,6 +122,9 @@ out body geom;""",
  node["public_transport"~"^(platform|stop_position)$"]({bbox});
  way["public_transport"="platform"]({bbox}););
 out body center;""",
+        "named_places": f"""[out:json][timeout:120];
+nwr["name"~"Florida|Verl[oó]n|San Marcel|Parque del Agua|Pintucales|Tronio|Batall[oó]n|Alberto Mendoza|Bernardo Arango|El Retiro|Terminal de Transportes",i]({bbox});
+out center tags;""",
         "aerialways": f"""[out:json][timeout:120];
 (way["aerialway"]({bbox});
  node["aerialway"="station"]({bbox});
