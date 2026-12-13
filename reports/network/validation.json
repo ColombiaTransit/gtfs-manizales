@@ -1,8 +1,8 @@
 {
   "validator_version": "9.0.1",
   "totals": {
-    "WARNING": 65,
-    "INFO": 6
+    "WARNING": 97,
+    "INFO": 9
   },
   "notices": [
     {
@@ -21,18 +21,78 @@
       }
     },
     {
+      "code": "stop_has_too_many_matches_for_shape",
+      "severity": "WARNING",
+      "total": 18,
+      "example": {
+        "tripCsvRowNumber": 228,
+        "shapeId": "shp_sideral-450",
+        "tripId": "sideral-450_WEEKDAY",
+        "stopTimeCsvRowNumber": 13639,
+        "stopId": "socobuses:ref_227",
+        "stopName": "Barrio los cedros",
+        "match": [
+          5.069785524519142,
+          -75.50083867596994
+        ],
+        "matchCount": 22
+      }
+    },
+    {
+      "code": "stop_too_far_from_shape",
+      "severity": "WARNING",
+      "total": 60,
+      "example": {
+        "tripCsvRowNumber": 66,
+        "shapeId": "socobuses:shape_56",
+        "tripId": "socobuses:56_WEEKDAY_template",
+        "stopTimeCsvRowNumber": 1317,
+        "stopId": "socobuses:ref_56",
+        "stopName": "Gobernación de Caldas",
+        "match": [
+          5.070259411699279,
+          -75.51760084249628
+        ],
+        "geoDistanceToShape": 133.61915672172344
+      }
+    },
+    {
+      "code": "stops_match_shape_out_of_order",
+      "severity": "WARNING",
+      "total": 17,
+      "example": {
+        "tripCsvRowNumber": 63,
+        "shapeId": "socobuses:shape_55",
+        "tripId": "socobuses:55_WEEKDAY_template",
+        "stopTimeCsvRowNumber1": 1249,
+        "stopId1": "socobuses:ref_19",
+        "stopName1": "Parroquia la Santisima Trinidad",
+        "match1": [
+          5.062818389073954,
+          -75.49535970885336
+        ],
+        "stopTimeCsvRowNumber2": 1248,
+        "stopId2": "socobuses:55_21",
+        "stopName2": "Plaza 51",
+        "match2": [
+          5.061358309109996,
+          -75.49175991312993
+        ]
+      }
+    },
+    {
       "code": "stops_too_close",
       "severity": "WARNING",
-      "total": 64,
+      "total": 1,
       "example": {
-        "csvRowNumber1": 811,
-        "stopId1": "osm_n4689514661",
-        "stopLat1": 5.077507,
-        "stopLon1": -75.521938,
-        "csvRowNumber2": 2454,
-        "stopId2": "socobuses:86_21",
-        "stopLat2": 5.077495,
-        "stopLon2": -75.521938
+        "csvRowNumber1": 883,
+        "stopId1": "osm_n631734227",
+        "stopLat1": 5.063415,
+        "stopLon1": -75.500084,
+        "csvRowNumber2": 1033,
+        "stopId2": "socobuses:ref_124",
+        "stopLat2": 5.063403,
+        "stopLon2": -75.500082
       }
     },
     {
@@ -41,21 +101,21 @@
       "total": 3,
       "example": {
         "tripId": "socobuses:59_SATURDAY_template",
-        "entityCount": 13,
+        "entityCount": 8,
         "time": "06:25:00"
       }
     },
     {
       "code": "trip_headsign_matches_intermediate_stop",
       "severity": "INFO",
-      "total": 3,
+      "total": 6,
       "example": {
         "csvRowNumber": 40,
         "tripId": "socobuses:45_WEEKDAY_template",
         "tripHeadsign": "Colinas",
-        "stopId1": "socobuses:45_29",
-        "stopSequence": 29,
-        "stopId2": "socobuses:45_30"
+        "stopId1": "socobuses:ref_179",
+        "stopSequence": 19,
+        "stopId2": "socobuses:ref_180"
       }
     }
   ]

@@ -49,9 +49,10 @@
   "agencies": 9,
   "routes": 69,
   "trips": 286,
-  "stops": 2515,
-  "stops_estimated": 742,
+  "stops": 1161,
+  "stops_estimated": 785,
   "stops_osm": 126,
+  "stops_socobuses_located": 140,
   "calibration": {
     "effective_speed_kmh": 19.3,
     "effective_speed_routes": 11,
