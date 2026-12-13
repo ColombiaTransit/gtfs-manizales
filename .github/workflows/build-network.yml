@@ -88,11 +88,10 @@ jobs:
 
       - name: Validate with MobilityData GTFS validator
         continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          URL=$(curl -fsS https://api.github.com/repos/MobilityData/gtfs-validator/releases/latest \
-            | python -c "import json,sys; print([a['browser_download_url'] for a in json.load(sys.stdin)['assets'] if a['name'].endswith('-cli.jar')][0])")
-          echo "Validator: $URL"
-          curl -fLsS --retry 3 -o /tmp/validator.jar "$URL"
+          gh release download -R MobilityData/gtfs-validator --pattern '*-cli.jar' -O /tmp/validator.jar
           java -jar /tmp/validator.jar -i build/gtfs-manizales-experimental.zip -o build/validation > build/validation.log 2>&1 || true
           python scripts/network/summarize_validation.py build/validation/report.json build/report/validation.json
 
