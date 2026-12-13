@@ -1,0 +1,120 @@
+{
+  "validator_version": "9.0.1",
+  "totals": {
+    "ERROR": 15,
+    "WARNING": 183,
+    "INFO": 6
+  },
+  "notices": [
+    {
+      "code": "decreasing_or_equal_stop_time_distance",
+      "severity": "ERROR",
+      "total": 15,
+      "example": {
+        "tripId": "unitrans-604_SATURDAY",
+        "stopId": "osm_n4689480897",
+        "csvRowNumber": 14994,
+        "shapeDistTraveled": 3420.2,
+        "stopSequence": 11,
+        "prevCsvRowNumber": 14993,
+        "prevShapeDistTraveled": 3420.2,
+        "prevStopSequence": 10
+      }
+    },
+    {
+      "code": "equal_shape_distance_diff_coordinates_distance_below_threshold",
+      "severity": "WARNING",
+      "total": 1,
+      "example": {
+        "shapeId": "shp_autolegal-102",
+        "csvRowNumber": 8824,
+        "shapeDistTraveled": 10473.0,
+        "shapePtSequence": 522,
+        "prevCsvRowNumber": 8823,
+        "prevShapeDistTraveled": 10473.0,
+        "prevShapePtSequence": 521,
+        "actualDistanceBetweenShapePoints": 0.11076192316339499
+      }
+    },
+    {
+      "code": "equal_shape_distance_same_coordinates",
+      "severity": "WARNING",
+      "total": 7,
+      "example": {
+        "shapeId": "shp_autolegal-101",
+        "csvRowNumber": 5384,
+        "shapeDistTraveled": 5509.3,
+        "shapePtSequence": 203,
+        "prevCsvRowNumber": 5383,
+        "prevShapeDistTraveled": 5509.3,
+        "prevShapePtSequence": 202
+      }
+    },
+    {
+      "code": "missing_feed_contact_email_and_url",
+      "severity": "WARNING",
+      "total": 1,
+      "example": {
+        "csvRowNumber": 2
+      }
+    },
+    {
+      "code": "mixed_case_recommended_field",
+      "severity": "WARNING",
+      "total": 103,
+      "example": {
+        "filename": "stops.txt",
+        "fieldName": "stop_name",
+        "fieldValue": "LANS FEMENINO",
+        "csvRowNumber": 1196
+      }
+    },
+    {
+      "code": "stops_too_close",
+      "severity": "WARNING",
+      "total": 68,
+      "example": {
+        "csvRowNumber1": 374,
+        "stopId1": "est_0366",
+        "stopLat1": 5.070769,
+        "stopLon1": -75.519758,
+        "csvRowNumber2": 2718,
+        "stopId2": "socobuses:86_20",
+        "stopLat2": 5.070775,
+        "stopLon2": -75.519758
+      }
+    },
+    {
+      "code": "unused_shape",
+      "severity": "WARNING",
+      "total": 3,
+      "example": {
+        "shapeId": "socobuses:shape_52",
+        "csvRowNumber": 1863
+      }
+    },
+    {
+      "code": "too_many_consecutive_stop_times_with_same_time",
+      "severity": "INFO",
+      "total": 3,
+      "example": {
+        "tripId": "socobuses:59_SATURDAY_template",
+        "entityCount": 13,
+        "time": "06:25:00"
+      }
+    },
+    {
+      "code": "trip_headsign_matches_intermediate_stop",
+      "severity": "INFO",
+      "total": 3,
+      "example": {
+        "csvRowNumber": 40,
+        "tripId": "socobuses:45_WEEKDAY_template",
+        "tripHeadsign": "Colinas",
+        "stopId1": "socobuses:45_29",
+        "stopSequence": 29,
+        "stopId2": "socobuses:45_30"
+      }
+    }
+  ]
+}
