@@ -254,6 +254,26 @@ def clean_name(text):
     return re.sub(r"\s*-\s*", " - ", text)
 
 
+LOWER_WORDS = {"de", "del", "la", "las", "los", "el", "y", "e", "a", "al", "en", "por"}
+KEEP_UPPER = {"SENA", "II", "III", "IV", "CAI", "UAM", "ESAP", "EPS", "IPS"}
+
+
+def nice(text):
+    """Title-case an ALL-CAPS name (validator: mixed_case_recommended_field)."""
+    text = clean_name(text)
+    if not text or text != text.upper():
+        return text
+    words = []
+    for i, w in enumerate(text.split(" ")):
+        if w in KEEP_UPPER:
+            words.append(w)
+        elif i and w.lower() in LOWER_WORDS and words[-1] != "-":
+            words.append(w.lower())
+        else:
+            words.append("-".join(x[:1].upper() + x[1:].lower() for x in w.split("-")))
+    return " ".join(words)
+
+
 def slug(text):
     return re.sub(r"[^a-z0-9]+", "", text.lower())
 
@@ -266,14 +286,21 @@ class Feed:
 
     def add_stop(self, stop_id, name, lat, lon, **extra):
         if stop_id not in self.stops:
-            self.stops[stop_id] = {"stop_id": stop_id, "stop_name": name or stop_id,
+            self.stops[stop_id] = {"stop_id": stop_id, "stop_name": nice(name) or stop_id,
                                    "stop_lat": round(lat, 6), "stop_lon": round(lon, 6), **extra}
         return stop_id
 
     def estimated_stop(self, pt, merge_m, name):
-        for sid, p in self.est_stops:
-            if hav(p, pt) <= merge_m:
-                return sid
+        """Reuse any existing stop within merge_m, else create an estimated stop."""
+        best = None
+        for stop in self.stops.values():
+            if abs(stop["stop_lat"] - pt[0]) > 0.001 or abs(stop["stop_lon"] - pt[1]) > 0.001:
+                continue
+            d = hav((stop["stop_lat"], stop["stop_lon"]), pt)
+            if d <= merge_m and (best is None or d < best[0]):
+                best = (d, stop["stop_id"])
+        if best:
+            return best[1]
         sid = f"est_{len(self.est_stops) + 1:04d}"
         self.est_stops.append((sid, pt))
         return self.add_stop(sid, name, pt[0], pt[1])
@@ -360,12 +387,13 @@ def build_arcgis_bus(feed, cfg, arcgis_path, osm_stops, skip_operators, report, 
         parts = [p for f in feats for p in feature_parts(f)]
         path, gaps = chain_features(feats, router)
         entry = {"source": "arcgis-2016", "operator": op, "ruta": ruta,
-                 "name": clean_name(props.get("NOMBRE_RUT")), "vehicle": props.get("VEHICULO"),
+                 "name": nice(props.get("NOMBRE_RUT")), "vehicle": props.get("VEHICULO"),
                  "features": len(feats), "parts": len(parts), "gaps_m": gaps}
         if len(path) < 2:
             entry["status"] = "skipped: no geometry"
             report.append(entry)
             continue
+        path = [pt for i, pt in enumerate(path) if i == 0 or pt != path[i - 1]]
         cum = cumulative(path)
         straight = [g for g, how in gaps if how.endswith("straight")]
         if straight and max(straight) > bus["max_bridge_gap_m"]:
@@ -400,7 +428,11 @@ def build_arcgis_bus(feed, cfg, arcgis_path, osm_stops, skip_operators, report, 
             if dedup and dedup[-1][1] == item[1]:
                 continue
             dedup.append(item)
-        seq = dedup
+        seq = []
+        for along, sid, kind in dedup:  # shape_dist_traveled must strictly increase
+            if seq and along <= seq[-1][0]:
+                along = seq[-1][0] + 0.5
+            seq.append((along, sid, kind))
         headway = props.get("HEADWAY") or 0
         headway_src = "arcgis HEADWAY"
         if headway <= 0:
@@ -452,7 +484,8 @@ def merge_socobuses(feed, cfg, src, report):
     feed.agencies[opcfg["agency_id"]] = opcfg
     p = "socobuses"
     for r in routes:
-        feed.routes.append({**r, "route_id": f"{p}-{r['route_id']}", "agency_id": opcfg["agency_id"]})
+        feed.routes.append({**r, "route_id": f"{p}-{r['route_id']}", "agency_id": opcfg["agency_id"],
+                            "route_long_name": nice(r.get("route_long_name"))})
         report.append({"source": "socobuses-api", "operator": "SOCOBUSES",
                        "ruta": r["route_short_name"], "status": "built",
                        "route_id": f"{p}-{r['route_id']}"})
@@ -461,6 +494,7 @@ def merge_socobuses(feed, cfg, src, report):
                       float(s["stop_lon"]))
     for t in read_csv(src / "trips.txt"):
         feed.trips.append({**t, "route_id": f"{p}-{t['route_id']}", "trip_id": f"{p}:{t['trip_id']}",
+                           "trip_headsign": nice(t.get("trip_headsign")),
                            "shape_id": f"{p}:{t['shape_id']}" if t.get("shape_id") else ""})
     for st in read_csv(src / "stop_times.txt"):
         feed.stop_times.append({**st, "trip_id": f"{p}:{st['trip_id']}",
@@ -533,6 +567,57 @@ def build_cable(feed, cfg, aerialways_path, report):
                        "stations": [s[2] for s in stations]})
 
 
+# ---------------------------------------------------------------- calibration
+def calibrate(feed, arcgis_path, router, out_csv):
+    """Compare ArcGIS reconstruction of Socobuses routes with the API feed."""
+    shapes = defaultdict(list)
+    for sh in feed.shapes:
+        if sh["shape_id"].startswith("socobuses:"):
+            shapes[sh["shape_id"]].append((int(sh["shape_pt_sequence"]),
+                                           (float(sh["shape_pt_lat"]), float(sh["shape_pt_lon"]))))
+    shape_len = {k: cumulative([p for _, p in sorted(v)])[-1] for k, v in shapes.items()}
+    first_last = {}
+    for st in feed.stop_times:
+        if st["trip_id"].startswith("socobuses:") and st["trip_id"].endswith("WEEKDAY_template"):
+            t = to_s(st["arrival_time"][:5]) + int(st["arrival_time"][6:8])
+            lo, hi = first_last.get(st["trip_id"], (t, t))
+            first_last[st["trip_id"]] = (min(lo, t), max(hi, t))
+    api = defaultdict(lambda: {"length_m": 0.0, "run_s": 0, "dirs": set(), "trips": set()})
+    for t in feed.trips:
+        if not t["route_id"].startswith("socobuses-"):
+            continue
+        line = t["route_id"].split("-", 1)[1]
+        d = api[line]
+        if t["shape_id"] in shape_len and t["shape_id"] not in d["dirs"]:
+            d["length_m"] += shape_len[t["shape_id"]]
+            d["dirs"].add(t["shape_id"])
+        if t["trip_id"] in first_last and t["trip_id"] not in d["trips"]:
+            lo, hi = first_last[t["trip_id"]]
+            d["run_s"] += hi - lo
+            d["trips"].add(t["trip_id"])
+    rows = []
+    for (op, ruta), feats in sorted(arcgis_routes(arcgis_path).items()):
+        if op != "SOCOBUSES" or str(ruta) not in api:
+            continue
+        path, gaps = chain_features(feats, router)
+        if len(path) < 2:
+            continue
+        a = api[str(ruta)]
+        arc_len = cumulative(path)[-1]
+        rows.append({"ruta": ruta, "arcgis_length_m": round(arc_len),
+                     "api_length_m": round(a["length_m"]), "api_directions": len(a["dirs"]),
+                     "ratio": round(arc_len / a["length_m"], 2) if a["length_m"] else "",
+                     "api_run_time_min": round(a["run_s"] / 60, 1),
+                     "api_speed_kmh": round(a["length_m"] / a["run_s"] * 3.6, 1) if a["run_s"] else "",
+                     "gaps_routed_m": sum(g for g, h in gaps if h.endswith("routed"))})
+    write_csv(out_csv, list(rows[0]) if rows else ["ruta"], rows)
+    ratios = [r["ratio"] for r in rows if r["ratio"] and r["api_directions"] == 2]
+    speeds = [r["api_speed_kmh"] for r in rows if r["api_speed_kmh"] and r["api_directions"] == 2]
+    return {"routes_compared": len(rows),
+            "median_length_ratio_arcgis_vs_api": statistics.median(ratios) if ratios else None,
+            "median_api_speed_kmh": statistics.median(speeds) if speeds else None}
+
+
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
@@ -556,8 +641,14 @@ def main():
         skip.add("SOCOBUSES")
     router = Router(os.environ.get("GRAPHHOPPER_URL", ""), a.routing_cache)
     build_arcgis_bus(feed, cfg, a.arcgis, load_osm_stops(a.osm_stops), skip, report, router)
-    router.save()
     build_cable(feed, cfg, a.osm_aerialways, report)
+    calibration = None
+    if socobuses_from_api:
+        try:
+            calibration = calibrate(feed, a.arcgis, router, a.report / "calibration_socobuses.csv")
+        except Exception as exc:  # noqa: BLE001 - report, never break the feed build
+            calibration = {"error": repr(exc)[:300]}
+    router.save()
 
     out = a.output
     write_csv(out / "agency.txt", ["agency_id", "agency_name", "agency_url", "agency_timezone",
@@ -577,13 +668,17 @@ def main():
               feed.stop_times)
     write_csv(out / "frequencies.txt", ["trip_id", "start_time", "end_time", "headway_secs",
                                         "exact_times"], feed.frequencies)
+    used_shapes = {t["shape_id"] for t in feed.trips}
     write_csv(out / "shapes.txt", ["shape_id", "shape_pt_lat", "shape_pt_lon", "shape_pt_sequence",
-                                   "shape_dist_traveled"], feed.shapes)
+                                   "shape_dist_traveled"],
+              [sh for sh in feed.shapes if sh["shape_id"] in used_shapes])
     generate_calendar(a.start_date, a.end_date, out)
     f = cfg["feed"]
     write_csv(out / "feed_info.txt", ["feed_publisher_name", "feed_publisher_url", "feed_lang",
-                                      "feed_start_date", "feed_end_date", "feed_version"],
+                                      "feed_start_date", "feed_end_date", "feed_version",
+                                      "feed_contact_url"],
               [{"feed_publisher_name": f["publisher_name"], "feed_publisher_url": f["publisher_url"],
+                "feed_contact_url": f["publisher_url"] + "/issues",
                 "feed_lang": f["lang"], "feed_start_date": a.start_date.strftime("%Y%m%d"),
                 "feed_end_date": a.end_date.strftime("%Y%m%d"),
                 "feed_version": "experimental-" + date.today().isoformat()}])
@@ -604,6 +699,7 @@ def main():
         "by_operator": by_op, "agencies": len(feed.agencies), "routes": len(feed.routes),
         "trips": len(feed.trips), "stops": len(feed.stops),
         "stops_estimated": est, "stops_osm": sum(1 for s in feed.stops if s.startswith("osm_")),
+        "calibration": calibration,
         "routing": {"graphhopper": bool(router.base), "cache_entries": len(router.cache),
                     "calls": router.calls, "failures": router.failures},
         "assumptions": {"bus": cfg["bus"], "cable": cfg["cable"]["source_note"]},
