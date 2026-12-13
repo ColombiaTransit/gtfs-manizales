@@ -40,9 +40,14 @@
   "agencies": 8,
   "routes": 68,
   "trips": 280,
-  "stops": 2780,
-  "stops_estimated": 1007,
+  "stops": 2500,
+  "stops_estimated": 727,
   "stops_osm": 126,
+  "calibration": {
+    "routes_compared": 0,
+    "median_length_ratio_arcgis_vs_api": null,
+    "median_api_speed_kmh": null
+  },
   "routing": {
     "graphhopper": true,
     "cache_entries": 326,
