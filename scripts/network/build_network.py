@@ -789,7 +789,12 @@ def main():
         except Exception as exc:  # noqa: BLE001 - report, never break the feed build
             calibration = {"error": repr(exc)[:300]}
     build_arcgis_bus(feed, cfg, recon, load_osm_stops(a.osm_stops), skip, report, speed_kmh)
-    build_manual(feed, cfg, a.manual_routes, router, load_osm_stops(a.osm_stops), speed_kmh, report)
+    # Manual routes are routed directly on the road network, so they get the real
+    # observed bus speed (Socobuses API median), not the reconstruction-corrected one.
+    manual_speed = ((calibration or {}).get("median_api_speed_kmh")
+                    or cfg["bus"]["average_speed_kmh"])
+    build_manual(feed, cfg, a.manual_routes, router, load_osm_stops(a.osm_stops), manual_speed,
+                 report)
     build_cable(feed, cfg, a.osm_aerialways, report)
     router.save()
 

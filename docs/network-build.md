@@ -9,7 +9,9 @@ The workflow `Build Manizales network GTFS (experimental)` builds one GTFS for t
 | Socobuses | Socobuses route API (`scripts/socobuses/`), downloaded in CI by route ID and cached in the Actions cache | Same experimental method as before the move (see `docs/socobuses/`). Falls back to the ArcGIS layer if the API is unreachable. |
 | Unitrans, Sideral, Autolegal, Gran Caldas, Serviturismo, Metropolitana | ArcGIS layer "Rutas Servicio Publico" (`data/arcgis/`, last modified 2016-11) | Geometry, route number, name, vehicle type and headway from 2016. Current routes may differ (the city now reports 84 routes). |
 | Cable Aéreo lines 1–3 | OpenStreetMap stations and gondola ways (`data/osm/aerialways.json`) | Stations and geometry observed. Hours and run times assumed. |
+| La Florida pilot route (May 2026) | Municipal route sheet; waypoints from OSM named places (`config/manual_routes.json`), geometry by GraphHopper | Hours and headways as published. Street order partly ambiguous, Glorieta de Verlón position estimated, peak windows assumed, operator not named. |
 | Stops | OpenStreetMap bus stops (`data/osm/bus_stops.json`) | Only about 150 stops are mapped. Everything else is an estimated stop. |
+| Fares | 2026 municipal fares (bus básico 3,000; bus/buseta ejecutiva 3,250; microbús 3,350; cable 3,250 COP) | `fare_attributes.txt` per agency and tier. The 2016 tiers (bus 950, buseta 1,200 = cable, microbús 1,300) map one-to-one; Socobuses lines are treated as busetas. |
 
 The 7 operators in the 2016 layer (Socobuses, Unitrans, Sideral, Autolegal, Gran Caldas, Serviturismo, Metropolitana) are the same 7 that a municipal study names as the current TPC operators.
 
@@ -31,6 +33,10 @@ The 7 operators in the 2016 layer (Socobuses, Unitrans, Sideral, Autolegal, Gran
 
 All assumptions are in `config/network.json`.
 
+## Confidence per route
+
+`reports/network/routes.csv` gives each ArcGIS route a `bridged_share`: the part of the path that is not source geometry but a routed gap or closing leg. Confidence is high below 10%, medium below 30%, low otherwise. The same label is written to `route_desc` in the feed. On 2026-12-13: 3 high, 3 medium, 31 low among the 37 built routes of the other operators. Ordering parts with an end target (the next feature) was tried and gave no gain (554 → 553 km of gaps), so the low scores reflect missing pieces in the 2016 source, not the ordering.
+
 ## Calibration against the Socobuses API
 
 The same reconstruction is run for the 2016 Socobuses routes and compared, by geometry overlap, with the current Socobuses API lines (`reports/network/calibration_socobuses.csv`). Results of 2026-12-13:
@@ -45,7 +51,7 @@ Shapes of the other operators remain longer than reality in places; check them o
 
 ## Known gaps
 
-- The ArcGIS layer is from 2016. Routes created, changed or cancelled since then are not reflected. The La Florida (Villamaría) pilot route from May 2026 is not included yet.
+- The ArcGIS layer is from 2016 (61 routes); the city reports 84 routes and 947 vehicles in 2026. Routes created, changed or cancelled since 2016 are not reflected, except the La Florida pilot route.
+- A municipal study mentions a GPS inventory of 66 current routes (349 km, 973 vehicles) with the operators. Obtaining that inventory from the Secretaría de Movilidad would replace most of the 2016 geometry.
 - Fragment ordering is heuristic. Routes with very long round trips (e.g. Autolegal 101 with 71 km) are probably mis-chained; see `length_m` and `closure_m` in `reports/network/routes.csv`.
-- No fares yet (2026 fares per vehicle type are in `research/sources-2026-12-13.md`).
 - Most stops are estimated. Better stop data (municipal `appTuristica` MapServer, operator data, OSM mapping) would improve the feed the most.
