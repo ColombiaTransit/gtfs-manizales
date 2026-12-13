@@ -28,42 +28,42 @@ SOCOBUSES,625,,socobuses-api,built,socobuses-625,,,,,,,,,,,,,
 SOCOBUSES,626,,socobuses-api,built,socobuses-626,,,,,,,,,,,,,
 SOCOBUSES,626v,,socobuses-api,built,socobuses-626v,,,,,,,,,,,,,
 SOCOBUSES,616,,socobuses-api,built,socobuses-616,,,,,,,,,,,,,
-AUTOLEGAL,101,Enea - Villa Pilar,arcgis-2016,built,autolegal-101,BUSETA,71427,306.1,4,arcgis HEADWAY,82,128,3,21,18,0,0,255r 60r 1816r 408r 318r 67r 846r 702r 182r 36r 1127r 451r 159r 317r 539r 1750r 1408r 9250r
-AUTOLEGAL,102,Estambul - Universidad,arcgis-2016,built,autolegal-102,BUSETA,30079,128.9,5,arcgis HEADWAY,26,55,1,12,11,0,3987,357r 1242r 131r 69r 132r 99r 1219r 196r 172r 173r 3987r
-AUTOLEGAL,103,Estambul - Aranjuez,arcgis-2016,built,autolegal-103,BUSETA,34911,149.6,6,arcgis HEADWAY,73,40,1,12,11,0,3458,173r 172r 398r 49r 256r 2384r 1515r 341r 128r 199r 3458r
-AUTOLEGAL,104,Galan - Galerias - Circular,arcgis-2016,built,autolegal-104,BUSETA,4300,18.4,5,arcgis HEADWAY,0,12,3,3,2,0,0,45r 566r
-AUTOLEGAL,150,San Sebastian - Zona Franca - Circular,arcgis-2016,built,autolegal-150,BUS,47041,201.6,4,arcgis HEADWAY,41,98,1,11,8,0,8107,1417r 51r 429r 1340r 313r 72r 267r 8107r
-GRAN CALDAS,201,Universidad de Manizales - La Pradera,arcgis-2016,built,grancaldas-201,BUSETA,43281,185.5,4,arcgis HEADWAY,102,58,1,16,13,0,4260,116r 309r 604r 68r 210r 542r 2322r 706r 73r 294r 137r 329r 4260r
-GRAN CALDAS,202,Universidad de Manizales - Turin,arcgis-2016,built,grancaldas-202,MICROBUS,45305,194.2,2,arcgis HEADWAY,103,63,1,15,12,0,5045,1257r 336r 68r 210r 542r 2322r 706r 73r 294r 137r 329r 5045r
-GRAN CALDAS,203,Cuchilla del Salado - La Floresta,arcgis-2016,built,grancaldas-203,BUSETA,58107,249.0,5,arcgis HEADWAY,159,79,1,20,17,0,8582,840r 309r 116r 68r 210r 542r 2322r 706r 73r 233r 180r 329r 465r 130r 255r 347r 8582r
-GRAN CALDAS,204,Los Alcazares - Lusitania,arcgis-2016,built,grancaldas-204,BUSETA,71966,308.4,6.67,arcgis HEADWAY,72,123,1,22,19,0,7922,1850r 539r 317r 272r 320r 1127r 36r 182r 702r 846r 67r 318r 2350r 256r 49r 398r 542r 77r 7922r
-GRAN CALDAS,205,Universidad de Manizales - La Floresta,arcgis-2016,built,grancaldas-205,MICROBUS,38116,163.4,6,arcgis HEADWAY,108,42,2,16,14,0,1233,706r 2011r 542r 279r 68r 273r 116r 309r 203r 3538r 294r 137r 329r 1233r
-GRAN CALDAS,206,Sector Gallinazo - La Floresta,arcgis-2016,built,grancaldas-206,MICROBUS,43842,187.9,5,arcgis HEADWAY,12,101,1,9,7,0,10772,309r 116r 395r 813r 2531r 680r 10772r
-GRAN CALDAS,207,Galerias - San Cayetano,arcgis-2016,built,grancaldas-207,METROCAFE,22370,95.9,6,arcgis HEADWAY,17,41,1,5,4,0,3614,72r 313r 2542r 3614r
-GRAN CALDAS,209,San Cayetano - Universidad Nacional,arcgis-2016,built,grancaldas-209,METROCAFE,16940,72.6,5,operator median (HEADWAY missing),19,32,1,5,4,0,2581,72r 313r 189r 2581r
-METROPOLITANA,701,Sector Gallinazo - Universidad de Manizales,arcgis-2016,built,metropolitana-701,MICROBUS,65176,279.3,6,arcgis HEADWAY,111,102,3,18,15,0,0,354r 1518r 36r 438r 456r 846r 67r 318r 438r 1261r 73r 294r 137r 329r 5579r
-SERVITURISMO,301,La Pradera - Liborio,arcgis-2016,built,serviturismo-301,MICROBUS,35041,150.2,4,arcgis HEADWAY,76,49,1,11,7,0,4260,728r 68r 100r 1639r 228r 329r 4260r
-SERVITURISMO,302,La Enea - Liborio,arcgis-2016,built,serviturismo-302,MICROBUS,58256,249.7,5,arcgis HEADWAY,132,72,1,14,14,0,9086,329r 268r 592r 434r 3513r 679r 133r 234r 272r 302r 539r 1750r 1857r 9086r
-SIDERAL,401,La Floresta - Glorieta Verlon,arcgis-2016,built,sideral-401,BUS,32919,141.1,2,arcgis HEADWAY,78,45,1,18,13,0,4260,329r 180r 233r 73r 706r 1829r 100r 68r 103r 254r 299r 266r 4260r
-SIDERAL,403,La Floresta - Universidad Nacional,arcgis-2016,built,sideral-403,BUS,26377,113.0,5,arcgis HEADWAY,49,40,1,11,8,0,2556,1697r 374r 68r 103r 254r 299r 175r 2556r
-SIDERAL,404,H. Geriatrico - Palermo,arcgis-2016,built,sideral-404,BUSETA,37856,162.2,5.0,operator median (HEADWAY missing),103,50,3,9,7,0,0,256r 60r 4023r 151r 80r 172r 4282r
-SIDERAL,407,Centro - San Sebastian,arcgis-2016,built,sideral-407,BUS GRANDE,23097,99.0,6.67,arcgis HEADWAY,10,47,1,16,12,0,3138,133r 267r 190r 111r 157r 44r 166r 281r 67r 318r 438r 3138r
-SIDERAL,408,SENA Enea - Glorieta Verlon,arcgis-2016,built,sideral-408,BUS,34245,146.8,5,arcgis HEADWAY,43,63,2,2,0,0,0,
-SIDERAL,409,Samaria - Centro,arcgis-2016,built,sideral-409,BUS GRANDE,19774,84.7,5.0,operator median (HEADWAY missing),13,36,1,8,6,0,2408,83r 846r 67r 318r 438r 2408r
-SIDERAL,410,La Floresta - Sector Gallinazo,arcgis-2016,built,sideral-410,BUSETA,43445,186.2,5,arcgis HEADWAY,12,101,1,8,6,0,10772,254r 395r 813r 2531r 680r 10772r
-SIDERAL,411,SENA Enea - La Florida - Glorieta Verlon,arcgis-2016,built,sideral-411,BUS,35043,150.2,5.0,operator median (HEADWAY missing),43,65,2,2,0,0,0,
-SIDERAL,450,San Sebastian - Los Cambulos,arcgis-2016,built,sideral-450,BUS,26092,111.8,4,arcgis HEADWAY,16,51,1,18,10,0,4710,402r 106r 859r 318r 67r 846r 72r 267r 133r 4710r
-UNITRANS,601,Bengala - Veracruz,arcgis-2016,built,unitrans-601,BUSETA,40517,173.6,5,arcgis HEADWAY,102,58,1,18,14,0,5805,347r 255r 130r 465r 329r 180r 233r 73r 2095r 67r 358r 166r 277r 5805r
-UNITRANS,602,Veracruz - La Cumbre,arcgis-2016,built,unitrans-602,BUSETA,36174,155.0,6.67,arcgis HEADWAY,99,51,3,9,6,0,0,208r 270r 227r 566r 852r 1233r
-UNITRANS,604,Veracruz - Sinai,arcgis-2016,built,unitrans-604,BUSETA,38653,165.7,4.62,arcgis HEADWAY,111,51,1,12,12,0,6563,347r 255r 130r 465r 329r 180r 233r 73r 2648r 205r 701r 6563r
-UNITRANS,605,Alto Tablazo - La Cumbre,arcgis-2016,built,unitrans-605,BUSETA,35866,153.7,5,operator median (HEADWAY missing),62,55,3,10,7,0,0,208r 270r 226r 566r 34r 490r 1233r
-UNITRANS,606,Veracruz - Palermo,arcgis-2016,built,unitrans-606,BUSETA,24263,104.0,5,arcgis HEADWAY,53,41,3,3,1,0,0,83r
-UNITRANS,607,Fatima - Bajo Tablazo,arcgis-2016,built,unitrans-607,BUSETA,39235,168.2,6,arcgis HEADWAY,77,46,1,14,10,0,3946,145r 164r 737r 49r 256r 2384r 1515r 341r 364r 3946r
-UNITRANS,611,Veracruz - La Cumbre,arcgis-2016,built,unitrans-611,BUSETA,48760,209.0,5,operator median (HEADWAY missing),152,59,1,12,12,0,7782,490r 612r 4644r 73r 233r 180r 329r 465r 130r 255r 347r 7782r
-UNITRANS,612,El Nevado - Veracruz,arcgis-2016,built,unitrans-612,BUSETA,28108,120.5,5,arcgis HEADWAY,82,43,1,13,12,0,4888,347r 255r 130r 465r 329r 180r 233r 73r 360r 1055r 114r 4888r
-UNITRANS,613,Veracruz - La Carola,arcgis-2016,built,unitrans-613,BUSETA,35637,152.7,2,arcgis HEADWAY,62,56,2,8,7,0,1591,289r 3055r 405r 164r 547r 3413r 1591r
-UNITRANS,614,La Cumbre - La Aurora,arcgis-2016,built,unitrans-614,BUSETA,57633,247.0,7.5,arcgis HEADWAY,76,98,3,17,15,0,8413,77r 542r 398r 49r 256r 3574r 679r 133r 234r 272r 274r 311r 2387r 204r 8413r
-UNITRANS,650,La Cumbre - Palermo - Los Cambulos,arcgis-2016,built,unitrans-650,BUSETA,36486,156.4,5,arcgis HEADWAY,13,78,3,8,7,0,4610,52r 84r 402r 210r 2387r 204r 4610r
+AUTOLEGAL,101,Enea - Villa Pilar,arcgis-2016,built,autolegal-101,BUSETA,71427,222.1,4,arcgis HEADWAY,82,128,3,21,18,0,0,255r 60r 1816r 408r 318r 67r 846r 702r 182r 36r 1127r 451r 159r 317r 539r 1750r 1408r 9250r
+AUTOLEGAL,102,Estambul - Universidad,arcgis-2016,built,autolegal-102,BUSETA,30079,93.5,5,arcgis HEADWAY,26,55,1,12,11,0,3987,357r 1242r 131r 69r 132r 99r 1219r 196r 172r 173r 3987r
+AUTOLEGAL,103,Estambul - Aranjuez,arcgis-2016,built,autolegal-103,BUSETA,34911,108.5,6,arcgis HEADWAY,73,40,1,12,11,0,3458,173r 172r 398r 49r 256r 2384r 1515r 341r 128r 199r 3458r
+AUTOLEGAL,104,Galan - Galerias - Circular,arcgis-2016,built,autolegal-104,BUSETA,4300,13.4,5,arcgis HEADWAY,0,12,3,3,2,0,0,45r 566r
+AUTOLEGAL,150,San Sebastian - Zona Franca - Circular,arcgis-2016,built,autolegal-150,BUS,47041,146.2,4,arcgis HEADWAY,41,98,1,11,8,0,8107,1417r 51r 429r 1340r 313r 72r 267r 8107r
+GRAN CALDAS,201,Universidad de Manizales - La Pradera,arcgis-2016,built,grancaldas-201,BUSETA,43281,134.6,4,arcgis HEADWAY,102,58,1,16,13,0,4260,116r 309r 604r 68r 210r 542r 2322r 706r 73r 294r 137r 329r 4260r
+GRAN CALDAS,202,Universidad de Manizales - Turin,arcgis-2016,built,grancaldas-202,MICROBUS,45305,140.8,2,arcgis HEADWAY,103,63,1,15,12,0,5045,1257r 336r 68r 210r 542r 2322r 706r 73r 294r 137r 329r 5045r
+GRAN CALDAS,203,Cuchilla del Salado - La Floresta,arcgis-2016,built,grancaldas-203,BUSETA,58107,180.6,5,arcgis HEADWAY,159,79,1,20,17,0,8582,840r 309r 116r 68r 210r 542r 2322r 706r 73r 233r 180r 329r 465r 130r 255r 347r 8582r
+GRAN CALDAS,204,Los Alcazares - Lusitania,arcgis-2016,built,grancaldas-204,BUSETA,71966,223.7,6.67,arcgis HEADWAY,72,123,1,22,19,0,7922,1850r 539r 317r 272r 320r 1127r 36r 182r 702r 846r 67r 318r 2350r 256r 49r 398r 542r 77r 7922r
+GRAN CALDAS,205,Universidad de Manizales - La Floresta,arcgis-2016,built,grancaldas-205,MICROBUS,38116,118.5,6,arcgis HEADWAY,108,42,2,16,14,0,1233,706r 2011r 542r 279r 68r 273r 116r 309r 203r 3538r 294r 137r 329r 1233r
+GRAN CALDAS,206,Sector Gallinazo - La Floresta,arcgis-2016,built,grancaldas-206,MICROBUS,43842,136.3,5,arcgis HEADWAY,12,101,1,9,7,0,10772,309r 116r 395r 813r 2531r 680r 10772r
+GRAN CALDAS,207,Galerias - San Cayetano,arcgis-2016,built,grancaldas-207,METROCAFE,22370,69.5,6,arcgis HEADWAY,17,41,1,5,4,0,3614,72r 313r 2542r 3614r
+GRAN CALDAS,209,San Cayetano - Universidad Nacional,arcgis-2016,built,grancaldas-209,METROCAFE,16940,52.7,5,operator median (HEADWAY missing),19,32,1,5,4,0,2581,72r 313r 189r 2581r
+METROPOLITANA,701,Sector Gallinazo - Universidad de Manizales,arcgis-2016,built,metropolitana-701,MICROBUS,65176,202.6,6,arcgis HEADWAY,111,102,3,18,15,0,0,354r 1518r 36r 438r 456r 846r 67r 318r 438r 1261r 73r 294r 137r 329r 5579r
+SERVITURISMO,301,La Pradera - Liborio,arcgis-2016,built,serviturismo-301,MICROBUS,35041,108.9,4,arcgis HEADWAY,76,49,1,11,7,0,4260,728r 68r 100r 1639r 228r 329r 4260r
+SERVITURISMO,302,La Enea - Liborio,arcgis-2016,built,serviturismo-302,MICROBUS,58256,181.1,5,arcgis HEADWAY,132,72,1,14,14,0,9086,329r 268r 592r 434r 3513r 679r 133r 234r 272r 302r 539r 1750r 1857r 9086r
+SIDERAL,401,La Floresta - Glorieta Verlon,arcgis-2016,built,sideral-401,BUS,32919,102.3,2,arcgis HEADWAY,78,45,1,18,13,0,4260,329r 180r 233r 73r 706r 1829r 100r 68r 103r 254r 299r 266r 4260r
+SIDERAL,403,La Floresta - Universidad Nacional,arcgis-2016,built,sideral-403,BUS,26377,82.0,5,arcgis HEADWAY,49,40,1,11,8,0,2556,1697r 374r 68r 103r 254r 299r 175r 2556r
+SIDERAL,404,H. Geriatrico - Palermo,arcgis-2016,built,sideral-404,BUSETA,37856,117.7,5.0,operator median (HEADWAY missing),103,50,3,9,7,0,0,256r 60r 4023r 151r 80r 172r 4282r
+SIDERAL,407,Centro - San Sebastian,arcgis-2016,built,sideral-407,BUS GRANDE,23097,71.8,6.67,arcgis HEADWAY,10,47,1,16,12,0,3138,133r 267r 190r 111r 157r 44r 166r 281r 67r 318r 438r 3138r
+SIDERAL,408,SENA Enea - Glorieta Verlon,arcgis-2016,built,sideral-408,BUS,34245,106.5,5,arcgis HEADWAY,43,63,2,2,0,0,0,
+SIDERAL,409,Samaria - Centro,arcgis-2016,built,sideral-409,BUS GRANDE,19774,61.5,5.0,operator median (HEADWAY missing),13,36,1,8,6,0,2408,83r 846r 67r 318r 438r 2408r
+SIDERAL,410,La Floresta - Sector Gallinazo,arcgis-2016,built,sideral-410,BUSETA,43445,135.1,5,arcgis HEADWAY,12,101,1,8,6,0,10772,254r 395r 813r 2531r 680r 10772r
+SIDERAL,411,SENA Enea - La Florida - Glorieta Verlon,arcgis-2016,built,sideral-411,BUS,35043,108.9,5.0,operator median (HEADWAY missing),43,65,2,2,0,0,0,
+SIDERAL,450,San Sebastian - Los Cambulos,arcgis-2016,built,sideral-450,BUS,26092,81.1,4,arcgis HEADWAY,16,51,1,18,10,0,4710,402r 106r 859r 318r 67r 846r 72r 267r 133r 4710r
+UNITRANS,601,Bengala - Veracruz,arcgis-2016,built,unitrans-601,BUSETA,40517,126.0,5,arcgis HEADWAY,102,58,1,18,14,0,5805,347r 255r 130r 465r 329r 180r 233r 73r 2095r 67r 358r 166r 277r 5805r
+UNITRANS,602,Veracruz - La Cumbre,arcgis-2016,built,unitrans-602,BUSETA,36174,112.5,6.67,arcgis HEADWAY,99,51,3,9,6,0,0,208r 270r 227r 566r 852r 1233r
+UNITRANS,604,Veracruz - Sinai,arcgis-2016,built,unitrans-604,BUSETA,38653,120.2,4.62,arcgis HEADWAY,111,51,1,12,12,0,6563,347r 255r 130r 465r 329r 180r 233r 73r 2648r 205r 701r 6563r
+UNITRANS,605,Alto Tablazo - La Cumbre,arcgis-2016,built,unitrans-605,BUSETA,35866,111.5,5,operator median (HEADWAY missing),62,55,3,10,7,0,0,208r 270r 226r 566r 34r 490r 1233r
+UNITRANS,606,Veracruz - Palermo,arcgis-2016,built,unitrans-606,BUSETA,24263,75.4,5,arcgis HEADWAY,53,41,3,3,1,0,0,83r
+UNITRANS,607,Fatima - Bajo Tablazo,arcgis-2016,built,unitrans-607,BUSETA,39235,122.0,6,arcgis HEADWAY,77,46,1,14,10,0,3946,145r 164r 737r 49r 256r 2384r 1515r 341r 364r 3946r
+UNITRANS,611,Veracruz - La Cumbre,arcgis-2016,built,unitrans-611,BUSETA,48760,151.6,5,operator median (HEADWAY missing),152,59,1,12,12,0,7782,490r 612r 4644r 73r 233r 180r 329r 465r 130r 255r 347r 7782r
+UNITRANS,612,El Nevado - Veracruz,arcgis-2016,built,unitrans-612,BUSETA,28108,87.4,5,arcgis HEADWAY,82,43,1,13,12,0,4888,347r 255r 130r 465r 329r 180r 233r 73r 360r 1055r 114r 4888r
+UNITRANS,613,Veracruz - La Carola,arcgis-2016,built,unitrans-613,BUSETA,35637,110.8,2,arcgis HEADWAY,62,56,2,8,7,0,1591,289r 3055r 405r 164r 547r 3413r 1591r
+UNITRANS,614,La Cumbre - La Aurora,arcgis-2016,built,unitrans-614,BUSETA,57633,179.2,7.5,arcgis HEADWAY,76,98,3,17,15,0,8413,77r 542r 398r 49r 256r 3574r 679r 133r 234r 272r 274r 311r 2387r 204r 8413r
+UNITRANS,650,La Cumbre - Palermo - Los Cambulos,arcgis-2016,built,unitrans-650,BUSETA,36486,113.4,5,arcgis HEADWAY,13,78,3,8,7,0,4610,52r 84r 402r 210r 2387r 204r 4610r
 CABLE AEREO,L1,Línea 1 Los Cámbulos - Fundadores,osm,built,cable-L1,,,,,,,,,,,,,
 CABLE AEREO,L2,Línea 2 Los Cámbulos - Villamaría,osm,built,cable-L2,,,,,,,,,,,,,
 CABLE AEREO,L3,Línea 3 Los Cámbulos - El Cable,osm,built,cable-L3,,,,,,,,,,,,,

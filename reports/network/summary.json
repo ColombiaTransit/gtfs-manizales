@@ -44,15 +44,19 @@
   "stops_estimated": 727,
   "stops_osm": 126,
   "calibration": {
+    "effective_speed_kmh": 19.3,
+    "effective_speed_routes": 11,
     "arcgis_routes_compared": 60,
-    "arcgis_routes_overlapping_api_line_80pct": 10,
-    "median_length_ratio_when_overlapping": 1.31,
+    "arcgis_routes_overlapping_api_line_80pct": 11,
+    "median_length_ratio_when_overlapping": 1.36,
     "median_api_speed_kmh": 15.0
   },
+  "bus_speed_kmh": 19.3,
+  "bus_speed_source": "calibrated: reconstructed 2016 Socobuses paths vs current Socobuses API run times",
   "routing": {
     "graphhopper": true,
     "cache_entries": 421,
-    "calls": 95,
+    "calls": 0,
     "failures": 0
   },
   "assumptions": {
