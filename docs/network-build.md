@@ -10,7 +10,7 @@ The workflow `Build Manizales network GTFS (experimental)` builds one GTFS for t
 | Unitrans, Sideral, Autolegal, Gran Caldas, Serviturismo, Metropolitana | ArcGIS layer "Rutas Servicio Publico" (`data/arcgis/`, last modified 2016-11) | Geometry, route number, name, vehicle type and headway from 2016. Current routes may differ (the city now reports 84 routes). |
 | Cable Aéreo lines 1–3 | OpenStreetMap stations and gondola ways (`data/osm/aerialways.json`) | Stations and geometry observed. Hours and run times assumed. |
 | La Florida pilot route (May 2026) | Municipal route sheet; waypoints from OSM named places (`config/manual_routes.json`), geometry by GraphHopper | Hours and headways as published. Street order partly ambiguous, Glorieta de Verlón position estimated, peak windows assumed, operator not named. |
-| Stops | OpenStreetMap bus stops (`data/osm/bus_stops.json`) | Only about 150 stops are mapped. Everything else is an estimated stop. |
+| Stops | Socobuses reference points located through the API (`data/socobuses/reference_point_locations.csv`, see `docs/socobuses/stop-locations.md`) and OpenStreetMap bus stops (`data/osm/bus_stops.json`) | 154 Socobuses points located to within 0.2 m and used by all operators; about 150 OSM stops. Everything else is an estimated stop. |
 | Fares | 2026 municipal fares (bus básico 3,000; bus/buseta ejecutiva 3,250; microbús 3,350; cable 3,250 COP) | `fare_attributes.txt` per agency and tier. The 2016 tiers (bus 950, buseta 1,200 = cable, microbús 1,300) map one-to-one; Socobuses lines are treated as busetas. |
 
 The 7 operators in the 2016 layer (Socobuses, Unitrans, Sideral, Autolegal, Gran Caldas, Serviturismo, Metropolitana) are the same 7 that a municipal study names as the current TPC operators.

@@ -15,6 +15,7 @@ config/network.json              assumptions for the network build
 data/arcgis/                     snapshot of the municipal route layer (committed by CI)
 data/osm/                        OSM bus stops and aerialways (ODbL, committed by CI)
 data/routing/                    GraphHopper gap-routing cache (committed by CI)
+data/socobuses/                  located Socobuses reference points (committed by CI)
 reports/network/                 build and validation reports (committed by CI)
 scripts/sources/                 source snapshots and the older full ArcGIS harvest
 scripts/network/                 network builder and validation summary
