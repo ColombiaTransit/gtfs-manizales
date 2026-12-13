@@ -2,14 +2,15 @@
  "arcgis": {
   "features": 106,
   "layer_url": "https://services6.arcgis.com/PtpS85InlUyG2Gqs/arcgis/rest/services/Rutas_Servicio_Publico/FeatureServer/0",
-  "retrieved_at": "2026-12-13T12:05:57+00:00",
+  "retrieved_at": "2026-12-13T13:31:25+00:00",
   "status": "ok"
  },
  "osm": {
   "aerialways": 16,
   "bus_routes": 0,
   "bus_stops": 155,
-  "retrieved_at": "2026-12-13T12:05:58+00:00",
+  "named_places": 77,
+  "retrieved_at": "2026-12-13T13:31:27+00:00",
   "status": "ok"
  }
 }
