@@ -40,13 +40,13 @@
   "agencies": 8,
   "routes": 68,
   "trips": 280,
-  "stops": 2680,
-  "stops_estimated": 907,
+  "stops": 2780,
+  "stops_estimated": 1007,
   "stops_osm": 126,
   "routing": {
     "graphhopper": true,
-    "cache_entries": 203,
-    "calls": 203,
+    "cache_entries": 326,
+    "calls": 123,
     "failures": 0
   },
   "assumptions": {
