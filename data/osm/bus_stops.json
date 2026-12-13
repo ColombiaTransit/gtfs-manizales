@@ -1,0 +1,1690 @@
+{
+ "elements": [
+  {
+   "id": 581953653,
+   "lat": 5.0422777,
+   "lon": -75.4781846,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 581953707,
+   "lat": 5.0382983,
+   "lon": -75.4734327,
+   "tags": {
+    "bus": "yes",
+    "public_transport": "stop_position"
+   },
+   "type": "node"
+  },
+  {
+   "id": 599384331,
+   "lat": 5.0301335,
+   "lon": -75.4565815,
+   "tags": {
+    "bus": "yes",
+    "public_transport": "stop_position"
+   },
+   "type": "node"
+  },
+  {
+   "id": 631734224,
+   "lat": 5.0632236,
+   "lon": -75.5002538,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Paradero Bus Hospital",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 631734227,
+   "lat": 5.0634155,
+   "lon": -75.5000838,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 631734229,
+   "lat": 5.0676749,
+   "lon": -75.5092055,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 631734231,
+   "lat": 5.066086,
+   "lon": -75.5055883,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 631734232,
+   "lat": 5.0648757,
+   "lon": -75.4995415,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 631734233,
+   "lat": 5.0502726,
+   "lon": -75.4834055,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 631734235,
+   "lat": 5.0581876,
+   "lon": -75.4907991,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 631734238,
+   "lat": 5.0606135,
+   "lon": -75.4962038,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "no"
+   },
+   "type": "node"
+  },
+  {
+   "id": 631734240,
+   "lat": 5.0638505,
+   "lon": -75.4960761,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 631734243,
+   "lat": 5.0611469,
+   "lon": -75.4905888,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 631734245,
+   "lat": 5.0599187,
+   "lon": -75.4878709,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 631734248,
+   "lat": 5.0600181,
+   "lon": -75.4877222,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 631734250,
+   "lat": 5.0552931,
+   "lon": -75.4852638,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 631734251,
+   "lat": 5.0554385,
+   "lon": -75.4852663,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 631734252,
+   "lat": 5.0577563,
+   "lon": -75.4867064,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 631734254,
+   "lat": 5.0582837,
+   "lon": -75.486825,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 632737503,
+   "lat": 5.0673926,
+   "lon": -75.523661,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 632840071,
+   "lat": 5.0669879,
+   "lon": -75.5234938,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 632845611,
+   "lat": 5.0658351,
+   "lon": -75.5045245,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 708962389,
+   "lat": 5.0671993,
+   "lon": -75.5058616,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 872273141,
+   "lat": 5.0447737,
+   "lon": -75.5110988,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 958346452,
+   "lat": 5.0458681,
+   "lon": -75.5146834,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 958346460,
+   "lat": 5.0462422,
+   "lon": -75.5145493,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 958349529,
+   "lat": 5.0450051,
+   "lon": -75.5138144,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 958349534,
+   "lat": 5.045999,
+   "lon": -75.5124197,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 958349539,
+   "lat": 5.0471212,
+   "lon": -75.51375,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 958349541,
+   "lat": 5.0445562,
+   "lon": -75.5160675,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1145661785,
+   "lat": 5.0114799,
+   "lon": -75.5538954,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1147282660,
+   "lat": 5.0172967,
+   "lon": -75.5439513,
+   "tags": {
+    "bench": "yes",
+    "covered": "yes",
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1147282661,
+   "lat": 5.0160762,
+   "lon": -75.5406725,
+   "tags": {
+    "bench": "yes",
+    "covered": "yes",
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1147400934,
+   "lat": 5.0238485,
+   "lon": -75.535174,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1147406094,
+   "lat": 5.0309986,
+   "lon": -75.5383167,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1147407337,
+   "lat": 5.0137541,
+   "lon": -75.5600962,
+   "tags": {
+    "bench": "yes",
+    "covered": "yes",
+    "highway": "bus_stop",
+    "name": "Casa de Lata"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1492894974,
+   "lat": 5.0571144,
+   "lon": -75.4909308,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1660843409,
+   "lat": 5.0412636,
+   "lon": -75.4970607,
+   "tags": {
+    "highway": "bus_stop",
+    "landuse": "garages",
+    "operator": "Autolegal S.A."
+   },
+   "type": "node"
+  },
+  {
+   "id": 1669561036,
+   "lat": 5.058429,
+   "lon": -75.4869595,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1669561037,
+   "lat": 5.0605933,
+   "lon": -75.4883278,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1669561049,
+   "lat": 5.0611153,
+   "lon": -75.491055,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1669561050,
+   "lat": 5.062254,
+   "lon": -75.4936527,
+   "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1669561052,
+   "lat": 5.0631532,
+   "lon": -75.4956344,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1669561056,
+   "lat": 5.0631568,
+   "lon": -75.4954741,
+   "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1669561059,
+   "lat": 5.064828,
+   "lon": -75.5002047,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1691936477,
+   "lat": 5.0506996,
+   "lon": -75.5264395,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1691936487,
+   "lat": 5.051876,
+   "lon": -75.5264735,
+   "tags": {
+    "bench": "no",
+    "highway": "bus_stop",
+    "shelter": "no"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1691936506,
+   "lat": 5.0530592,
+   "lon": -75.5266635,
+   "tags": {
+    "bench": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "no"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1691936638,
+   "lat": 5.0553475,
+   "lon": -75.5132145,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1691936644,
+   "lat": 5.0554454,
+   "lon": -75.5182109,
+   "tags": {
+    "bench": "no",
+    "highway": "bus_stop",
+    "shelter": "no"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1691936648,
+   "lat": 5.0559165,
+   "lon": -75.5198873,
+   "tags": {
+    "bench": "no",
+    "highway": "bus_stop",
+    "shelter": "no"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1691936660,
+   "lat": 5.056487,
+   "lon": -75.5150224,
+   "tags": {
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1691936675,
+   "lat": 5.0566419,
+   "lon": -75.5121816,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1691936694,
+   "lat": 5.0571017,
+   "lon": -75.5242698,
+   "tags": {
+    "bench": "no",
+    "highway": "bus_stop",
+    "shelter": "no"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1691936705,
+   "lat": 5.0575325,
+   "lon": -75.524151,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1691936715,
+   "lat": 5.0577884,
+   "lon": -75.5110913,
+   "tags": {
+    "bench": "yes",
+    "check_date:shelter": "2024-11-07",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1691936730,
+   "lat": 5.0584474,
+   "lon": -75.5214608,
+   "tags": {
+    "bench": "no",
+    "highway": "bus_stop",
+    "shelter": "no"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1691936739,
+   "lat": 5.0595839,
+   "lon": -75.5075783,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1691936745,
+   "lat": 5.059691,
+   "lon": -75.5076225,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1691936746,
+   "lat": 5.0617549,
+   "lon": -75.5054644,
+   "tags": {
+    "bench": "no",
+    "highway": "bus_stop",
+    "shelter": "no"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1704453382,
+   "lat": 5.0474125,
+   "lon": -75.529641,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1704453430,
+   "lat": 5.0506061,
+   "lon": -75.5292298,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1704453435,
+   "lat": 5.0507663,
+   "lon": -75.5291054,
+   "tags": {
+    "bench": "no",
+    "highway": "bus_stop",
+    "shelter": "no"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1722552090,
+   "lat": 5.0587024,
+   "lon": -75.4839993,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1722552100,
+   "lat": 5.0598412,
+   "lon": -75.4838536,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1722552105,
+   "lat": 5.0621715,
+   "lon": -75.5259334,
+   "tags": {
+    "bench": "no",
+    "highway": "bus_stop",
+    "shelter": "no"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1722552108,
+   "lat": 5.0634323,
+   "lon": -75.5253667,
+   "tags": {
+    "bench": "no",
+    "highway": "bus_stop",
+    "shelter": "no"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1731165836,
+   "lat": 5.045664,
+   "lon": -75.5126582,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1732620105,
+   "lat": 5.04318,
+   "lon": -75.5083026,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1735939719,
+   "lat": 5.0439701,
+   "lon": -75.5102103,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1771492784,
+   "lat": 5.0324989,
+   "lon": -75.4693344,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 1771492785,
+   "lat": 5.0357999,
+   "lon": -75.472226,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 2287237603,
+   "lat": 5.049161,
+   "lon": -75.4786919,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4095720549,
+   "lat": 5.0304784,
+   "lon": -75.4575789,
+   "tags": {
+    "bus": "yes",
+    "public_transport": "stop_position"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4095720751,
+   "lat": 5.0373078,
+   "lon": -75.4729297,
+   "tags": {
+    "bus": "yes",
+    "public_transport": "stop_position"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4095720768,
+   "lat": 5.0414128,
+   "lon": -75.4766279,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4095720770,
+   "lat": 5.042848,
+   "lon": -75.4790393,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4095720779,
+   "lat": 5.0465031,
+   "lon": -75.483945,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4095720821,
+   "lat": 5.057441,
+   "lon": -75.5061073,
+   "tags": {
+    "bus": "yes",
+    "public_transport": "stop_position"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4095720823,
+   "lat": 5.0588754,
+   "lon": -75.508597,
+   "tags": {
+    "bus": "yes",
+    "public_transport": "stop_position"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4095720852,
+   "lat": 5.0743962,
+   "lon": -75.5006015,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4095720862,
+   "lat": 5.0763813,
+   "lon": -75.5010455,
+   "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4095720909,
+   "lat": 5.0806126,
+   "lon": -75.512558,
+   "tags": {
+    "bus": "yes",
+    "public_transport": "stop_position"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4095720917,
+   "lat": 5.0816516,
+   "lon": -75.5137118,
+   "tags": {
+    "bus": "yes",
+    "public_transport": "stop_position"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4095720919,
+   "lat": 5.0818979,
+   "lon": -75.5139483,
+   "tags": {
+    "bus": "yes",
+    "public_transport": "stop_position"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4337828137,
+   "lat": 5.0425873,
+   "lon": -75.4979567,
+   "tags": {
+    "highway": "bus_stop",
+    "landuse": "garages",
+    "operator": "Socobuses S.A."
+   },
+   "type": "node"
+  },
+  {
+   "id": 4337854117,
+   "lat": 5.0463621,
+   "lon": -75.5045431,
+   "tags": {
+    "highway": "bus_stop",
+    "landuse": "garages",
+    "operator": "Socobuses S.A."
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689464865,
+   "lat": 5.0870613,
+   "lon": -75.5271176,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689464866,
+   "lat": 5.085285,
+   "lon": -75.5263333,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689464867,
+   "lat": 5.0852191,
+   "lon": -75.5261238,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689480896,
+   "lat": 5.0844885,
+   "lon": -75.5261255,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689480897,
+   "lat": 5.0845266,
+   "lon": -75.5260034,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689480898,
+   "lat": 5.0835649,
+   "lon": -75.5257145,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689480899,
+   "lat": 5.0830418,
+   "lon": -75.5256495,
+   "tags": {
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689480900,
+   "lat": 5.0824028,
+   "lon": -75.5254487,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689480901,
+   "lat": 5.0823957,
+   "lon": -75.5255329,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689480902,
+   "lat": 5.0806665,
+   "lon": -75.5254357,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689480903,
+   "lat": 5.0809542,
+   "lon": -75.5255529,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689480904,
+   "lat": 5.0802119,
+   "lon": -75.5255738,
+   "tags": {
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689480905,
+   "lat": 5.0798678,
+   "lon": -75.5249081,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689514658,
+   "lat": 5.0797741,
+   "lon": -75.5243995,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689514659,
+   "lat": 5.0778554,
+   "lon": -75.5233143,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689514660,
+   "lat": 5.0778018,
+   "lon": -75.5227843,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689514661,
+   "lat": 5.0775073,
+   "lon": -75.5219378,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689514662,
+   "lat": 5.0773541,
+   "lon": -75.5219343,
+   "tags": {
+    "bench": "no",
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689514663,
+   "lat": 5.0749402,
+   "lon": -75.5206944,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689514664,
+   "lat": 5.0759188,
+   "lon": -75.5212286,
+   "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689514665,
+   "lat": 5.0718905,
+   "lon": -75.5219764,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689514666,
+   "lat": 5.0718031,
+   "lon": -75.5198297,
+   "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689514667,
+   "lat": 5.071703,
+   "lon": -75.5199212,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689532216,
+   "lat": 5.0709048,
+   "lon": -75.5200308,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689532217,
+   "lat": 5.0709209,
+   "lon": -75.5203829,
+   "tags": {
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689532218,
+   "lat": 5.0690239,
+   "lon": -75.5212332,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689532219,
+   "lat": 5.0684746,
+   "lon": -75.521875,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689583970,
+   "lat": 5.0691869,
+   "lon": -75.5207128,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689583973,
+   "lat": 5.0698401,
+   "lon": -75.5139046,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689583974,
+   "lat": 5.0695721,
+   "lon": -75.5130226,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689583975,
+   "lat": 5.0671886,
+   "lon": -75.5096539,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689583976,
+   "lat": 5.0672186,
+   "lon": -75.5094241,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689583977,
+   "lat": 5.0652758,
+   "lon": -75.5072699,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689583978,
+   "lat": 5.0653723,
+   "lon": -75.5067516,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689583979,
+   "lat": 5.065178,
+   "lon": -75.5058333,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689583980,
+   "lat": 5.0650568,
+   "lon": -75.5046721,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689583981,
+   "lat": 5.0647388,
+   "lon": -75.503796,
+   "tags": {
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4689606580,
+   "lat": 5.063857,
+   "lon": -75.5017293,
+   "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4698849661,
+   "lat": 5.0679942,
+   "lon": -75.5135577,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4853970520,
+   "lat": 5.0837681,
+   "lon": -75.5126287,
+   "tags": {
+    "bus": "yes",
+    "public_transport": "stop_position"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4864254921,
+   "lat": 5.0529352,
+   "lon": -75.4875833,
+   "tags": {
+    "bench": "no",
+    "bin": "no",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name:signed": "no",
+    "shelter": "no"
+   },
+   "type": "node"
+  },
+  {
+   "id": 5214713983,
+   "lat": 5.0680046,
+   "lon": -75.5105173,
+   "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 5372924587,
+   "lat": 5.0707843,
+   "lon": -75.5246862,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 5372924601,
+   "lat": 5.0583362,
+   "lon": -75.509186,
+   "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+   },
+   "type": "node"
+  },
+  {
+   "id": 5506385573,
+   "lat": 5.0697156,
+   "lon": -75.5167706,
+   "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+   },
+   "type": "node"
+  },
+  {
+   "id": 6107970324,
+   "lat": 5.0106538,
+   "lon": -75.5570487,
+   "tags": {
+    "bench": "yes",
+    "covered": "yes",
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 6110953315,
+   "lat": 5.0476314,
+   "lon": -75.5297886,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 6896487352,
+   "lat": 5.0425317,
+   "lon": -75.4758402,
+   "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+   },
+   "type": "node"
+  },
+  {
+   "id": 7235786286,
+   "lat": 5.0429789,
+   "lon": -75.5103094,
+   "tags": {
+    "highway": "bus_stop",
+    "name": "Bus A Potosi",
+    "name:ca": "BUS A POTOSÍ (4:00 am)",
+    "name:en": "POTOSI BUS (4:00 am)",
+    "name:es": "BUS A POTOSI (at 4:00 am)"
+   },
+   "type": "node"
+  },
+  {
+   "id": 7387352102,
+   "lat": 5.0314126,
+   "lon": -75.4722815,
+   "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+   },
+   "type": "node"
+  },
+  {
+   "id": 7418171153,
+   "lat": 5.0687208,
+   "lon": -75.5100644,
+   "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 7418171162,
+   "lat": 5.0571126,
+   "lon": -75.4909978,
+   "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 7778357742,
+   "lat": 5.0723543,
+   "lon": -75.5199533,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 7778373914,
+   "lat": 5.0737165,
+   "lon": -75.5192067,
+   "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+   },
+   "type": "node"
+  },
+  {
+   "id": 7784823177,
+   "lat": 5.0384542,
+   "lon": -75.4744979,
+   "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+   },
+   "type": "node"
+  },
+  {
+   "id": 7796832640,
+   "lat": 5.0311605,
+   "lon": -75.4726866,
+   "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+   },
+   "type": "node"
+  },
+  {
+   "id": 7813691051,
+   "lat": 5.0637215,
+   "lon": -75.5064741,
+   "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+   },
+   "type": "node"
+  },
+  {
+   "id": 8416600175,
+   "lat": 5.0358797,
+   "lon": -75.4727979,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 10184387083,
+   "lat": 5.0662418,
+   "lon": -75.5016115,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "covered": "yes",
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 10186598715,
+   "lat": 5.0456238,
+   "lon": -75.4812576,
+   "tags": {
+    "bench": "yes",
+    "covered": "yes",
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 12223080756,
+   "lat": 5.0581297,
+   "lon": -75.4835364,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform",
+    "shelter": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 12312292902,
+   "lat": 5.0711659,
+   "lon": -75.4958564,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 12312293102,
+   "lat": 5.0493039,
+   "lon": -75.4818404,
+   "tags": {
+    "highway": "bus_stop"
+   },
+   "type": "node"
+  },
+  {
+   "id": 12757912501,
+   "lat": 5.0556915,
+   "lon": -75.560581,
+   "tags": {
+    "highway": "bus_stop",
+    "name": "Hacienda Venecia Coffee Farm"
+   },
+   "type": "node"
+  },
+  {
+   "id": 14482135716,
+   "lat": 5.0414831,
+   "lon": -75.4769372,
+   "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "public_transport": "platform"
+   },
+   "type": "node"
+  },
+  {
+   "center": {
+    "lat": 5.049977,
+    "lon": -75.5069593
+   },
+   "id": 407518928,
+   "nodes": [
+    4095720799,
+    4095720805,
+    4853926668
+   ],
+   "tags": {
+    "bus": "yes",
+    "covered": "yes",
+    "highway": "platform",
+    "public_transport": "platform"
+   },
+   "type": "way"
+  },
+  {
+   "center": {
+    "lat": 5.0581786,
+    "lon": -75.5088713
+   },
+   "id": 1290746025,
+   "nodes": [
+    11967582874,
+    11967582890,
+    11967582875
+   ],
+   "tags": {
+    "aerialway": "yes",
+    "public_transport": "platform"
+   },
+   "type": "way"
+  },
+  {
+   "center": {
+    "lat": 5.0581696,
+    "lon": -75.5089101
+   },
+   "id": 1290746026,
+   "nodes": [
+    11967582879,
+    11967582889,
+    11967582880
+   ],
+   "tags": {
+    "aerialway": "yes",
+    "public_transport": "platform"
+   },
+   "type": "way"
+  }
+ ],
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "version": 0.6
+}
