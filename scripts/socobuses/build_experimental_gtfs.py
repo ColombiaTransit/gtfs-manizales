@@ -37,6 +37,56 @@ def as_interval(value):
 SERVICE_WINDOWS = {"WEEKDAY": (270, 1350), "SATURDAY": (360, 1260), "SUNDAY_HOLIDAY": (360, 1260)}
 HOURS_SOURCE = "https://socobuses.com/tourist?language=EN"
 
+def _hav(a, b):
+    import math
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = (math.sin((la2 - la1) / 2) ** 2
+         + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2)
+    return 2 * 6371000 * math.asin(math.sqrt(min(1.0, h)))
+
+
+def _cum(coords):
+    out = [0.0]
+    for a, b in zip(coords, coords[1:]):
+        out.append(out[-1] + _hav(a, b))
+    return out
+
+
+def _projections(pt, coords, cum, max_m):
+    """[(along_m, dist_m, (lat, lon))] of pt on each segment within max_m."""
+    import math
+    lat0 = pt[0]
+    kx = 111320 * math.cos(math.radians(lat0))
+    out = []
+    for i in range(1, len(coords)):
+        a, b = coords[i - 1], coords[i]
+        ax, ay = a[1] * kx, a[0] * 110540
+        bx, by = b[1] * kx, b[0] * 110540
+        px, py = pt[1] * kx, pt[0] * 110540
+        dx, dy = bx - ax, by - ay
+        seg2 = dx * dx + dy * dy
+        t = 0.0 if seg2 == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / seg2))
+        d = math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+        if d <= max_m:
+            out.append((cum[i - 1] + t * (cum[i] - cum[i - 1]), d,
+                        (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))))
+    return out
+
+
+def _point_at(coords, cum, along):
+    for i in range(1, len(coords)):
+        if cum[i] >= along:
+            seg = cum[i] - cum[i - 1]
+            t = 0 if seg == 0 else (along - cum[i - 1]) / seg
+            a, b = coords[i - 1], coords[i]
+            return (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))
+    return coords[-1]
+
+
+ON_STREET_M = 30     # located point used as-is when this close to the shape
+MAX_PROJECT_M = 150  # landmark farther than this from the shape: treat as unlocated
+
+
 def load_locations(path):
     """Reference point locations from locate_reference_points.py (verified or approximate)."""
     if not path or not path.exists():
@@ -51,6 +101,7 @@ def build(source, output, start, end, locations_path=None):
     details = json.loads(source.read_text(encoding="utf-8"))
     located = load_locations(locations_path)
     seen_stops = set()
+    projected = {}  # ref id -> [(point, stop_id)] stops projected onto shapes
     stops, trips, times, frequencies, routes, shapes, audit = [], [], [], [], [], [], []
     seen_lines = set()
     services = [("WEEKDAY", "mondayToFridayTimeRoute"),
@@ -124,23 +175,55 @@ def build(source, output, start, end, locations_path=None):
             offset = left[1] if left[0] == right[0] else round(
                 left[1] + (right[1] - left[1]) * (i - left[0]) / (right[0] - left[0]))
             offsets.append(offset)
-            if str(refs[i].get("type")) == "3":
-                continue  # type 3 is not a candidate boarding stop (docs/socobuses)
+        # Place stops: located reference points on (or projected onto) the
+        # shape, others interpolated along the shape between located neighbours.
+        cum = _cum(coords)
+        cand = [i for i in range(len(refs)) if str(refs[i].get("type")) != "3"]
+        along, place, prev = {}, {}, -1.0
+        for i in cand:
             ref_id = str(refs[i].get("referencePointId"))
-            if ref_id in located:
+            if ref_id not in located:
+                continue
+            projs = _projections(located[ref_id], coords, cum, MAX_PROJECT_M)
+            ahead = [x for x in projs if x[0] >= prev]
+            if not ahead:
+                continue
+            first = min(x[0] for x in ahead)  # earliest pass along the shape ...
+            same_pass = [x for x in ahead if x[0] <= first + 2 * MAX_PROJECT_M]
+            best = min(same_pass, key=lambda x: x[1])  # ... and its closest point
+            along[i], prev = best[0], best[0]
+            place[i] = ("as_is", located[ref_id]) if best[1] <= ON_STREET_M else ("projected", best[2])
+        known = sorted(along)
+        for i in cand:
+            if i in along:
+                continue
+            left = max((k for k in known if k < i), default=None)
+            right = min((k for k in known if k > i), default=None)
+            lo = (left, along[left]) if left is not None else (0, 0.0)
+            hi = (right, along[right]) if right is not None else (len(refs) - 1, cum[-1])
+            frac = 0 if hi[0] == lo[0] else (i - lo[0]) / (hi[0] - lo[0])
+            along[i] = lo[1] + frac * (hi[1] - lo[1])
+            place[i] = ("interpolated", _point_at(coords, cum, along[i]))
+        for i in cand:
+            ref_id = str(refs[i].get("referencePointId"))
+            kind, (lat, lon) = place[i]
+            if kind == "as_is":
                 stop_id = f"ref_{ref_id}"  # real location, shared between routes
-                lat, lon = located[ref_id]
+            elif kind == "projected":
+                reuse = [sid for pt, sid in projected.get(ref_id, []) if _hav(pt, (lat, lon)) <= 30]
+                if reuse:
+                    stop_id = reuse[0]
+                else:
+                    stop_id = f"ref_{ref_id}_{len(projected.get(ref_id, [])) + 1}"
+                    projected.setdefault(ref_id, []).append(((lat, lon), stop_id))
             else:
-                # Proportional placement along geometry is only a placeholder.
-                stop_id = f"{rid}_{i+1}"
-                geom_idx = round(i * (len(coords) - 1) / (len(refs) - 1))
-                lat, lon = coords[geom_idx]
+                stop_id = f"{rid}_{i+1}"  # estimated position
             emitted.append((i, stop_id))
             if stop_id not in seen_stops:
                 seen_stops.add(stop_id)
                 stops.append({"stop_id": stop_id,
                               "stop_name": str(refs[i].get("name") or f"Reference {i+1}"),
-                              "stop_lat": lat, "stop_lon": lon})
+                              "stop_lat": round(lat, 6), "stop_lon": round(lon, 6)})
         for service_id, field in services:
             interval = as_interval(route.get(field))
             if interval is None:
