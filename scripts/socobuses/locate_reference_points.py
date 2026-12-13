@@ -151,10 +151,11 @@ def main():
     if a.delay < 1.0:
         ap.error("delay must be >= 1 s")
     details = json.loads(a.details.read_text(encoding="utf-8"))
-    names, coords_by_route = {}, {}
+    names, coords_by_route, seeds = {}, {}, {}
     for key, item in details.items():
         route = item.get("getRouteById") or {}
-        for ref in route.get("referencePoints") or []:
+        refs = sorted(route.get("referencePoints") or [], key=lambda x: x.get("sequence", 0))
+        for ref in refs:
             names[ref["referencePointId"]] = ref.get("name")
         pts = []
         for loc in sorted(route.get("locations") or [], key=lambda x: x.get("sequence", 0)):
@@ -166,6 +167,10 @@ def main():
                 pts.append((lat, lon))
         if len(pts) > 1:
             coords_by_route[key] = pts
+            # expected position by sequence (proportional along geometry): search seed
+            for i, ref in enumerate(refs):
+                j = round(i * (len(pts) - 1) / max(1, len(refs) - 1))
+                seeds.setdefault(ref["referencePointId"], []).append(pts[j])
     api = Api(a.cache, a.delay, a.max_requests)
     hits = {}  # ref id -> list of (lat, lon, dist_deg)
     stopped = None
@@ -202,6 +207,29 @@ def main():
                     ang = math.radians(90 * ring + 120 * k + 30)
                     record(bx + r * math.cos(ang), by + r * math.sin(ang))
                     record(bx + r * 0.5 * math.cos(ang), by + r * 0.5 * math.sin(ang))
+        # 3. unresolved points: search from expected positions, then wider rings
+        def resolved(rid):
+            own = {(round(x, 6), round(y, 6)) for x, y, _ in hits.get(rid, [])}
+            return len(own) >= 4
+        for rid in sorted(names):
+            if resolved(rid):
+                continue
+            if not hits.get(rid):
+                for sx, sy in seeds.get(rid, [])[:3]:
+                    for dx, dy in ((0, 0), (0.0015, 0), (-0.0015, 0), (0, 0.0015), (0, -0.0015)):
+                        record(sx + dx, sy + dy)
+                        if hits.get(rid):
+                            break
+                    if hits.get(rid):
+                        break
+            for factor in (0.3, 0.7, 1.3):
+                if resolved(rid) or not hits.get(rid):
+                    break
+                bx, by, bd = min(hits[rid], key=lambda h: h[2])
+                r = max(bd, 0.0002) * factor
+                for k in range(6):
+                    ang = math.radians(60 * k + 15)
+                    record(bx + r * math.cos(ang), by + r * math.sin(ang))
     except TimeoutError as exc:
         stopped = str(exc)
     rows = []

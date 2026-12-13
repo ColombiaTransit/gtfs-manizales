@@ -355,6 +355,17 @@ def stops_on_path(path, cum, osm_stops, snap_m, min_sep_m=300):
     return sorted(found, key=lambda x: x[0])
 
 
+def load_reference_stops(path):
+    """Located Socobuses reference points as stop candidates for every operator."""
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8") as f:
+        return [{"id": f"socobuses:ref_{r['reference_point_id']}", "name": r["name"],
+                 "pt": (float(r["lat"]), float(r["lon"]))}
+                for r in csv.DictReader(f)
+                if r["status"] in ("verified", "approximate") and r["lat"] and r["lon"]]
+
+
 # ---------------------------------------------------------------- ArcGIS
 def arcgis_routes(path):
     by_route = defaultdict(list)
@@ -385,7 +396,7 @@ def stop_sequence(feed, bus, path, cum, osm_stops):
     """[(along_m, stop_id, "osm"|"estimated")] with strictly increasing along."""
     # stops: OSM where available, estimated in between
     osm_hits = stops_on_path(path, cum, osm_stops, bus["stop_snap_m"])
-    seq = [(along, feed.add_stop(s["id"], s["name"] or "Parada (OSM)", *s["pt"]), "osm")
+    seq = [(along, feed.add_stop(s["id"], s["name"] or "Parada (OSM)", *s["pt"]), "known")
            for along, s in osm_hits]
     spacing = bus["estimated_stop_spacing_m"]
     marks = [0.0] + [d for d in frange(spacing, cum[-1], spacing)] + [cum[-1]]
@@ -487,7 +498,7 @@ def build_arcgis_bus(feed, cfg, recon, osm_stops, skip_operators, report, speed_
         entry.update({"status": "built", "route_id": route_id,
                       "length_m": round(cum[-1]), "run_time_min": round(cum[-1] / speed / 60, 1),
                       "bridged_share": round(bridged_share, 2), "confidence": confidence,
-                      "stops_osm": sum(1 for x in seq if x[2] == "osm"),
+                      "stops_known": sum(1 for x in seq if x[2] == "known"),
                       "stops_estimated": sum(1 for x in seq if x[2] == "estimated"),
                       "headway_min": round(headway, 2), "headway_source": headway_src,
                       "gaps_routed": sum(1 for _, h in gaps if h.endswith("routed")),
@@ -762,6 +773,8 @@ def main():
     ap.add_argument("--socobuses-feed", type=Path,
                     help="Directory with the Socobuses experimental GTFS (optional)")
     ap.add_argument("--manual-routes", type=Path, default=Path("config/manual_routes.json"))
+    ap.add_argument("--reference-points", type=Path,
+                    default=Path("data/socobuses/reference_point_locations.csv"))
     ap.add_argument("--routing-cache", type=Path, default=Path("data/routing/graphhopper_bridges.json"))
     ap.add_argument("--output", type=Path, default=Path("build/gtfs"))
     ap.add_argument("--report", type=Path, default=Path("build/report"))
@@ -788,13 +801,13 @@ def main():
                                 "Socobuses API run times")
         except Exception as exc:  # noqa: BLE001 - report, never break the feed build
             calibration = {"error": repr(exc)[:300]}
-    build_arcgis_bus(feed, cfg, recon, load_osm_stops(a.osm_stops), skip, report, speed_kmh)
+    known_stops = load_osm_stops(a.osm_stops) + load_reference_stops(a.reference_points)
+    build_arcgis_bus(feed, cfg, recon, known_stops, skip, report, speed_kmh)
     # Manual routes are routed directly on the road network, so they get the real
     # observed bus speed (Socobuses API median), not the reconstruction-corrected one.
     manual_speed = ((calibration or {}).get("median_api_speed_kmh")
                     or cfg["bus"]["average_speed_kmh"])
-    build_manual(feed, cfg, a.manual_routes, router, load_osm_stops(a.osm_stops), manual_speed,
-                 report)
+    build_manual(feed, cfg, a.manual_routes, router, known_stops, manual_speed, report)
     build_cable(feed, cfg, a.osm_aerialways, report)
     router.save()
 
@@ -866,6 +879,7 @@ def main():
         "by_operator": by_op, "agencies": len(feed.agencies), "routes": len(feed.routes),
         "trips": len(feed.trips), "stops": len(feed.stops),
         "stops_estimated": est, "stops_osm": sum(1 for s in feed.stops if s.startswith("osm_")),
+        "stops_socobuses_located": sum(1 for s in feed.stops if s.startswith("socobuses:ref_")),
         "calibration": calibration,
         "bus_speed_kmh": speed_kmh, "bus_speed_source": speed_source,
         "routing": {"graphhopper": bool(router.base), "cache_entries": len(router.cache),
@@ -876,7 +890,7 @@ def main():
                                       encoding="utf-8")
     write_csv(rep / "routes.csv", ["operator", "ruta", "name", "source", "status", "route_id",
                                    "vehicle", "confidence", "bridged_share", "length_m", "run_time_min", "headway_min",
-                                   "headway_source", "stops_osm", "stops_estimated", "features",
+                                   "headway_source", "stops_known", "stops_estimated", "features",
                                    "parts", "gaps_routed", "gaps_straight", "closure_m", "gaps_m"],
               [{**r, "gaps_m": " ".join(f"{g}{'r' if h.endswith('routed') else 's'}"
                                         for g, h in r.get("gaps_m", []))} for r in report])

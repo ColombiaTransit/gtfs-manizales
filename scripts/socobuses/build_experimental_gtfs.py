@@ -37,8 +37,20 @@ def as_interval(value):
 SERVICE_WINDOWS = {"WEEKDAY": (270, 1350), "SATURDAY": (360, 1260), "SUNDAY_HOLIDAY": (360, 1260)}
 HOURS_SOURCE = "https://socobuses.com/tourist?language=EN"
 
-def build(source, output, start, end):
+def load_locations(path):
+    """Reference point locations from locate_reference_points.py (verified or approximate)."""
+    if not path or not path.exists():
+        return {}
+    with path.open(encoding="utf-8") as f:
+        return {str(r["reference_point_id"]): (float(r["lat"]), float(r["lon"]))
+                for r in csv.DictReader(f)
+                if r["status"] in ("verified", "approximate") and r["lat"] and r["lon"]}
+
+
+def build(source, output, start, end, locations_path=None):
     details = json.loads(source.read_text(encoding="utf-8"))
+    located = load_locations(locations_path)
+    seen_stops = set()
     stops, trips, times, frequencies, routes, shapes, audit = [], [], [], [], [], [], []
     seen_lines = set()
     services = [("WEEKDAY", "mondayToFridayTimeRoute"),
@@ -105,18 +117,30 @@ def build(source, output, start, end):
         if any(b[1] < a[1] for a, b in zip(checkpoints, checkpoints[1:])):
             audit.append({"route_id": rid, "issue": "nonmonotonic timing checkpoints"})
             continue
-        offsets = []
+        offsets, emitted = [], []  # emitted: (ref index, stop_id)
         for i in range(len(refs)):
             left = max((p for p in checkpoints if p[0] <= i), key=lambda p: p[0])
             right = min((p for p in checkpoints if p[0] >= i), key=lambda p: p[0])
             offset = left[1] if left[0] == right[0] else round(
                 left[1] + (right[1] - left[1]) * (i - left[0]) / (right[0] - left[0]))
             offsets.append(offset)
-            # Proportional placement along geometry is only a placeholder.
-            geom_idx = round(i * (len(coords) - 1) / (len(refs) - 1))
-            lat, lon = coords[geom_idx]
-            stops.append({"stop_id": f"{rid}_{i+1}", "stop_name": str(refs[i].get("name") or f"Reference {i+1}"),
-                          "stop_lat": lat, "stop_lon": lon})
+            if str(refs[i].get("type")) == "3":
+                continue  # type 3 is not a candidate boarding stop (docs/socobuses)
+            ref_id = str(refs[i].get("referencePointId"))
+            if ref_id in located:
+                stop_id = f"ref_{ref_id}"  # real location, shared between routes
+                lat, lon = located[ref_id]
+            else:
+                # Proportional placement along geometry is only a placeholder.
+                stop_id = f"{rid}_{i+1}"
+                geom_idx = round(i * (len(coords) - 1) / (len(refs) - 1))
+                lat, lon = coords[geom_idx]
+            emitted.append((i, stop_id))
+            if stop_id not in seen_stops:
+                seen_stops.add(stop_id)
+                stops.append({"stop_id": stop_id,
+                              "stop_name": str(refs[i].get("name") or f"Reference {i+1}"),
+                              "stop_lat": lat, "stop_lon": lon})
         for service_id, field in services:
             interval = as_interval(route.get(field))
             if interval is None:
@@ -128,10 +152,10 @@ def build(source, output, start, end):
                           "trip_id": trip_id, "shape_id": f"shape_{rid}",
                           "direction_id": direction_id if direction_id is not None else "",
                           "trip_headsign": route.get("endControl") or ""})
-            for i, offset in enumerate(offsets):
-                t = hhmm(window_start + offset)
+            for seq_no, (i, stop_id) in enumerate(emitted, 1):
+                t = hhmm(window_start + offsets[i])
                 times.append({"trip_id": trip_id, "arrival_time": t, "departure_time": t,
-                              "stop_id": f"{rid}_{i+1}", "stop_sequence": i + 1})
+                              "stop_id": stop_id, "stop_sequence": seq_no})
             frequencies.append({"trip_id": trip_id, "start_time": hhmm(window_start),
                                 "end_time": hhmm(window_end), "headway_secs": interval * 60,
                                 "exact_times": 0})
@@ -160,7 +184,8 @@ def build(source, output, start, end):
         "Intervals are interpreted as minutes but are not verified. Calendar holiday operation is assumed. "
         "Routes with missing geometry or invalid timing checkpoints are excluded.\n",
         encoding="utf-8")
-    print(json.dumps({"routes": len(routes), "estimated_stops": len(stops),
+    print(json.dumps({"routes": len(routes), "stops": len(stops),
+                      "located_stops": sum(1 for x in stops if x["stop_id"].startswith("ref_")),
                       "template_trips": len(trips), "frequency_entries": len(frequencies),
                       "issues": len(audit)}, indent=2))
 
@@ -171,9 +196,12 @@ def main():
     p.add_argument("--output", type=Path, default=Path("output/experimental_gtfs"))
     p.add_argument("--start-date", required=True)
     p.add_argument("--end-date", required=True)
+    p.add_argument("--locations", type=Path,
+                   default=Path("data/socobuses/reference_point_locations.csv"),
+                   help="Located reference points; unlocated ones keep proportional placement")
     args = p.parse_args()
     build(args.source, args.output, date.fromisoformat(args.start_date),
-          date.fromisoformat(args.end_date))
+          date.fromisoformat(args.end_date), args.locations)
 
 
 if __name__ == "__main__":
