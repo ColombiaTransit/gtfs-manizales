@@ -1,12 +1,12 @@
 {
   "warning": "EXPERIMENTAL: geometry from 2016 municipal data, estimated stops and run times, assumed service windows. Not an official timetable.",
   "socobuses_source": "socobuses-api",
-  "routes_built": 68,
+  "routes_built": 69,
   "routes_skipped": 0,
   "arcgis_confidence": {
     "high": 3,
     "medium": 3,
-    "low": 30
+    "low": 31
   },
   "by_operator": {
     "SOCOBUSES": {
@@ -37,16 +37,20 @@
       "built": 11,
       "skipped": 0
     },
+    "Ruta piloto La Florida - Manizales (operador sin confirmar)": {
+      "built": 1,
+      "skipped": 0
+    },
     "CABLE AEREO": {
       "built": 3,
       "skipped": 0
     }
   },
-  "agencies": 8,
-  "routes": 68,
-  "trips": 280,
-  "stops": 2500,
-  "stops_estimated": 727,
+  "agencies": 9,
+  "routes": 69,
+  "trips": 286,
+  "stops": 2515,
+  "stops_estimated": 742,
   "stops_osm": 126,
   "calibration": {
     "effective_speed_kmh": 19.3,
@@ -60,8 +64,8 @@
   "bus_speed_source": "calibrated: reconstructed 2016 Socobuses paths vs current Socobuses API run times",
   "routing": {
     "graphhopper": true,
-    "cache_entries": 421,
-    "calls": 0,
+    "cache_entries": 429,
+    "calls": 8,
     "failures": 0
   },
   "assumptions": {

@@ -1,7 +1,7 @@
 {
   "validator_version": "9.0.1",
   "totals": {
-    "WARNING": 65,
+    "WARNING": 66,
     "INFO": 6
   },
   "notices": [
@@ -21,15 +21,26 @@
       }
     },
     {
+      "code": "route_long_name_contains_short_name",
+      "severity": "WARNING",
+      "total": 1,
+      "example": {
+        "routeId": "piloto-laflorida",
+        "csvRowNumber": 67,
+        "routeShortName": "La Florida",
+        "routeLongName": "La Florida (Villamaría) - Glorieta de Verlón"
+      }
+    },
+    {
       "code": "stops_too_close",
       "severity": "WARNING",
       "total": 64,
       "example": {
-        "csvRowNumber1": 796,
+        "csvRowNumber1": 811,
         "stopId1": "osm_n4689514661",
         "stopLat1": 5.077507,
         "stopLon1": -75.521938,
-        "csvRowNumber2": 2439,
+        "csvRowNumber2": 2454,
         "stopId2": "socobuses:86_21",
         "stopLat2": 5.077495,
         "stopLon2": -75.521938
