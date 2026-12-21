@@ -2,12 +2,12 @@
  "arcgis": {
   "features": 106,
   "layer_url": "https://services6.arcgis.com/PtpS85InlUyG2Gqs/arcgis/rest/services/Rutas_Servicio_Publico/FeatureServer/0",
-  "retrieved_at": "2026-12-15T01:56:50+00:00",
+  "retrieved_at": "2026-12-21T15:34:28+00:00",
   "status": "ok"
  },
  "osm": {
   "aerialways": 16,
-  "attempted_at": "2026-12-15T01:57:54+00:00",
+  "attempted_at": "2026-12-21T15:44:28+00:00",
   "bus_routes": 0,
   "bus_stops": 155,
   "error": "overpass: https://overpass.kumi.systems/api/interpreter HTTP 200: '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\"\\n    \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\\n<head>\\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\" lan'",
