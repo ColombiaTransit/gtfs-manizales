@@ -1,0 +1,47 @@
+name: Release GTFS
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/**
+      - scripts/**
+      - .github/workflows/release.yml
+  schedule:
+    - cron: '30 9 8 * *'  # monthly: the calendar covers three months from the build date
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manizales-release
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/build-gtfs.yml
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gtfs-manizales
+          path: release
+      - name: Check feed and write release notes
+        run: python scripts/release_notes.py release > notes.md
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          day="$(TZ=America/Bogota date +%Y.%m.%d)"
+          (cd release/validation && zip -qr ../validation-report.zip .)
+          # The asset name is fixed: releases/latest/download/gtfs-manizales.zip
+          gh release create "v$day-$GITHUB_RUN_NUMBER" \
+            release/gtfs-manizales.zip \
+            release/validation-report.zip \
+            --target "$GITHUB_SHA" --latest \
+            --title "Manizales GTFS $day" --notes-file notes.md

@@ -1,0 +1,375 @@
+stop_id,stop_name,lat,lon
+10-1,Almacén la 14,5.069212,-75.513614
+10-2,Almacén la 14,5.069843,-75.513029
+111-1,Barrio Alcázares,5.067671,-75.526745
+111-2,Barrio Alcázares,5.067717,-75.526668
+112-1,Carrera 20,5.068886,-75.519859
+119-1,Iglesia redentoristas,5.050112,-75.479063
+119-2,Iglesia redentoristas,5.050072,-75.479144
+120-1,Mabe,5.049379,-75.480823
+120-2,Mabe,5.049468,-75.480811
+121-1,C. C. Sancancio (Palermo),5.053017,-75.489254
+121-2,C. C. Sancancio (Palermo),5.052928,-75.489272
+122-1,Estadio Palogrande,5.057077,-75.490822
+122-2,Estadio Palogrande,5.055725,-75.489825
+123-1,Confamiliares de la 50,5.062859,-75.498864
+123-2,Confamiliares de la 50,5.062708,-75.498928
+125-1,Cementerio San Esteban,5.064035,-75.503284
+125-2,Cementerio San Esteban,5.064863,-75.503194
+126-1,San Andresito,5.070487,-75.519678
+129-1,CASD,5.075458,-75.524122
+130-1,Iglesia de Chipre,5.073957,-75.525192
+131-1,Antiguo Terminal,5.072211,-75.520448
+131-2,Antiguo Terminal,5.072253,-75.519758
+132-1,Plaza Alfonso López,5.070297,-75.519070
+133-1,Transito Manizales,5.069612,-75.517827
+139-1,Colegio Ravasco,5.060653,-75.495868
+139-2,Colegio Ravasco,5.060980,-75.496335
+140-1,Universidad Nacional sede Palogrande,5.055849,-75.490862
+140-2,Universidad Nacional sede Palogrande,5.055971,-75.490615
+140-3,Universidad Nacional sede Palogrande,5.055315,-75.490815
+140-4,Universidad Nacional sede Palogrande,5.055622,-75.490602
+141-1,Escuela Superior de Administración Pública,5.054829,-75.494250
+141-2,Escuela Superior de Administración Pública,5.054759,-75.494193
+142-1,Parroquia de Fátima,5.053916,-75.497040
+142-2,Parroquia de Fátima,5.053849,-75.496980
+144-1,Cai de Fátima,5.052188,-75.499039
+144-2,Cai de Fátima,5.052114,-75.498987
+145-1,Aranjuez,5.041568,-75.497602
+145-2,Aranjuez,5.042320,-75.497765
+146-1,Coliseo Menor,5.055521,-75.488757
+146-2,Coliseo Menor,5.055413,-75.487604
+148-1,Clínica Santa Ana,5.055291,-75.488197
+148-2,Clínica Santa Ana,5.055450,-75.488128
+148-3,Clínica Santa Ana,5.055326,-75.488195
+150-1,Observatorio Vulcanológico,5.071442,-75.524736
+152-1,Memo estampa,5.068818,-75.521128
+154-1,Plaza 51,5.064055,-75.497948
+154-2,Plaza 51,5.064238,-75.497943
+155-1,Juan Valdez el Cable,5.056590,-75.486517
+155-2,Juan Valdez el Cable,5.056673,-75.486355
+156-1,Politécnico Nacional,5.054626,-75.485063
+157-1,Policlínica,5.056870,-75.479425
+157-2,Policlínica,5.057033,-75.479510
+158-1,Cancha de Futbol de Minitas,5.061918,-75.477279
+158-2,Cancha de Futbol de Minitas,5.062572,-75.477168
+160-1,Universidad Autónoma,5.066875,-75.503862
+160-2,Universidad Autónoma,5.067365,-75.504045
+160-3,Universidad Autónoma,5.067532,-75.504097
+160-4,Universidad Autónoma,5.066963,-75.503842
+161-1,Hotel Benidorm,5.067150,-75.502650
+161-2,Hotel Benidorm,5.067055,-75.501888
+161-3,Hotel Benidorm,5.067107,-75.501931
+162-1,Clínica la Presentación (parte trasera),5.066308,-75.502016
+163-1,Colegio los Ángeles,5.065520,-75.496971
+163-2,Colegio los Ángeles,5.065566,-75.497001
+164-1,Colegio de la Asunción,5.065817,-75.494510
+165-1,Iglesia de la Asunción,5.067685,-75.494776
+166-1,Puesto de Salud de la Asunción,5.068854,-75.494408
+166-2,Puesto de Salud de la Asunción,5.068865,-75.494318
+167-1,Villahermosa,5.070285,-75.492055
+167-2,Villahermosa,5.070375,-75.492055
+168-1,Porvenir,5.070681,-75.490890
+168-2,Porvenir,5.070855,-75.491068
+169-1,Comuneros,5.072595,-75.489581
+169-2,Comuneros,5.072126,-75.490855
+17-1,Parroquia los Agustinos,5.069556,-75.520226
+17-2,Parroquia los Agustinos,5.069631,-75.520426
+170-1,La patria,5.067745,-75.501704
+171-1,Expoferias,5.042358,-75.475533
+173-1,Clínica San Marcel,5.035353,-75.469186
+173-2,Clínica San Marcel,5.035644,-75.469189
+173-3,Clínica San Marcel,5.035527,-75.469045
+176-1,Cai de la Enea,5.032024,-75.466600
+176-2,Cai de la Enea,5.032056,-75.466555
+176-3,Cai de la Enea,5.032204,-75.466560
+177-1,Sena,5.032369,-75.451527
+177-2,Sena,5.032520,-75.451733
+178-1,Estación de Servicio la Alhambra,5.036407,-75.452319
+178-2,Estación de Servicio la Alhambra,5.036473,-75.452381
+178-3,Estación de Servicio la Alhambra,5.036677,-75.451936
+178-4,Estación de Servicio la Alhambra,5.037004,-75.451838
+179-1,Colinas,5.050258,-75.504245
+179-2,Colinas,5.050128,-75.504239
+179-3,Colinas,5.046309,-75.504328
+179-4,Colinas,5.046231,-75.504372
+180-1,Terminal de Transportes Los Cambulos,5.048890,-75.505560
+180-3,Terminal de Transportes Los Cambulos,5.048897,-75.505915
+181-1,Malhabar,5.046141,-75.504001
+181-2,Malhabar,5.046190,-75.504300
+182-2,Clínica San Juan de Dios,5.052831,-75.491275
+182-3,Clínica San Juan de Dios,5.050677,-75.491472
+182-4,Clínica San Juan de Dios,5.049097,-75.490643
+183-1,Barrio Linda,5.095844,-75.549027
+183-2,Barrio Linda,5.093329,-75.547749
+183-3,Barrio Linda,5.094695,-75.548883
+183-4,Barrio Linda,5.095901,-75.548892
+184-1,Seminario mayor San Agustin,5.091822,-75.544235
+184-2,Seminario mayor San Agustin,5.091903,-75.544194
+185-1,Vereda Veracruz,5.095199,-75.539284
+185-2,Vereda Veracruz,5.095220,-75.539371
+189-1,Sector la Finca,5.062325,-75.470126
+190-1,Postobon,5.036315,-75.459967
+190-2,Postobon,5.036487,-75.459930
+191-1,Madeal,5.036017,-75.458318
+191-2,Madeal,5.036175,-75.458291
+192-1,Súper de Alimentos,5.035960,-75.456146
+192-2,Súper de Alimentos,5.036115,-75.456199
+193-1,Recinto del Pensamiento,5.038464,-75.446456
+193-2,Recinto del Pensamiento,5.038633,-75.446406
+194-1,Industria Licorera de caldas,5.037512,-75.443314
+194-2,Industria Licorera de caldas,5.037678,-75.443261
+195-1,Terpel Maltería,5.036926,-75.440590
+195-2,Terpel Maltería,5.037105,-75.440618
+196-1,Sector Industrial Juanchito,5.032647,-75.434309
+197-1,Cai de Maltería,5.036405,-75.430698
+197-2,Cai de Maltería,5.036419,-75.430787
+198-1,Maltería,5.039825,-75.426008
+198-2,Maltería,5.039075,-75.427020
+198-3,Maltería,5.037956,-75.426605
+198-4,Maltería,5.040883,-75.425255
+198-5,Maltería,5.038617,-75.425256
+198-6,Maltería,5.038703,-75.425284
+199-1,Estación de Servicio los cedros,5.069878,-75.499862
+199-2,Estación de Servicio los cedros,5.069624,-75.500816
+199-3,Estación de Servicio los cedros,5.069640,-75.500992
+20-1,Parque del Agua,5.067081,-75.523181
+20-2,Parque del Agua,5.067647,-75.523330
+20-3,Parque del Agua,5.066806,-75.523367
+200-1,Glorieta vía Neira,5.070405,-75.500823
+200-2,Glorieta vía Neira,5.070317,-75.501008
+201-1,Peralonso,5.072516,-75.499854
+201-2,Peralonso,5.072488,-75.499940
+202-1,Altos de Capri,5.075554,-75.501202
+203-1,Barrio Alto caribe,5.074043,-75.497462
+203-2,Barrio Alto caribe,5.074073,-75.497377
+204-1,Puesto de Salud san Cayetano,5.073527,-75.494013
+204-2,Puesto de Salud san Cayetano,5.073703,-75.493969
+205-1,Bengala,5.078549,-75.491051
+205-2,Bengala,5.078250,-75.490571
+206-1,Ondas de Otún,5.065747,-75.508232
+206-2,Ondas de Otún,5.065853,-75.507405
+208-1,Villa Carmenza,5.061335,-75.507666
+208-2,Villa Carmenza,5.061142,-75.507744
+209-1,Colegio Leonardo Davinci,5.059805,-75.507611
+209-2,Colegio Leonardo Davinci,5.059350,-75.508360
+210-1,Puesto de salud del bajo prado,5.057424,-75.505038
+210-2,Puesto de salud del bajo prado,5.057440,-75.504949
+211-1,Barrio Santos,5.053733,-75.507716
+211-2,Barrio Santos,5.053796,-75.507727
+212-1,Barrio Camilo Torres,5.052655,-75.505414
+212-2,Barrio Camilo Torres,5.052617,-75.505332
+213-1,Liborio,5.073670,-75.518605
+213-2,Liborio,5.074185,-75.519218
+213-3,Liborio,5.073483,-75.519257
+214-1,Estación Uribe,5.049024,-75.529315
+214-2,Estación Uribe,5.049042,-75.529187
+215-1,Barrio Estambul,5.053593,-75.526737
+216-1,Cárcel la Blanca,5.055383,-75.525536
+216-2,Cárcel la Blanca,5.055610,-75.525689
+218-1,Barrio Panamericana,5.056295,-75.515099
+219-1,Barrio el Guamal,5.053820,-75.509594
+219-2,Barrio el Guamal,5.054069,-75.509446
+220-1,Canchas Marcha Gas,5.041072,-75.503952
+220-2,Canchas Marcha Gas,5.040923,-75.504006
+221-1,Institución educativa Jaime Duque,5.048313,-75.512852
+221-2,Institución educativa Jaime Duque,5.047859,-75.513157
+222-1,Hospital San Antonio,5.046635,-75.514394
+223-1,Pradera,5.043673,-75.521258
+223-2,Pradera,5.043668,-75.521348
+224-1,Cancha de Futbol de Eucaliptos,5.056559,-75.502576
+224-2,Cancha de Futbol de Eucaliptos,5.056647,-75.502597
+224-3,Cancha de Futbol de Eucaliptos,5.056370,-75.503030
+225-1,Colegio Malhabar,5.045728,-75.502472
+225-2,Colegio Malhabar,5.045758,-75.502387
+226-1,Barrio Castilla,5.068421,-75.503550
+226-2,Barrio Castilla,5.068431,-75.503717
+228-1,C.C Mall Plaza,5.065740,-75.490912
+228-2,C.C Mall Plaza,5.065881,-75.490815
+229-1,Aguas de Manizales,5.063197,-75.486071
+229-2,Aguas de Manizales,5.063382,-75.486012
+230-1,Nueva EPS,5.057893,-75.482896
+231-1,Glorieta san Rafael,5.054174,-75.482362
+231-2,Glorieta san Rafael,5.054131,-75.482312
+231-3,Glorieta san Rafael,5.054163,-75.482141
+233-1,Subestación Chec,5.049123,-75.532170
+233-2,Subestación Chec,5.049216,-75.532310
+235-1,Puente la estampilla,5.051488,-75.537993
+235-2,Puente la estampilla,5.051373,-75.538146
+236-1,CAU Vereda Minitas,5.049591,-75.566313
+237-1,San Peregrino,5.057110,-75.577080
+237-2,San Peregrino,5.058763,-75.572512
+238-1,Colegio San Jorge,5.066572,-75.497641
+238-2,Colegio San Jorge,5.067485,-75.498065
+238-3,Colegio San Jorge,5.067057,-75.498115
+239-1,Palonegro,5.077263,-75.503309
+239-2,Palonegro,5.077069,-75.502219
+240-1,Puerta del Sol,5.085371,-75.511981
+240-2,Puerta del Sol,5.085435,-75.511292
+240-3,Puerta del Sol,5.085523,-75.511313
+240-4,Puerta del Sol,5.085326,-75.511750
+241-1,Barrio Villa Julia,5.072748,-75.506143
+241-2,Barrio Villa Julia,5.072838,-75.506155
+242-1,Mateguadua,5.087807,-75.515187
+242-2,Mateguadua,5.088773,-75.514025
+243-2,Villaluz,5.064245,-75.477152
+244-1,Bosques de la Enea,5.032906,-75.458894
+247-1,Torres de Chipre,5.072135,-75.525325
+247-2,Torres de Chipre,5.073520,-75.525065
+247-3,Torres de Chipre,5.073146,-75.526060
+247-4,Torres de Chipre,5.072499,-75.524818
+25-1,Universidad Luis Amigo,5.053583,-75.483868
+4-1,Clínica Hospital Santa Sofia,5.056958,-75.529707
+4-2,Clínica Hospital Santa Sofia,5.057006,-75.529690
+4-3,Clínica Hospital Santa Sofia,5.056607,-75.529470
+45-1,Multicentro estrella,5.060940,-75.488566
+46-1,C. C. Cable Plaza,5.056153,-75.486257
+46-2,C. C. Cable Plaza,5.056288,-75.486124
+5-1,Hospital Infantil,5.064299,-75.498574
+55-1,Plaza de Toros,5.064155,-75.525562
+56-1,Gobernación de Caldas,5.069019,-75.517256
+56-2,Gobernación de Caldas,5.070361,-75.517359
+57-1,Batallón Ayacucho,5.050451,-75.483780
+58-1,Teatro los Fundadores,5.068018,-75.509451
+58-2,Teatro los Fundadores,5.068078,-75.509382
+59-1,Sultana,5.062087,-75.470318
+59-2,Sultana,5.062258,-75.470359
+59-3,Sultana,5.060280,-75.473340
+59-4,Sultana,5.061909,-75.471012
+59-5,Sultana,5.061731,-75.470927
+59-6,Sultana,5.061937,-75.469805
+60-1,Morrogacho,5.074987,-75.537496
+60-2,Morrogacho,5.074981,-75.537719
+61-1,Kennedy,5.051902,-75.501385
+61-2,Kennedy,5.052100,-75.501430
+62-1,Villa Pilar,5.087085,-75.526973
+62-2,Villa Pilar,5.087547,-75.527304
+66-1,Instituto Universitario,5.067818,-75.508562
+7-1,Parque Medico Manizales,5.055108,-75.484858
+8-1,Clínica la Presentación,5.065582,-75.501804
+8-2,Clínica la Presentación,5.065418,-75.501839
+8-3,Clínica la Presentación,5.065590,-75.502055
+8-4,Clínica la Presentación,5.065444,-75.501567
+84-1,Cai de la Sultana,5.060069,-75.473759
+84-2,Cai de la Sultana,5.060180,-75.473877
+86-1,Tanque de Chipre,5.072409,-75.524754
+86-2,Tanque de Chipre,5.072035,-75.525249
+cable-1017038637,Estación El Cable,5.056935,-75.486857
+cable-1221128226,Estación Fátima,5.053715,-75.497639
+cable-1221128227,Estación Universidades,5.055439,-75.491724
+cable-493479311,Estación Los Cámbulos,5.050147,-75.506670
+cable-494839103,Estación Fundadores,5.067065,-75.511463
+cable-534264541,Estación Betania,5.058202,-75.508903
+cable-614553346,Estación Villamaría,5.046175,-75.512113
+osm-10184387083,Clínica la Presentación (parte trasera),5.066242,-75.501611
+osm-10186598715,Milan,5.045624,-75.481258
+osm-12223080756,Nueva EPS,5.058130,-75.483536
+osm-12312292902,Avenida Kevin Ángel con Carrera 13B,5.071166,-75.495856
+osm-12312293102,Avenida Kevin Ángel con Carrera 22,5.049304,-75.481840
+osm-12757912501,Hacienda Venecia Coffee Farm,5.055692,-75.560581
+osm-14482135716,Avenida Alberto Mendoza Hoyos con Vía del Alto del Perro,5.041483,-75.476937
+osm-1492894974,Estadio Palogrande,5.057114,-75.490931
+osm-1669561036,Avenida Santander con Calle 63,5.058429,-75.486959
+osm-1669561037,Avenida Santander con Carrera 23A,5.060593,-75.488328
+osm-1669561049,Universidad de Caldas - Derecho,5.061115,-75.491055
+osm-1669561050,Avenida Santander con Calle 55,5.062254,-75.493653
+osm-1669561052,Parroquia la Santisima Trinidad,5.063153,-75.495634
+osm-1669561056,Parroquia la Santisima Trinidad,5.063157,-75.495474
+osm-1669561059,Coldeportes,5.064828,-75.500205
+osm-1691936477,Carretera Panamericana con Carrera 46,5.050700,-75.526439
+osm-1691936487,Carretera Panamericana con Calle 11,5.051876,-75.526473
+osm-1691936506,Barrio Estambul,5.053059,-75.526663
+osm-1691936644,Carretera Panamericana con Calle 21,5.055445,-75.518211
+osm-1691936648,Carretera Panamericana con Calle 19,5.055917,-75.519887
+osm-1691936660,Barrio Panamericana,5.056487,-75.515022
+osm-1691936694,Calle 10C,5.057102,-75.524270
+osm-1691936730,Carretera Panamericana con Carrera 33A,5.058447,-75.521461
+osm-1691936745,Colegio Leonardo Davinci,5.059691,-75.507622
+osm-1691936746,Calle 44 con Calle 41A,5.061755,-75.505464
+osm-1704453382,Carretera Panamericana Manizales - Medellín,5.047413,-75.529641
+osm-1704453430,Avenida Centenario,5.050606,-75.529230
+osm-1722552100,Avenida Kevin Ángel con Calle 62,5.059841,-75.483854
+osm-1722552105,Carrera 30A con Avenida Centenario,5.062171,-75.525933
+osm-1722552108,Plaza de Toros,5.063432,-75.525367
+osm-1732620105,Carrera 3 con Calle 14,5.043180,-75.508303
+osm-1771492784,Carrera 35 con Calle 95,5.032499,-75.469334
+osm-1771492785,Bosque Popular el Prado,5.035800,-75.472226
+osm-2287237603,Carrera 19 con Calle 76,5.049161,-75.478692
+osm-4095720768,Avenida Alberto Mendoza Hoyos con Vía del Alto del Perro,5.041413,-75.476628
+osm-4095720770,Avenida Alberto Mendoza Hoyos con Avenida Alberto Mendoza,5.042848,-75.479039
+osm-4095720779,Avenida Alberto Mendoza Hoyos con Calle 74,5.046503,-75.483945
+osm-4095720852,Carrera 10A con Calle 46,5.074396,-75.500602
+osm-4095720862,Calle 45C con Carrera 9,5.076381,-75.501046
+osm-4337828137,Aranjuez,5.042587,-75.497957
+osm-4337854117,Malhabar,5.046362,-75.504543
+osm-4689464865,Villa Pilar,5.087061,-75.527118
+osm-4689464866,Avenida José Restrepo con Carrera 1F,5.085285,-75.526333
+osm-4689464867,Villa Pilar,5.085219,-75.526124
+osm-4689480896,Avenida José Restrepo con Carrera 2B,5.084488,-75.526126
+osm-4689480897,Avenida José Restrepo con Carrera 2B,5.084527,-75.526003
+osm-4689480898,Clínica Avidanti,5.083565,-75.525715
+osm-4689480899,Clínica Avidanti,5.083042,-75.525650
+osm-4689480900,Avenida José Restrepo con Carrera 3C,5.082403,-75.525449
+osm-4689480901,Avenida José Restrepo con Carrera 3C,5.082396,-75.525533
+osm-4689480902,Verlon (Bata),5.080667,-75.525436
+osm-4689480903,Verlon (Bata),5.080954,-75.525553
+osm-4689480905,Avenida Bernardo Arango con Calle 12,5.079868,-75.524908
+osm-4689514658,Verlon (Bata),5.079774,-75.524400
+osm-4689514659,Avenida Bernardo Arango con Carrera 7B,5.077855,-75.523314
+osm-4689514660,Avenida Bernardo Arango con Carrera 7B,5.077802,-75.522784
+osm-4689514661,Avenida Bernardo Arango con Carrera 7C,5.077507,-75.521938
+osm-4689514662,Avenida Bernardo Arango con Carrera 7C,5.077354,-75.521934
+osm-4689514663,Avenida Bernardo Arango con Calle 18A,5.074940,-75.520694
+osm-4689514664,Avenida Bernardo Arango con Carrera 10,5.075919,-75.521229
+osm-4689514667,Avenida Bernardo Arango con Carrera 16,5.071703,-75.519921
+osm-4689532216,San Andresito,5.070905,-75.520031
+osm-4689532217,Calle 18 con Carrera 17,5.070921,-75.520383
+osm-4689532218,Avenida Gilberto Alzate Avendaño con Carrera 20,5.069024,-75.521233
+osm-4689532219,Avenida Gilberto Alzate Avendaño con Carrera 21,5.068475,-75.521875
+osm-4689583970,Parroquia los Agustinos,5.069187,-75.520713
+osm-4689583973,Almacén la 14,5.069840,-75.513905
+osm-4689583975,Avenida Paralela con Avenida Gilberto Alzate Avendaño,5.067189,-75.509654
+osm-4689583976,Instituto Universitario,5.067219,-75.509424
+osm-4689583977,Avenida Paralela con Calle 39,5.065276,-75.507270
+osm-4689583978,Avenida Paralela con Calle 39,5.065372,-75.506752
+osm-4689583979,Avenida Paralela con Calle 39,5.065178,-75.505833
+osm-4689583980,LANS FEMENINO,5.065057,-75.504672
+osm-4689583981,Cementerio San Esteban,5.064739,-75.503796
+osm-4689606580,Avenida Paralela con Calle 47,5.063857,-75.501729
+osm-4864254921,Calle 67 con Carrera 26,5.052935,-75.487583
+osm-5214713983,Avenida Santander con Avenida Gilberto Alzate Avendaño,5.068005,-75.510517
+osm-5372924587,Observatorio Vulcanológico,5.070784,-75.524686
+osm-5506385573,Carrera 19 con Calle 24,5.069716,-75.516771
+osm-581953653,Avenida Alberto Mendoza Hoyos con Carrera 27,5.042278,-75.478185
+osm-6110953315,Carretera Panamericana Manizales - Medellín,5.047631,-75.529789
+osm-631734224,Paradero Bus Hospital,5.063224,-75.500254
+osm-631734227,Hospital de Caldas,5.063415,-75.500084
+osm-631734229,Teatro los Fundadores,5.067675,-75.509205
+osm-631734231,Avenida Santander con Calle 39,5.066086,-75.505588
+osm-631734232,Parque de la Mujer,5.064876,-75.499542
+osm-631734233,Batallón Ayacucho,5.050273,-75.483406
+osm-631734235,Estadio Palogrande,5.058188,-75.490799
+osm-631734238,Colegio Ravasco,5.060613,-75.496204
+osm-631734240,Avenida Santander con Calle 52,5.063851,-75.496076
+osm-631734243,Universidad de Caldas - Derecho,5.061147,-75.490589
+osm-631734245,Universidad Catolica,5.059919,-75.487871
+osm-631734248,Universidad Catolica,5.060018,-75.487722
+osm-631734250,Avenida Santander con Calle 66,5.055293,-75.485264
+osm-631734251,Avenida Santander con Calle 65,5.055439,-75.485266
+osm-631734252,Avenida Santander con Calle 63,5.057756,-75.486706
+osm-631734254,Avenida Santander con Calle 63,5.058284,-75.486825
+osm-632737503,Parque del Agua,5.067393,-75.523661
+osm-632840071,Parque del Agua,5.066988,-75.523494
+osm-632845611,Avenida Santander con Calle 41,5.065835,-75.504525
+osm-6896487352,Expoferias,5.042532,-75.475840
+osm-708962389,Avenida Kevin Ángel con Carrera 20,5.067199,-75.505862
+osm-7387352102,Universidad Nacional Campus la Nubia,5.031413,-75.472281
+osm-7418171153,C. C. Fundadores,5.068721,-75.510064
+osm-7778357742,Antiguo Terminal,5.072354,-75.519953
+osm-7778373914,Liborio,5.073716,-75.519207
+osm-7784823177,Avenida Alberto Mendoza Hoyos,5.038454,-75.474498
+osm-7813691051,Carrera 28 con Carrera 27,5.063721,-75.506474
+osm-8416600175,Bosque Popular el Prado,5.035880,-75.472798
+osm-958346460,Hospital San Antonio,5.046242,-75.514549
+osm-958349539,Calle 6 con Carrera 4,5.047121,-75.513750
+osm-958349541,Carrera 8B con Calle 6,5.044556,-75.516068
