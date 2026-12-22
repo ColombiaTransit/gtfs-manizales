@@ -1,0 +1,57 @@
+name: Build and validate GTFS
+on:
+  workflow_dispatch:
+  workflow_call:
+  pull_request:
+    paths:
+      - data/**
+      - scripts/**
+      - tests/**
+      - .github/workflows/**
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'holidays>=0.60,<1'
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Build feed
+        run: python scripts/build_gtfs.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: MobilityData GTFS validator
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in 1 2 3; do
+            gh release download --repo MobilityData/gtfs-validator --pattern '*-cli.jar' --output validator.jar --clobber && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep 10
+          done
+          java -jar validator.jar -i build/gtfs-manizales.zip -o build/validation -c co
+          python3 - <<'PY'
+          import json, sys
+          notices = json.load(open('build/validation/report.json')).get('notices', [])
+          for n in notices:
+              print(f"{n['severity']:8} {n['code']} ({n['totalNotices']})", n['sampleNotices'][:2])
+          sys.exit(any(n['severity'] == 'ERROR' for n in notices))
+          PY
+      - name: Preview release notes
+        run: python scripts/release_notes.py build | tee "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gtfs-manizales
+          path: |
+            build/gtfs-manizales.zip
+            build/validation/
+          retention-days: 7

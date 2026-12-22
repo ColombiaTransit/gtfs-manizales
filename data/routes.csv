@@ -1,0 +1,34 @@
+route_id,agency_id,name,headsign_0,headsign_1
+601,socobuses,Morrogacho - Sultana,Sultana,Morrogacho
+602,socobuses,Villa Pilar - Kennedy,Kennedy,Villa Pilar
+603,socobuses,Villa Pilar - Aranjuez,Aranjuez,Villa Pilar
+604,socobuses,Villa Pilar - Villaluz,Villaluz,Villa Pilar
+605,socobuses,Villa Pilar - Comuneros,Comuneros,Villa Pilar
+606,socobuses,Villa Pilar - La Enea,La Enea,Villa Pilar
+607,socobuses,Villa Pilar - La Enea,La Enea,Villa Pilar
+608,socobuses,Villa Pilar - Colinas,Colinas,Villa Pilar
+609,socobuses,Villa Pilar - Malhabar,Malhabar,Villa Pilar
+610,socobuses,Villa Pilar - Malhabar,Malhabar,Villa Pilar
+611,socobuses,Villa Pilar - Barrio Palermo,Barrio Palermo,Villa Pilar
+612,socobuses,Barrio Linda - Barrio Palermo,Barrio Palermo,Barrio Linda
+613,socobuses,Villa Pilar - Sultana,Sultana,Villa Pilar
+613v,socobuses,Villa Pilar - Sector la Finca,Sector la Finca,Villa Pilar
+614,socobuses,Villa Pilar - Maltería,Maltería,Villa Pilar
+614v,socobuses,Villa Pilar - Enea - Maltería,Enea - Maltería,Villa Pilar
+615,socobuses,Villa Pilar - Bengala,Bengala,Villa Pilar
+617,socobuses,Liborio - Pradera,Pradera,Liborio
+618,socobuses,Liborio - Aranjuez,Aranjuez,Liborio
+619,socobuses,Morrogacho - Colinas,Colinas,Morrogacho
+620,socobuses,Villa Pilar - Barrio el Guamal,Barrio el Guamal,Villa Pilar
+621,socobuses,Barrio Linda - Sultana,Sultana,Barrio Linda
+622,socobuses,Barrio Linda - Sultana,Sultana,Barrio Linda
+623,socobuses,Liborio - San Peregrino,San Peregrino,Liborio
+624,socobuses,Villa Pilar - Palonegro,Palonegro,Villa Pilar
+625,socobuses,Puerta del Sol - Estadio Palogrande,Estadio Palogrande,Puerta del Sol
+626,socobuses,Villa Pilar - Puerta del Sol,Puerta del Sol,Villa Pilar
+626v,socobuses,Villa Pilar - Mateguadua,Mateguadua,Villa Pilar
+616,socobuses,Villa Pilar - Colinas,Colinas,Villa Pilar
+627,socobuses,Puerta del Sol - Maltería,Maltería,Puerta del Sol
+L1,cable,Los Cámbulos - Betania - Fundadores,Fundadores,Los Cámbulos
+L2,cable,Los Cámbulos - Villamaría,Villamaría,Los Cámbulos
+L3,cable,Los Cámbulos - Fátima - Universidades - El Cable,El Cable,Los Cámbulos

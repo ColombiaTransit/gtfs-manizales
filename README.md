@@ -1,37 +1,33 @@
 # GTFS Manizales
 
-ColombiaTransit GTFS for the urban public transport of Manizales and Villamaría, Caldas, Colombia: the collective bus network (7 operators) and the Cable Aéreo. One repository per city; operator-specific code lives in subfolders.
+GTFS feed for Manizales and Villamaría, Caldas, Colombia: the bus routes of Socobuses and the Cable Aéreo.
 
-## Status
+**Download:** https://github.com/ColombiaTransit/gtfs-manizales/releases/latest/download/gtfs-manizales.zip
 
-**Experimental.** The network feed combines the Socobuses route API, the municipal ArcGIS route layer (2016) and OpenStreetMap, with documented assumptions for stops, run times and service hours. It is published only as a CI artifact. See [docs/network-build.md](docs/network-build.md).
+This feed is unofficial. It has 30 bus routes and three cable car lines, in both directions. **The six other bus companies are not included**, because no current route data was found. Routes, headways and running times come from Socobuses; bus stops are partly estimated. The [release notes](https://github.com/ColombiaTransit/gtfs-manizales/releases/latest) list all assumptions.
 
-Keep nominal routes (authorizations, open-data geometry) separate from current operation. The 10 August 2026 earthquake caused temporary route diversions in the centre until 23 October 2026.
+## Building and releasing
 
-## Layout
-
-```
-config/network.json              assumptions for the network build
-data/arcgis/                     snapshot of the municipal route layer (committed by CI)
-data/osm/                        OSM bus stops and aerialways (ODbL, committed by CI)
-data/routing/                    GraphHopper gap-routing cache (committed by CI)
-data/socobuses/                  located Socobuses reference points (committed by CI)
-reports/network/                 build and validation reports (committed by CI)
-scripts/sources/                 source snapshots and the older full ArcGIS harvest
-scripts/network/                 network builder and validation summary
-scripts/socobuses/               Socobuses API probe and builders (moved from gtfs-socobuses)
-docs/socobuses/                  Socobuses research and methodology
-research/                        source inventory
+```sh
+pip install 'holidays>=0.60,<1'
+python scripts/build_gtfs.py
 ```
 
-## Workflows
+This writes `build/gtfs-manizales.zip` from the tables in `data/`. The calendar covers three months from the build date; use `--start` for another date. [PROVENANCE.md](data/PROVENANCE.md) describes every table and how it was made.
 
-- **Snapshot open sources (ArcGIS + OSM)**: weekly and on demand; commits `data/`.
-- **Build Manizales network GTFS (experimental)**: after each snapshot, on code changes and on demand. Downloads Socobuses route details, builds the network feed, runs the MobilityData validator, commits `reports/network/` and uploads the feed as artifact `gtfs-manizales-experimental`.
-- `socobuses-*`: the original Socobuses research workflows. Those that read an artifact by run ID expect a run from the old `gtfs-socobuses` repository and need a new probe run in this repository first.
+*Build and validate GTFS* does the same with tests and the MobilityData validator. *Release GTFS* publishes the feed when the data or scripts change on `main`, and every month to extend the calendar. The download address stays the same.
 
-## History
+## Research
 
-The Socobuses work was developed in `ColombiaTransit/gtfs-socobuses` and moved here with its full git history on 2026-12-13.
+- [Sources and operators](research/sources-2026-12-13.md)
+- [Socobuses service hours](docs/socobuses/service-calendar-sources.md) and [running times](docs/socobuses/route-timing-methodology.md)
+- [Location of the reference points](docs/socobuses/stop-locations.md)
+- [Earlier network build](docs/network-build.md), with the municipal route map of 2016
 
-Timezone America/Bogota. Research started 2026-11-01 (Socobuses) and 2026-12-13 (network).
+These notes describe workflows, scripts and data that are no longer in the repository. They are in the history, up to commit `0debc4a`.
+
+## Next steps
+
+- Ask the Secretaría de Movilidad for the current routes of all companies, including its GPS inventory of 66 routes.
+- Confirm whether the pilot route La Florida continues.
+- Add the 2027 fares.
