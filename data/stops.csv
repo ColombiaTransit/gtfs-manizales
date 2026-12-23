@@ -17,7 +17,7 @@ stop_id,stop_name,lat,lon
 125-1,Cementerio San Esteban,5.064035,-75.503284
 125-2,Cementerio San Esteban,5.064863,-75.503194
 126-1,San Andresito,5.070487,-75.519678
-129-1,Casd,5.075458,-75.524122
+129-1,CASD,5.075458,-75.524122
 130-1,Iglesia de Chipre,5.073957,-75.525192
 131-1,Antiguo Terminal,5.072211,-75.520448
 131-2,Antiguo Terminal,5.072253,-75.519758
@@ -418,6 +418,7 @@ est-0044,Calle 22 Medellín con Carrera 21,5.068436,-75.517680
 est-0045,Carrera 21 con Calle 16 Yarumal,5.068284,-75.521238
 est-0046,Carrera 20 con Calle 14,5.068800,-75.523003
 est-0047,Calle 10 con Avenida José Restrepo,5.077067,-75.525138
+est-0048,Estambul,5.052053,-75.527211
 est-0049,Universidad Nacional,5.055417,-75.490238
 est-0050,Calle 10 con Carrera 43A,5.054499,-75.527438
 est-0051,Calle 10 con Calle 10A,5.056754,-75.526242
@@ -466,6 +467,7 @@ est-0094,Calle 67A con Carrera 38,5.048812,-75.500735
 est-0095,Fátima,5.049243,-75.499904
 est-0096,Calle 28 con Carrera 21,5.068625,-75.513739
 est-0097,Avenida Centenario con Carrera 22 Bolívar,5.067463,-75.524056
+est-0098,Zona Franca,5.036706,-75.438202
 est-0099,San Sebastián,5.086379,-75.491127
 est-0100,Carretera Panamericana - Tesorito,5.038687,-75.449355
 est-0101,Carretera Panamericana - La Enea,5.035609,-75.463359
@@ -485,6 +487,8 @@ est-0114,Carretera Panamericana con Carrera 44A,5.042225,-75.502434
 est-0115,Carretera Panamericana - La Paz,5.044958,-75.504589
 est-0116,Carrera 41D con Calle 66C,5.048343,-75.505393
 est-0117,Calle 48B con Carrera 22,5.065607,-75.499331
+est-0118,Carrera 19 con Calle 51C,5.067435,-75.495661
+est-0119,Carrera 17 con Calle 51C,5.067821,-75.495228
 est-0120,Avenida Kevin Ángel con Carrera 14,5.070032,-75.494713
 est-0121,Calle 51F con Carrera 8B,5.073032,-75.489977
 est-0122,Carrera 7B con Calle 49B,5.076068,-75.489541
@@ -520,6 +524,7 @@ est-0151,Carretera Panamericana - La Enea,5.034755,-75.466928
 est-0152,Carretera Panamericana - La Enea,5.035401,-75.463395
 est-0153,Carretera Panamericana - Tesorito,5.038469,-75.449406
 est-0154,Universidad de Manizales,5.079918,-75.525618
+est-0155,Turín,5.034520,-75.509394
 est-0156,Carrera 29 con Calle 48,5.060728,-75.503389
 est-0157,Carrera 41 con Calle 48,5.054787,-75.511591
 est-0158,Carretera Panamericana - Guamal,5.053256,-75.509823
@@ -540,6 +545,7 @@ est-0172,Calle 48B con Carrera 40A,5.054615,-75.512787
 est-0173,Carrera 39 con Calle 48,5.056606,-75.512074
 est-0174,Carrera 30 con Calle 48,5.060428,-75.503691
 est-0175,Calle 49A con Carrera 27B,5.059931,-75.500639
+est-0177,Cuchilla del Salado,5.113186,-75.537098
 est-0178,Carrera 12 con Calle 6,5.042524,-75.518398
 est-0179,Sector Sacatín,5.089310,-75.528857
 est-0180,Sector Bella Montaña,5.091255,-75.530307
@@ -553,6 +559,7 @@ est-0187,Sector Cuchilla del Salado,5.103176,-75.537680
 est-0188,Sector Cuchilla del Salado,5.106630,-75.537480
 est-0189,Sector Cuchilla del Salado,5.109921,-75.537941
 est-0190,Cuchilla del Salado,5.113254,-75.537182
+est-0191,La Floresta,5.043550,-75.521146
 est-0192,Sector Cuchilla del Salado,5.109928,-75.538128
 est-0193,Sector Cuchilla del Salado,5.106350,-75.537482
 est-0194,Sector Cuchilla del Salado,5.102757,-75.537784
@@ -568,6 +575,7 @@ est-0203,Carrera 14A con Calle 4,5.043639,-75.519513
 est-0204,Carrera 18 con Calle 5B,5.042413,-75.521791
 est-0205,Carrera 18B con Calle 6A,5.041631,-75.522233
 est-0206,Los Alcázares,5.061870,-75.526515
+est-0208,Carrera 37 con Calle 94A,5.031424,-75.472369
 est-0209,Carrera 37 con Calle 83D,5.031028,-75.475186
 est-0210,Calle 82 con Calle 82A,5.028496,-75.475458
 est-0211,Carretera Panamericana con Calle 82,5.031196,-75.477588
@@ -630,6 +638,7 @@ est-0272,Calle 5 con Carrera 11A,5.043373,-75.518468
 est-0273,Calle 5 con Carrera 11A,5.043377,-75.518313
 est-0274,Carrera 9 con Calle 7,5.043935,-75.516073
 est-0275,Calle 38 con Carrera 28,5.063055,-75.508420
+est-0276,La Enea,5.030391,-75.456367
 est-0277,La Enea,5.030323,-75.456299
 est-0278,La Floresta,5.043328,-75.521344
 est-0279,Calle 5 con Carrera 8,5.045419,-75.516605
@@ -639,9 +648,12 @@ est-0282,Calle 6A con Carrera 19,5.041706,-75.522478
 est-0283,Carrera 16 con Calle 3A,5.043981,-75.520326
 est-0284,Calle 2 con Carrera 9,5.046463,-75.518820
 est-0285,Carrera 2 con Calle 10,5.046128,-75.510174
+est-0286,Universidad Nacional,5.055416,-75.486898
 est-0287,Universidad Nacional,5.055464,-75.486802
 est-0288,Carrera 2 con Calle 15,5.043075,-75.507279
 est-0289,Hospital Geriátrico,5.095853,-75.529783
+est-0290,Palermo,5.049333,-75.491339
+est-0291,Sector Bella Montaña,5.093539,-75.532229
 est-0292,Calle 7 con Carrera 8,5.078045,-75.527661
 est-0293,Avenida 12 de Octubre con Carrera 11,5.075224,-75.528520
 est-0294,Avenida Paralela con Carrera 24,5.054212,-75.488467
@@ -670,6 +682,7 @@ est-0317,Carrera 10D con Calle 48,5.075198,-75.496469
 est-0318,Carrera 11 con Calle 46F,5.073683,-75.498480
 est-0319,Carrera 22 Bolívar con Calle 22 Cauca,5.067757,-75.517873
 est-0320,La Enea,5.030924,-75.452342
+est-0321,Glorieta de Verlón,5.077670,-75.527154
 est-0322,Calle 95C con Carrera 36,5.031536,-75.469604
 est-0323,Carrera 37 con Calle 94A,5.031285,-75.473069
 est-0324,Carrera 37 con Calle 83A,5.031010,-75.475972
@@ -685,6 +698,7 @@ est-0333,Calle 83A con Carrera 37,5.030661,-75.475857
 est-0334,Carrera 35 con Carrera 35A,5.030270,-75.460382
 est-0335,Carrera 35 con Calle 107,5.029397,-75.457208
 est-0336,Carrera 32 con Calle 110,5.028815,-75.454741
+est-0337,Samaria,5.077757,-75.487160
 est-0338,Avenida Kevin Ángel con Calle 51A,5.069208,-75.493768
 est-0339,Calle 51A con Carrera 7C,5.075462,-75.488774
 est-0340,Calle 53C con Carrera 6,5.075756,-75.485880
@@ -707,6 +721,7 @@ est-0356,Carrera 7B con Calle 51A,5.075616,-75.488679
 est-0357,Avenida Santander con Calle 37,5.066609,-75.507182
 est-0358,Carrera 26 con Calle 33,5.065460,-75.510405
 est-0359,Carrera 29 con Calle 36A,5.062828,-75.509949
+est-0360,Veracruz,5.094380,-75.539945
 est-0362,Vía a Bella Montaña,5.098401,-75.539132
 est-0363,Sector Bella Montaña,5.098220,-75.536768
 est-0366,Sector Bella Montaña,5.091042,-75.530072
@@ -719,6 +734,7 @@ est-0372,Veracruz,5.094440,-75.540035
 est-0373,Carrera 20 con Calle 32,5.069310,-75.511074
 est-0374,Sector Bella Montaña,5.095036,-75.534258
 est-0375,Sector Bella Montaña,5.094650,-75.537299
+est-0376,La Cumbre,5.068342,-75.472161
 est-0377,Avenida Kevin Ángel con Calle 71,5.051791,-75.482269
 est-0378,Calle 73 con Carrera 19,5.051318,-75.479815
 est-0379,Carrera 17C con Calle 71,5.054017,-75.479639
@@ -824,6 +840,7 @@ est-0479,Sector Bella Montaña,5.095158,-75.534125
 est-0480,Sector Bella Montaña,5.097421,-75.536544
 est-0481,Sector Bella Montaña,5.098292,-75.536684
 est-0482,Vía a Bella Montaña,5.098405,-75.539241
+est-0483,La Aurora,5.075280,-75.547854
 est-0484,Vía La Aurora - La Aurora,5.072192,-75.546851
 est-0485,Vía La Aurora - La Aurora,5.070268,-75.545234
 est-0486,Carrera 13 - La Aurora,5.071642,-75.542389
@@ -845,6 +862,7 @@ est-0501,Vía La Aurora - La Aurora,5.070409,-75.545251
 est-0502,Vía La Aurora - La Aurora,5.072284,-75.546785
 est-0503,Los Cámbulos,5.053380,-75.510822
 est-0504,Carrera 20 con Calle 72A,5.051166,-75.480823
+est-0505,Calle 67 con Calle 66,5.053843,-75.493422
 est-0506,Calle 67 con Calle 66,5.053736,-75.493438
 est-0507,Calle 67 con Carrera 23C,5.053590,-75.486360
 est-0508,Calle 67 con Carrera 22,5.054366,-75.483470
