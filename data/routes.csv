@@ -1,34 +1,67 @@
-route_id,agency_id,name,headsign_0,headsign_1
-601,socobuses,Morrogacho - Sultana,Sultana,Morrogacho
-602,socobuses,Villa Pilar - Kennedy,Kennedy,Villa Pilar
-603,socobuses,Villa Pilar - Aranjuez,Aranjuez,Villa Pilar
-604,socobuses,Villa Pilar - Villaluz,Villaluz,Villa Pilar
-605,socobuses,Villa Pilar - Comuneros,Comuneros,Villa Pilar
-606,socobuses,Villa Pilar - La Enea,La Enea,Villa Pilar
-607,socobuses,Villa Pilar - La Enea,La Enea,Villa Pilar
-608,socobuses,Villa Pilar - Colinas,Colinas,Villa Pilar
-609,socobuses,Villa Pilar - Malhabar,Malhabar,Villa Pilar
-610,socobuses,Villa Pilar - Malhabar,Malhabar,Villa Pilar
-611,socobuses,Villa Pilar - Barrio Palermo,Barrio Palermo,Villa Pilar
-612,socobuses,Barrio Linda - Barrio Palermo,Barrio Palermo,Barrio Linda
-613,socobuses,Villa Pilar - Sultana,Sultana,Villa Pilar
-613v,socobuses,Villa Pilar - Sector la Finca,Sector la Finca,Villa Pilar
-614,socobuses,Villa Pilar - Maltería,Maltería,Villa Pilar
-614v,socobuses,Villa Pilar - Enea - Maltería,Enea - Maltería,Villa Pilar
-615,socobuses,Villa Pilar - Bengala,Bengala,Villa Pilar
-617,socobuses,Liborio - Pradera,Pradera,Liborio
-618,socobuses,Liborio - Aranjuez,Aranjuez,Liborio
-619,socobuses,Morrogacho - Colinas,Colinas,Morrogacho
-620,socobuses,Villa Pilar - Barrio el Guamal,Barrio el Guamal,Villa Pilar
-621,socobuses,Barrio Linda - Sultana,Sultana,Barrio Linda
-622,socobuses,Barrio Linda - Sultana,Sultana,Barrio Linda
-623,socobuses,Liborio - San Peregrino,San Peregrino,Liborio
-624,socobuses,Villa Pilar - Palonegro,Palonegro,Villa Pilar
-625,socobuses,Puerta del Sol - Estadio Palogrande,Estadio Palogrande,Puerta del Sol
-626,socobuses,Villa Pilar - Puerta del Sol,Puerta del Sol,Villa Pilar
-626v,socobuses,Villa Pilar - Mateguadua,Mateguadua,Villa Pilar
-616,socobuses,Villa Pilar - Colinas,Colinas,Villa Pilar
-627,socobuses,Puerta del Sol - Maltería,Maltería,Puerta del Sol
-L1,cable,Los Cámbulos - Betania - Fundadores,Fundadores,Los Cámbulos
-L2,cable,Los Cámbulos - Villamaría,Villamaría,Los Cámbulos
-L3,cable,Los Cámbulos - Fátima - Universidades - El Cable,El Cable,Los Cámbulos
+route_id,agency_id,name,headsign_0,headsign_1,evidence
+601,socobuses,Morrogacho - Sultana,Sultana,Morrogacho,
+602,socobuses,Villa Pilar - Kennedy,Kennedy,Villa Pilar,
+603,socobuses,Villa Pilar - Aranjuez,Aranjuez,Villa Pilar,
+604,socobuses,Villa Pilar - Villaluz,Villaluz,Villa Pilar,
+605,socobuses,Villa Pilar - Comuneros,Comuneros,Villa Pilar,
+606,socobuses,Villa Pilar - La Enea,La Enea,Villa Pilar,
+607,socobuses,Villa Pilar - La Enea,La Enea,Villa Pilar,
+608,socobuses,Villa Pilar - Colinas,Colinas,Villa Pilar,
+609,socobuses,Villa Pilar - Malhabar,Malhabar,Villa Pilar,
+610,socobuses,Villa Pilar - Malhabar,Malhabar,Villa Pilar,
+611,socobuses,Villa Pilar - Barrio Palermo,Barrio Palermo,Villa Pilar,
+612,socobuses,Barrio Linda - Barrio Palermo,Barrio Palermo,Barrio Linda,
+613,socobuses,Villa Pilar - Sultana,Sultana,Villa Pilar,
+613v,socobuses,Villa Pilar - Sector la Finca,Sector la Finca,Villa Pilar,
+614,socobuses,Villa Pilar - Maltería,Maltería,Villa Pilar,
+614v,socobuses,Villa Pilar - Enea - Maltería,Enea - Maltería,Villa Pilar,
+615,socobuses,Villa Pilar - Bengala,Bengala,Villa Pilar,
+617,socobuses,Liborio - Pradera,Pradera,Liborio,
+618,socobuses,Liborio - Aranjuez,Aranjuez,Liborio,
+619,socobuses,Morrogacho - Colinas,Colinas,Morrogacho,
+620,socobuses,Villa Pilar - Barrio el Guamal,Barrio el Guamal,Villa Pilar,
+621,socobuses,Barrio Linda - Sultana,Sultana,Barrio Linda,
+622,socobuses,Barrio Linda - Sultana,Sultana,Barrio Linda,
+623,socobuses,Liborio - San Peregrino,San Peregrino,Liborio,
+624,socobuses,Villa Pilar - Palonegro,Palonegro,Villa Pilar,
+625,socobuses,Puerta del Sol - Estadio Palogrande,Estadio Palogrande,Puerta del Sol,
+626,socobuses,Villa Pilar - Puerta del Sol,Puerta del Sol,Villa Pilar,
+626v,socobuses,Villa Pilar - Mateguadua,Mateguadua,Villa Pilar,
+616,socobuses,Villa Pilar - Colinas,Colinas,Villa Pilar,
+627,socobuses,Puerta del Sol - Maltería,Maltería,Puerta del Sol,
+autolegal-101,autolegal,Villa Pilar - La Enea,La Enea,Villa Pilar,2025-2026
+autolegal-102,autolegal,Estambul - Universidad Nacional,Universidad Nacional,Estambul,map of 2016 only
+autolegal-103,autolegal,Estambul - Aranjuez,Aranjuez,Estambul,map of 2016 only
+autolegal-150,autolegal,Zona Franca - San Sebastián,San Sebastián,Zona Franca,permit
+grancaldas-202,grancaldas,Universidad de Manizales - Turín,Turín,Universidad de Manizales,2025-2026
+grancaldas-203,grancaldas,La Floresta - Cuchilla del Salado,Cuchilla del Salado,La Floresta,2025-2026
+grancaldas-204,grancaldas,Los Alcázares - Lusitania,Lusitania,Los Alcázares,2025-2026
+grancaldas-206,grancaldas,Gallinazo - La Floresta,La Floresta,Gallinazo,2025-2026
+grancaldas-207,grancaldas,San Sebastián - Galerías,Galerías,San Sebastián,older news
+grancaldas-209,grancaldas,San Sebastián - Universidad Nacional,Universidad Nacional,San Sebastián,2025-2026
+metropolitana-701,metropolitana,Termales El Otoño - Universidad de Manizales,Universidad de Manizales,Termales El Otoño,2025-2026
+serviturismo-301,serviturismo,Liborio - La Pradera,La Pradera,Liborio,2025-2026
+serviturismo-302,serviturismo,La Enea - Liborio,Liborio,La Enea,map of 2016 only
+sideral-401,sideral,Glorieta de Verlón - La Floresta,La Floresta,Glorieta de Verlón,older news
+sideral-403,sideral,La Floresta - Universidad Nacional,Universidad Nacional,La Floresta,map of 2016 only
+sideral-404,sideral,Hospital Geriátrico - Palermo,Palermo,Hospital Geriátrico,map of 2016 only
+sideral-407,sideral,Centro - San Sebastián,San Sebastián,Centro,permit
+sideral-408,sideral,La Enea - Glorieta de Verlón,Glorieta de Verlón,La Enea,permit
+sideral-409,sideral,Centro - Samaria,Samaria,Centro,permit
+sideral-410,sideral,Gallinazo - La Floresta,La Floresta,Gallinazo,older news
+sideral-411,sideral,La Enea - Glorieta de Verlón por La Florida,Glorieta de Verlón,La Enea,2025-2026
+sideral-450,sideral,Los Cámbulos - San Sebastián,San Sebastián,Los Cámbulos,map of 2016 only
+unitrans-601,unitrans,Veracruz - Bengala,Bengala,Veracruz,company list
+unitrans-602,unitrans,Veracruz - La Cumbre,La Cumbre,Veracruz,company list
+unitrans-604,unitrans,Veracruz - Sinaí,Sinaí,Veracruz,company list
+unitrans-605,unitrans,Alto Tablazo - La Cumbre,La Cumbre,Alto Tablazo,company list
+unitrans-606,unitrans,Veracruz - Palermo,Palermo,Veracruz,company list
+unitrans-607,unitrans,Bajo Tablazo - Fátima,Fátima,Bajo Tablazo,company list
+unitrans-611,unitrans,Veracruz - La Cumbre (circular),La Cumbre,Veracruz,company list
+unitrans-612,unitrans,Veracruz - El Nevado,El Nevado,Veracruz,company list
+unitrans-614,unitrans,La Aurora - La Cumbre,La Cumbre,La Aurora,company list
+unitrans-650,unitrans,La Cumbre - Los Cámbulos,Los Cámbulos,La Cumbre,company list
+grancaldas-florida,grancaldas,La Florida - Glorieta de Verlón,Glorieta de Verlón,La Florida,2025-2026
+L1,cable,Los Cámbulos - Betania - Fundadores,Fundadores,Los Cámbulos,
+L2,cable,Los Cámbulos - Villamaría,Villamaría,Los Cámbulos,
+L3,cable,Los Cámbulos - Fátima - Universidades - El Cable,El Cable,Los Cámbulos,

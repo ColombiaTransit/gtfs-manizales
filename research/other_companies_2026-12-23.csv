@@ -1,0 +1,34 @@
+route_id,name,number_2016,headway_2016,evidence,source
+autolegal-101,Villa Pilar - La Enea,101,4,2025-2026,"La Patria, April 2025"
+autolegal-102,Estambul - Universidad Nacional,102,5,map of 2016 only,
+autolegal-103,Estambul - Aranjuez,103,6,map of 2016 only,
+autolegal-150,Zona Franca - San Sebastián,150,4,permit,"Permit of 2010 and 2013, in the court ruling of 2023"
+grancaldas-202,Universidad de Manizales - Turín,202,2,2025-2026,"Posts of the company, 2025-2026"
+grancaldas-203,La Floresta - Cuchilla del Salado,203,5,2025-2026,"Posts of the company, 2025-2026"
+grancaldas-204,Los Alcázares - Lusitania,204,6.67,2025-2026,"Posts of the company, 2025-2026"
+grancaldas-206,Gallinazo - La Floresta,206,5,2025-2026,"Posts of the company, 2025-2026"
+grancaldas-207,San Sebastián - Galerías,207,6,older news,"La Patria, October 2020 (Galería - San Sebastián)"
+grancaldas-209,San Sebastián - Universidad Nacional,209,,2025-2026,"Posts of the company, 2025-2026 (San Sebastián - Universidades)"
+metropolitana-701,Termales El Otoño - Universidad de Manizales,701,6,2025-2026,"Municipality, April 2026"
+serviturismo-301,Liborio - La Pradera,301,4,2025-2026,"La Patria, 2026: Serviturismo runs between Villamaría and Manizales; route not named"
+serviturismo-302,La Enea - Liborio,302,5,map of 2016 only,
+sideral-401,Glorieta de Verlón - La Floresta,401,2,older news,"Eje21, September 2016"
+sideral-403,La Floresta - Universidad Nacional,403,5,map of 2016 only,
+sideral-404,Hospital Geriátrico - Palermo,404,,map of 2016 only,
+sideral-407,Centro - San Sebastián,407,6.67,permit,"Permit of 2009, in the court ruling of 2023"
+sideral-408,La Enea - Glorieta de Verlón,408,5,permit,"Permit of 2013, in the court ruling of 2023"
+sideral-409,Centro - Samaria,409,,permit,"Awarded in 2005, in the court ruling of 2023"
+sideral-410,Gallinazo - La Floresta,410,5,older news,"La Patria, April 2017"
+sideral-411,La Enea - Glorieta de Verlón por La Florida,411,,2025-2026,"La Patria, May 2026: Sideral served La Florida"
+sideral-450,Los Cámbulos - San Sebastián,450,4,map of 2016 only,
+unitrans-601,Veracruz - Bengala,601,5,company list,"Route list on the website of the company, no date"
+unitrans-602,Veracruz - La Cumbre,602,6.67,company list,"Route list on the website of the company, no date"
+unitrans-604,Veracruz - Sinaí,604,4.615,company list,"Route list on the website of the company, no date"
+unitrans-605,Alto Tablazo - La Cumbre,605,,company list,"Route list on the website of the company, no date"
+unitrans-606,Veracruz - Palermo,606,5,company list,"Route list on the website of the company, no date"
+unitrans-607,Bajo Tablazo - Fátima,607,6,company list,"Route list on the website of the company, no date"
+unitrans-611,Veracruz - La Cumbre (circular),611,,company list,"Route list on the website of the company, no date"
+unitrans-612,Veracruz - El Nevado,612,5,company list,"Route list on the website of the company, no date"
+unitrans-614,La Aurora - La Cumbre,614,7.5,company list,"Route list on the website of the company, no date"
+unitrans-650,La Cumbre - Los Cámbulos,650,5,company list,"Route list on the website of the company, no date"
+grancaldas-florida,La Florida - Glorieta de Verlón,,,2025-2026,"Municipality, May 2026 (pilot route)"
