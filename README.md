@@ -33,3 +33,7 @@ These notes describe workflows, scripts and data that are no longer in the repos
 - Confirm whether the pilot route La Florida continues, and which routes of 2016 still run.
 - Add the missing routes, such as those of Unitrans to La Violeta, Altos de Granada and Quiebra de Vélez.
 - Add the 2027 fares.
+
+## Realtime research
+
+[Manizales GTFS-Realtime research (2026-12-28)](research/manizales-realtime-2026-12-28.md): public Socobuses route API, Android app candidates, release audit and outstanding realtime requirements. No production realtime feed is configured.
