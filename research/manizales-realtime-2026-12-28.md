@@ -11,13 +11,15 @@ This is a scoped finding, not proof that no private or undiscovered feed exists.
 | --- | --- | --- |
 | [Socobuses routes](https://socobuses.co/routes) | HTTP 200; Angular route controller and JSON responses directly inspected | Static route, timetable, accessibility catalogue; dated special departures candidate |
 | [Punto Ruta](https://play.google.com/store/apps/details?id=com.coddifica.puntoruta) | Manizales-focused app, initial release Aug 13 2026, university project, offline maps/stops with background sync | Static data candidate, no confirmed live telemetry |
-| [TuRuta](https://play.google.com/store/apps/details?id=pe.tumicro.android) | Store lists Manizales in beta; general claim of GPS-connected routes | High-priority APK candidate, no city-specific GPS coverage confirmed |
+| [TuRuta](https://play.google.com/store/apps/details?id=pe.tumicro.android) | Peru-based app focused on Lima; [Spanish listing (es)](https://play.google.com/store/apps/details?hl=es&id=pe.tumicro.android) lists Manizales in beta and makes a general GPS claim; [Spanish Peru (es-PE)](https://play.google.com/store/apps/details?hl=es-PE&id=pe.tumicro.android) and [English listing](https://play.google.com/store/apps/details?hl=en&id=pe.tumicro.android) omit Manizales | Unverified, lower-priority cross-city APK candidate, no city-specific coverage or GPS confirmed |
 | [Cable Aéreo Manizales](https://play.google.com/store/apps/details?id=gov.cableaereomanizales) | QR tickets, reloads, account, notifications and passenger info | Service-notice candidate only; no verified public alert or telemetry endpoint |
 | [Cable Aéreo official site](https://www.cableaereomanizales.gov.co/) | Three cable lines and official information; contact info@cableaereomanizales.gov.co | Request permission and structured operational line status; do not query private ticket/account functions |
 | [Municipal open data](https://datos-abiertos-alcaldia-manizales-sigalcmzl.hub.arcgis.com/) | Municipality directs residents to [route layer](https://geodata-manizales-sigalcmzl.opendata.arcgis.com/datasets/54eeb145d33a4033995bc61a0c35c436/explore); existing harvest documented in docs/sources/manizales-arcgis-harvest.md | Static cartography, not current GPS |
 | [Centro de Gestión de Movilidad](https://centrodeinformacion.manizales.gov.co/ministerio-de-transporte-destaca-al-centro-de-gestion-de-movilidad-de-manizales-como-ejemplo-nacional-en-materia-de-transito-inteligente-e-innovador/) | City describes real-time traffic information and incident response | Not evidence of public transit vehicle positions |
 | [Ludial university project](https://ridum.umanizales.edu.co/items/64b12035-28bd-4e58-acb3-a34ce13e0e27) | GPS fleet monitoring, operational records and role-based SaaS | Possible operator contact lead, not evidence of current production deployment or public access |
 | [2016 GTFS research](https://ridum.umanizales.edu.co/items/d8c2e0df-c3bc-41d1-93a7-7e57497151ef) | University project about GTFS and routing in Google Maps | Historic study, not proof of an active GTFS-RT endpoint |
+
+TuRuta's [official site](https://turuta.pe/) advertises realtime buses without specifying Manizales; its [company profile](https://pe.linkedin.com/company/tumicro) identifies Lima, Peru as its principal market. The Android package `pe.tumicro.android` is the same across locale listings. Neither the published GPS route/bus totals nor the beta label establish actual operational coverage in Colombia. Medellín is also mentioned as beta, so if an APK becomes available, test city selection and actual public route/vehicle responses for both cities separately; do not assume coverage.
 
 No APK for these three apps was found in the accessible project files/library.
 Store descriptions were inspected, not the APK contents or live app traffic.
@@ -105,7 +107,7 @@ the timetable.
 | ServiceAlerts | Not verified | Operator-published operational incidents and affected line/time mapping; cable status is most attractive |
 | Static enhancement | Verified public catalogue, partial sample | Prioritize Punto Ruta data provenance and Socobuses dated accessibility departures separately from realtime |
 
-1. Obtain APKs of TuRuta and Punto Ruta; optionally Cable Aéreo for the public notice
+1. Prioritize a verified local source (Punto Ruta or an operator); obtain the TuRuta APK only as an exploratory cross-city lead; optionally Cable Aéreo for the public notice
    functionality only. Preserve version, SHA-256 and exact package, inspect public
    passenger resources, and test a Manizales query rather than assuming coverage.
 2. Ask Socobuses, the municipality and cable operator about public GPS/ETA feeds,
