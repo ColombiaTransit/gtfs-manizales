@@ -1,0 +1,101 @@
+{
+  "getPointsReference": {
+    "status": 200,
+    "count": 216,
+    "sha256": "76e797e08722a4def71a6ff535d836feab0a800315e8b4047c7f6c1c6659d080",
+    "fields": [
+      "referencePointId",
+      "name"
+    ]
+  },
+  "getPointsReferenceDestination": {
+    "status": 200,
+    "count": 126,
+    "fields": [
+      "referencePointId",
+      "name"
+    ],
+    "origin": {
+      "referencePointId": 62,
+      "name": "Villa Pilar"
+    }
+  },
+  "getFilteredRoutes": {
+    "status": 200,
+    "count": 1,
+    "destination": {
+      "referencePointId": 61,
+      "name": "Kennedy"
+    },
+    "routes": [
+      {
+        "routeId": 33,
+        "routeNumber": "602i",
+        "fields": [
+          "routeId",
+          "routeNumber",
+          "waitTime",
+          "hasBikeRack",
+          "hasElevator"
+        ]
+      }
+    ]
+  },
+  "getRouteById": {
+    "status": 200,
+    "sha256": "1233dbadbb3c509748a873e0234be55f71783b7d1d9809d737dca62123536de5",
+    "routeId": 33,
+    "routeNumber": "602i",
+    "fields": [
+      "routeId",
+      "routeNumber",
+      "saturdayTimeRoute",
+      "mondayToFridayTimeRoute",
+      "sundayAndHolidaysTimeRoute",
+      "distance",
+      "startControlId",
+      "startControl",
+      "endControlId",
+      "endControl",
+      "serviceType",
+      "additionalService",
+      "observation",
+      "additionalData",
+      "referencePoints",
+      "locations",
+      "specialRoutes"
+    ],
+    "arrays": {
+      "referencePoints": {
+        "count": 30,
+        "item_fields": [
+          "routeId",
+          "referencePointId",
+          "timeDifference",
+          "type",
+          "sequence",
+          "name"
+        ]
+      },
+      "locations": {
+        "count": 72,
+        "item_fields": [
+          "routeId",
+          "latitude",
+          "longitude",
+          "sequence",
+          "addtionalData"
+        ]
+      },
+      "specialRoutes": {
+        "count": 0,
+        "item_fields": null
+      }
+    },
+    "schedule_values": {
+      "saturdayTimeRoute": "30",
+      "mondayToFridayTimeRoute": "30",
+      "sundayAndHolidaysTimeRoute": "0"
+    }
+  }
+}

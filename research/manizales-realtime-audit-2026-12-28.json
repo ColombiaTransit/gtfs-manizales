@@ -1,0 +1,81 @@
+{
+  "sha256": "2ebf96adbfd8c42cacdc2b66749d5eccdadf2f3e3d75a39ba52b410c3ceae496",
+  "counts": {
+    "agency": 8,
+    "routes": 66,
+    "trips": 384,
+    "stops": 911,
+    "stop_times": 12916,
+    "shapes": 82097,
+    "frequencies": 396,
+    "calendar": 3,
+    "calendar_dates": 8
+  },
+  "route_types": {
+    "3": 63,
+    "6": 3
+  },
+  "routes_by_agency": {
+    "autolegal": 4,
+    "cable": 3,
+    "grancaldas": 7,
+    "metropolitana": 1,
+    "serviturismo": 2,
+    "sideral": 9,
+    "socobuses": 30,
+    "unitrans": 10
+  },
+  "socobuses_route_ids": [
+    "601",
+    "602",
+    "603",
+    "604",
+    "605",
+    "606",
+    "607",
+    "608",
+    "609",
+    "610",
+    "611",
+    "612",
+    "613",
+    "613v",
+    "614",
+    "614v",
+    "615",
+    "616",
+    "617",
+    "618",
+    "619",
+    "620",
+    "621",
+    "622",
+    "623",
+    "624",
+    "625",
+    "626",
+    "626v",
+    "627"
+  ],
+  "cable_route_ids": [
+    "L1",
+    "L2",
+    "L3"
+  ],
+  "frequency_exact_times": {
+    "0": 396
+  },
+  "unmatched_trip_route_ids": [],
+  "unmatched_frequency_trip_ids": [],
+  "feed_info": [
+    {
+      "feed_publisher_name": "ColombiaTransit",
+      "feed_publisher_url": "https://colombiatransit.co",
+      "feed_lang": "es",
+      "feed_start_date": "20261223",
+      "feed_end_date": "20270322",
+      "feed_version": "20261223",
+      "feed_contact_url": "https://github.com/ColombiaTransit/gtfs-manizales/issues"
+    }
+  ]
+}
